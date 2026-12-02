@@ -1,6 +1,6 @@
 // Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Scène : pure vue. Elle affiche la dernière vue reçue de la console ; aucune donnée n'y est saisie.
-import { loadStrings, applyI18n, t } from "./i18n.js";
+import { loadStrings, applyI18n, t, lang } from "./i18n.js";
 import { CardLibrary, cardsBase, fetchJSON } from "./cards.js";
 import { Link } from "./link.js";
 import { Stage } from "./stage.js";
@@ -29,7 +29,7 @@ const link = new Link(m => {
 async function showTableau(on) {
   if (on && !tbl) {
     tblHost = document.createElement("div"); tblHost.className = "tbl-scene"; tblHost.hidden = true; document.body.append(tblHost);
-    tbl = new TableauScene({ host: tblHost, mots: { original: t("tableau.original") }, onReady: () => link.send({ k: "tbl_hello" }) });
+    tbl = new TableauScene({ host: tblHost, langue: lang() === "en" ? "en" : "fr-FR", mots: { original: t("tableau.original") }, onReady: () => link.send({ k: "tbl_hello" }) });
   }
   if (!tbl) return;
   tblHost.hidden = !on; root.hidden = on;

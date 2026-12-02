@@ -9,10 +9,10 @@
 #! version: 0.1.0
 #! statut: draft
 
-Comment et à quels moments utilisez-vous les manuels scolaires ?
-Qu'y recherchez-vous ?
+Comment adaptez vous les exercices pour qu'un enfant dyspraxique puisse travailler en autonomie ?
+Comment adaptez-vous les exercices dans une forme numérique ?
+Quels types de manuels utilisez-vous ? Et comment les utilisez-vous pour les enfants dyspraxiques ?
 Qu'y appréciez-vous ?
-Quelles sont les forces, les faiblesses, les limites et les freins des manuels actuels ?
 Relance : Pouvez-vous donner un exemple concret ?
 Relance : Les autres participants ont-ils la même expérience ?
 Relance : Dans quelles situations est-ce que cela pose problème ?

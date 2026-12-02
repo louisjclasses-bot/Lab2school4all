@@ -16,7 +16,7 @@ const STORE_V = 1;
 export class TableauConsole {
   // opts : sid, host (élément permanent), send (liaison scène), cards (id -> { numero, png: { url, sha256, w, h } } ou null), mots, style, gesteMs, adaptationsMax, onChange, onJournal, onNav
   constructor(opts) {
-    Object.assign(this, { gesteMs: 80, adaptationsMax: 3, style: "defaut", mots: MOTS, onChange() {}, onJournal() {}, onAlerte() {}, onSdKey: null, pointeur: true, memoire: false }, opts);
+    Object.assign(this, { gesteMs: 80, adaptationsMax: 3, style: "defaut", mots: MOTS, onChange() {}, onJournal() {}, onAlerte() {}, onSdKey: null, pointeur: true, memoire: false, langue: "fr-FR" }, opts);
     this.EX = null; this.API = null; this.ready = null;
     this.cards = [];                              // { id, numero, fileId, natW, natH, imgW, imgH, mime, y, h }
     this.cur = { card: null, version: "O" };
@@ -49,7 +49,7 @@ export class TableauConsole {
     await new Promise(res => {
       this.root = EX.createRoot(this.host); this.root.render(h(EX.Excalidraw, {
         excalidrawAPI: a => { this.API = a; window.__tableauReady = performance.now(); res(); },
-        initialData, langCode: "fr-FR", theme: "light", onChange: (els, app) => this._onChange(els, app),
+        initialData, langCode: this.langue, theme: "light", onChange: (els, app) => this._onChange(els, app),
         UIOptions: { canvasActions: { loadScene: false, saveToActiveFile: false, export: false, saveAsImage: false, clearCanvas: false, changeViewBackgroundColor: false, toggleTheme: false }, tools: { image: false } },
         gridModeEnabled: false, autoFocus: false }));
     });

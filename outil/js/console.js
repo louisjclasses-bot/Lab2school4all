@@ -1146,7 +1146,7 @@ function makeBoard() {
   const tb = header.tableau; if (!tb) return null;
   return new TableauConsole({ sid: header.session_id, memoire: !!header.entrainement, host: el("div", { class: "board-host" }), send: m => link.send(m),
     cardsInfo: id => { const c = lib && lib.get(id), d = lib && lib.def(id); return c ? { numero: d && d.numero != null ? d.numero : id, png: c.png } : null; },
-    mots: { carte: t("tableau.mot.carte"), original: t("tableau.mot.original") }, style: tb.style, gesteMs: tb.geste_ms, adaptationsMax: tb.adaptations_max, pointeur: tb.pointeur === "survol",
+    langue: curLangFn() === "en" ? "en" : "fr-FR", mots: { carte: t("tableau.mot.carte"), original: t("tableau.mot.original") }, style: tb.style, gesteMs: tb.geste_ms, adaptationsMax: tb.adaptations_max, pointeur: tb.pointeur === "survol",
     onChange: () => renderIf(), onJournal: () => backup && backup.markDirty(), onAlerte: kind => toast(t("tableau.alerte." + kind)), onSdKey: e => onKey(e, true) });
 }
 // Export de séance : le journal de séance plus, avec un tableau, la seconde copie du journal du dessin (rejouable : voir docs/EXPORT.md).

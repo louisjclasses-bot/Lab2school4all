@@ -6,8 +6,8 @@ import { chargerExcalidraw } from "./tableau_vendor.js";
 
 export class TableauScene {
   // host : élément qui reçoit le dessin ; mots : { original } dans la langue de la scène
-  constructor({ host, mots = { original: "Original" }, onReady = () => {} }) {
-    Object.assign(this, { host, mots, onReady });
+  constructor({ host, mots = { original: "Original" }, langue = "fr-FR", onReady = () => {} }) {
+    Object.assign(this, { host, mots, langue, onReady });
     this.fileRecs = new Map();
     this.EX = null; this.API = null; this.map = new Map(); this.order = []; this.carte = null; this.frameId = null; this.pendingFiles = []; this.loading = null; this.bump = 0;
   }
@@ -19,7 +19,7 @@ export class TableauScene {
       await new Promise(res => {
         this.EX.createRoot(this.host).render(h(this.EX.Excalidraw, {
           excalidrawAPI: a => { this.API = a; res(); },
-          initialData: { elements: [], appState: { viewBackgroundColor: "#ffffff" } }, viewModeEnabled: true, zenModeEnabled: true, langCode: "fr-FR", theme: "light",
+          initialData: { elements: [], appState: { viewBackgroundColor: "#ffffff" } }, viewModeEnabled: true, zenModeEnabled: true, langCode: this.langue, theme: "light",
           UIOptions: { canvasActions: { loadScene: false, saveToActiveFile: false, export: false, saveAsImage: false, clearCanvas: false, changeViewBackgroundColor: false, toggleTheme: false } },
           handleKeyboardGlobally: false, gridModeEnabled: false }));
       });
