@@ -8,8 +8,6 @@
   "manifest": "manifest/cartes.json",
   "sequences": "config/sequences.json",
   "fg_configs": [
-    "config/fg-exemple-fr.json",
-    "config/fg-exemple-en.json",
     "config/fg-pratiques-fr.json"
   ],
   "total_work_min": 120,
