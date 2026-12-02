@@ -290,7 +290,7 @@ function onEvent(ev) {
   if (ev.type === "carte_debut" && ev.data.phase === "tri" && lib && lib.description(ev.data.carte)) session.dispatch("description_affichee", { carte: ev.data.carte, langue: lib.description(ev.data.carte).lang });
   backup.markDirty();
   if (ev.type === "phase_fin") { backup.phaseEnd(); if (board && board.started) boardCheckpoint("phase_fin"); }
-  if (ev.type === "carte_debut") { ui.active = null; ui.countsDraft = null; }
+  if (ev.type === "carte_debut" || ev.type === "carte_retour") { ui.active = null; ui.countsDraft = null; }
   if (ev.type === "fin_seance") finishSession();
   if (ev.type === "phase_debut" && ev.data.module === "journal") { try { sceneWin && !sceneWin.closed && sceneWin.close(); } catch (e) { /* fenêtre déjà fermée */ } }       // la scène est fermée à l'ouverture du journal
   if (!header.entrainement && ["journal_champ", "journal_modifie", "journal_cloture"].includes(ev.type)) store.putSession({ id: header.session_id, header, status: "journal", updated: Date.now() });      // reprise possible tant que le journal n'est pas exporté
@@ -916,7 +916,7 @@ function panelCartes(box) {
           return el("button", { type: "button", class: "btn tgl" + (on ? " on" : ""), "aria-pressed": String(on), dataset: { act: "reponse", rep: r.id }, onclick: () => res(session.setReponse(r.id)) }, r.texte, el("kbd", {}, String(i + 1))); }))));
   }
   box.append(cartesList(s.seq[p.id], id));
-  box.append(el("div", { class: "row" }, btn(session.isLastCard() ? "tri.finish" : "tri.next", allerCarteSuivante, { cls: "primary big", key: "N", disabled: !session.canNext(), data: { act: "next" } }),
+  box.append(el("div", { class: "row" }, btn("cartes.precedente", () => res(session.prevCard()), { disabled: !session.canPrev(), data: { act: "prev" } }), btn(session.isLastCard() ? "tri.finish" : "tri.next", allerCarteSuivante, { cls: "primary big", key: "N", disabled: !session.canNext(), data: { act: "next" } }),
     btn("tri.skipcard", () => askMotif("dlg.skipcard", m => res(session.skipCard(m))), { data: { act: "skip-card" } })));
 }
 // Cartes de la partie avec leur état (à faire, en cours, traitée, sautée) et le temps passé.
@@ -1160,6 +1160,7 @@ function boardStrip(p, cid, seqN) {
     el("span", { class: "board-versions", role: "group", "aria-label": t("tableau.versions") }, ...vs.map(v => tg(v, v === cur, { act: "board-version", v }))),
     btn("tableau.nouvelle", () => res(b.newAdaptation()), { disabled: off, data: { act: "board-new" } }),
     btn("tableau.dupliquer", () => res(b.duplicate()), { disabled: off || cur === "O", data: { act: "board-dup" } }),
+    btn("tableau.supprimer", () => dialog({ title: t("tableau.supprimer.titre", { v: cur }), body: t("tableau.supprimer.corps"), ok: "tableau.supprimer.ok", onOk: () => { res(b.supprimerAdaptation()); renderRun(); } }), { disabled: off || cur === "O" || vs.length < 3, data: { act: "board-del" }, title: cur === "O" ? t("tableau.supprimer.original") : vs.length < 3 ? t("tableau.supprimer.derniere") : t("tableau.supprimer.info") }),
     btn("tableau.recentrer", () => b.fit(), { disabled: off, data: { act: "board-fit" } }),
     btn("tableau.ensemble", () => b.overview(), { disabled: off, data: { act: "board-overview" } }),
     el("button", { type: "button", class: "btn tgl" + (b.pointeur ? " on" : ""), "aria-pressed": String(b.pointeur), dataset: { act: "board-pointeur" }, title: t("tableau.pointeur.info"), onclick: () => { b.setPointeur(!b.pointeur); renderRun(); } }, t("tableau.pointeur")),
@@ -1168,6 +1169,7 @@ function boardStrip(p, cid, seqN) {
     el("span", { class: "board-rappel", role: "note" }, t("tableau.rappel")),
     btn("cartes.relance.btn", () => res(session.relance()), { cls: "tgl" + (relOk ? " on" : ""), key: "R", disabled: off, data: { act: "board-relance" }, title: relOk ? t("cartes.relance.faite") : t("cartes.relance.none") }),
     boutonProbleme(cid),
+    btn("cartes.precedente", () => res(session.prevCard()), { disabled: off || !session.canPrev(), data: { act: "board-prev" } }),
     btn(session.isLastCard() ? "tri.finish" : "tri.next", allerCarteSuivante, { cls: "primary", key: "N", disabled: !session.canNext(), data: { act: "board-next" } }),
     el("button", { type: "button", class: "btn", "aria-expanded": String(open), dataset: { act: "board-drawer" }, onclick: () => { ui.drawer = !open; renderRun(); } }, t(open ? "tableau.panneau.replier" : "tableau.panneau.ouvrir")));
 }

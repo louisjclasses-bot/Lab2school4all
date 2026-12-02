@@ -4476,6 +4476,66 @@
    "status": "draft_translation",
    "version": "0.8.0"
   },
+  "cartes.precedente": {
+   "text": "Previous card",
+   "context": "Cartes : bouton de retour à la carte précédente (les notes déjà prises sont conservées)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "err.pas_de_carte_precedente": {
+   "text": "There is no previous card in this step.",
+   "context": "Erreur de commande",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer": {
+   "text": "Delete adaptation",
+   "context": "Tableau : bouton qui supprime l'adaptation affichée",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.titre": {
+   "text": "Delete adaptation {v}?",
+   "context": "Tableau : titre de la confirmation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.corps": {
+   "text": "The reference card, the work frame and everything drawn in this adaptation will be removed from the stage. The gesture log keeps a trace of the deletion.",
+   "context": "Tableau : texte de la confirmation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.ok": {
+   "text": "Delete",
+   "context": "Tableau : bouton de confirmation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.info": {
+   "text": "Deletes the displayed adaptation (the original is never deleted)",
+   "context": "Tableau : info-bulle du bouton Supprimer",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.original": {
+   "text": "The original cannot be deleted",
+   "context": "Tableau : info-bulle quand l'original est affiché",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.derniere": {
+   "text": "At least one adaptation must remain: create a new one before deleting this one",
+   "context": "Tableau : info-bulle quand il ne reste qu'une adaptation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "err.adaptation_derniere": {
+   "text": "At least one adaptation must remain: create a new one before deleting this one.",
+   "context": "Erreur de commande du tableau",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
   "tableau.dupliquer": {
    "text": "Duplicate adaptation",
    "context": "Tableau : copie de l'adaptation courante avec son dessin",

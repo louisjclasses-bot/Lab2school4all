@@ -8,6 +8,7 @@ export class TableauScene {
   // host : élément qui reçoit le dessin ; mots : { original } dans la langue de la scène
   constructor({ host, mots = { original: "Original" }, onReady = () => {} }) {
     Object.assign(this, { host, mots, onReady });
+    this.fileRecs = new Map();
     this.EX = null; this.API = null; this.map = new Map(); this.order = []; this.carte = null; this.frameId = null; this.pendingFiles = []; this.loading = null; this.bump = 0;
   }
   start() {
@@ -53,7 +54,7 @@ export class TableauScene {
   // La scène reprend la vue de la console (zone de la scène visible chez le modérateur, centrée et agrandie au maximum dans cette fenêtre).
   fit() {
     if (!this.API) return;
-    if (this.vue) { const a = this.API.getAppState(), W = a.width, H = a.height, v = this.vue; if (!W || !H) return; const z = Math.max(0.02, Math.min(W / v.w, H / v.h));
+    if (this.vue) { const a = this.API.getAppState(), W = a.width, H = a.height, v = this.vue; if (!W || !H) return; const z = Math.max(0.02, Math.min(W / v.w, H / v.h)); if (![z, v.x, v.y, v.w, v.h].every(Number.isFinite)) return;          // jamais de zoom ou de défilement invalide (NaN)
       this.API.updateScene({ appState: { zoom: { value: z }, scrollX: W / (2 * z) - v.x - v.w / 2, scrollY: H / (2 * z) - v.y - v.h / 2 }, captureUpdate: this.EX.CaptureUpdateAction.NEVER }); return; }
     const f = this.frameId && this.map.get(this.frameId); if (f) this.API.scrollToContent(f, { fitToViewport: true, viewportZoomFactor: 0.95, animate: false });
   }
@@ -106,9 +107,14 @@ export class TableauScene {
   }
   // Fichiers d'images : décodés d'abord, puis donnés à Excalidraw, puis nouveau rendu (voir _visible).
   async _ingest(files) {
+    for (const f of files) this.fileRecs.set(f.id, f);
     await Promise.all(files.map(f => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = f.dataURL; })));
     if (this.API) this.API.addFiles(files); else this.pendingFiles.push(...files);
     this.bump++; this._render();
   }
-  attached() { if (this.API) { try { this.API.refresh(); } catch (e) { /* sans effet */ } this.fit(); } }
+  // Fenêtre (ré)affichée ou rendue active : un navigateur ne redessine pas une fenêtre recouverte, donc on remet tout à jour, plusieurs fois (le temps que les images se décodent).
+  attached() {
+    if (!this.API) return;
+    for (const d of [0, 200, 800, 2000]) setTimeout(() => { if (!this.API) return; try { this.API.refresh(); if (this.fileRecs.size) this.API.addFiles([...this.fileRecs.values()]); } catch (e) { /* sans effet */ } this.fit(); this._render(); }, d);
+  }
 }

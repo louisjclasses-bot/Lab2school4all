@@ -293,6 +293,13 @@ export class Session {
     if (p.module === "jugement") { const a = s.adapt[id]; return a.tokens.filter(t => t.kind === "adapted").every(t => t.validated); }
     return p.module === "discussion" || p.module === "cartes";
   }
+  canPrev() { const p = this.curPhase(); return !!p && p.module === "cartes" && this.s.status === "running" && this.s.cursor[p.id] > 0; }
+  // Retour à la carte précédente (module « cartes » seulement) : les réponses, relances et la carte à problème déjà notées sont conservées.
+  prevCard() {
+    if (!this.canPrev()) return KO("pas_de_carte_precedente");
+    const p = this.curPhase(), s = this.s, id = this.curCard(), i = s.cursor[p.id] - 1;
+    this.leaveZoom(); this.dispatch("carte_retour", { phase: p.id, carte: id, vers: s.seq[p.id][i], rang: i + 1, duree_ms: this.cardElapsed() }); return OK;
+  }
   nextCard() {
     if (!this.canNext()) {
       const p = this.curPhase();

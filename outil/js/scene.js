@@ -61,7 +61,8 @@ async function apply() {
 }
 hello();
 setInterval(hello, 2000);
-document.addEventListener("visibilitychange", hello);     // la console est prévenue tout de suite si la fenêtre de scène est recouverte ou réaffichée
+document.addEventListener("visibilitychange", () => { hello(); if (document.visibilityState === "visible" && tbl && !tblHost.hidden) tbl.attached(); });
+window.addEventListener("focus", () => { if (tbl && !tblHost.hidden) tbl.attached(); });     // la console est prévenue tout de suite si la fenêtre de scène est recouverte ou réaffichée
 if (new URLSearchParams(location.search).get("diag") === "1") {      // diagnostic (console du navigateur seulement) : vues reçues et visibilité
   document.addEventListener("visibilitychange", () => console.info("[diag scene] visibility", document.visibilityState, "last rev", lastRev));
   const old = link.onMessage; link.onMessage = m => { if (m.k === "view") console.info("[diag scene] view received, rev", m.rev, "visibility", document.visibilityState); old(m); };

@@ -230,10 +230,18 @@ export function reduce(s, ev) {
       const c = s.cards[d.carte];
       s.cursor[d.phase] = s.seq[d.phase].indexOf(d.carte);
       if (d.phase === "tri" || d.phase === "tutoriel") { c.entered = ms; c.left = null; }
-      else if (isCartes(s, d.phase)) { c.entered = ms; c.left = null; c.pratique = { phase: d.phase, reponses: [], relances: [], relance_passee: null, probleme: false, probleme_t: null }; }          // module « cartes » : l'exercice original, en lecture seule
+      else if (isCartes(s, d.phase)) { c.entered = ms; c.left = null; if (!c.pratique || c.pratique.phase !== d.phase) c.pratique = { phase: d.phase, reponses: [], relances: [], relance_passee: null, probleme: false, probleme_t: null }; }          // une carte déjà vue (après un retour en arrière) garde ses réponses et relances          // module « cartes » : l'exercice original, en lecture seule
       else if (d.phase === "discussion") { s.cards[d.carte].disc = { entered: ms, left: null, skipped: null, done: false, vue: "original", vue_depuis: ms, bascules: [], temps: { original: 0, adaptation: 0 } }; }      // à chaque carte : l'exercice original d'abord
       else if (d.phase === "jugement") { initAdapt(s, d.carte, ms); }
       s.zoom = { niveau: groupZoom(s), region: 4, since: ms, card: d.carte };   // à chaque carte : le zoom retenu pour le groupe (100 % si personne n'en a besoin)
+      break;
+    }
+    case "carte_retour": {          // module « cartes » : retour à la carte précédente, sans rien effacer de ce qui a été noté
+      const c = s.cards[d.carte], b = s.cards[d.vers];
+      c.left = ms; c.spent_ms += d.duree_ms;
+      s.cursor[d.phase] = s.seq[d.phase].indexOf(d.vers);
+      b.entered = ms; b.left = null; b.done = false;
+      s.zoom = { niveau: groupZoom(s), region: 4, since: ms, card: d.vers };
       break;
     }
     case "carte_suivante": case "carte_sautee": {

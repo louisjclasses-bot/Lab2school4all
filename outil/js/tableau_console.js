@@ -53,7 +53,11 @@ export class TableauConsole {
         UIOptions: { canvasActions: { loadScene: false, saveToActiveFile: false, export: false, saveAsImage: false, clearCanvas: false, changeViewBackgroundColor: false, toggleTheme: false }, tools: { image: false } },
         gridModeEnabled: false, autoFocus: false }));
     });
+    // La zone de dessin peut changer de taille après son montage (mise en page de la console) : on la rafraîchit à chaque changement, sinon la carte n'apparaît qu'au premier redimensionnement de la fenêtre.
+    if (typeof ResizeObserver === "function") { this.ro = new ResizeObserver(() => { try { this.API.refresh(); } catch (e) { /* sans effet */ } this._fitSonde(); }); this.ro.observe(this.host); }
   }
+  // Après l'affichage d'une carte : on rafraîchit une fois la mise en page posée et l'image décodée (images ajoutées en même temps que les éléments).
+  _apresMiseEnPage(cardId) { for (const d of [0, 150, 600]) setTimeout(() => { if (!this.API || this.cur.card !== cardId) return; this.attached(); }, d); }
   // ---------- Éléments et cadres ----------
   all() { return this.API.getSceneElementsIncludingDeleted(); }
   live() { return this.all().filter(e => !e.isDeleted); }
@@ -72,6 +76,7 @@ export class TableauConsole {
     Object.assign(this.input, { source: "programme", action: this.pendingCause || "programme", pointerType: null, tool: null, tDown: 0, tUp: 0 });
     if (files && files.length) this.API.addFiles(files);
     this.API.updateScene({ elements, captureUpdate: this.EX.CaptureUpdateAction.IMMEDIATELY });
+    if (files && files.length) for (const d of [100, 400, 1200]) setTimeout(() => { try { this.API.refresh(); } catch (e) { /* sans effet */ } }, d);          // l'image se décode après l'ajout : on force un nouveau dessin
   }
   _restored(raw) { return this.EX.restoreElements(raw, null); }
   // Ajoute la carte au tableau (une fois) : image verrouillée dans le cadre « original ».
@@ -129,14 +134,34 @@ export class TableauConsole {
     this.pendingCause = "structure"; this._update([...this.all(), ...els, ...copies]);
     this.goto(card.id, v); return { ok: true, version: v };
   }
+  // Supprimer l'adaptation courante (rangée entière : carte de référence, cadre de travail et dessin). L'original ne se supprime jamais, et il reste toujours au moins une adaptation :
+  // pour repartir de zéro, on en crée une nouvelle puis on supprime l'ancienne. La lettre libérée sera reprise par la prochaine adaptation.
+  supprimerAdaptation() {
+    const card = this.curCard(), v = this.cur.version; if (!card || v === "O") return { ok: false, raison: "pas_de_carte" };
+    const autres = this.versions().filter(x => x !== "O" && x !== v); if (!autres.length) return { ok: false, raison: "adaptation_derniere" };
+    const live = this.live(), cadres = live.filter(e => e.type === "frame" && e.customData && e.customData.sd && e.customData.sd.carte === card.id && e.customData.sd.version === v), fids = new Set(cadres.map(e => e.id));
+    const ids = new Set([...fids, ...live.filter(e => fids.has(e.frameId)).map(e => e.id), ...this.contenu(card, v).map(e => e.id)]);
+    const els = this.all().map(e => ids.has(e.id) ? { ...e, isDeleted: true, version: e.version + 1, versionNonce: Math.floor(Math.random() * 2147483647) } : e);
+    this.pendingCause = "structure"; this._update(els);
+    this.goto(card.id, autres[0]); return { ok: true, version: v };
+  }
   // ---------- Navigation ----------
   // Cadre une zone de la scène en laissant libre la bande du haut où Excalidraw pose sa barre d'outils flottante (elle ne doit jamais masquer la carte).
+  _fitSonde(n = 40) {
+    if (this._sonde || !this._fitEnAttente) return; this._sonde = setTimeout(() => {
+      this._sonde = 0; const r = this._fitEnAttente; if (!r || !this.API) return;
+      const a = this.API.getAppState(); if (a.width && a.height) this.fitRect(r); else if (n > 0) this._fitSonde(n - 1);
+    }, 100);
+  }
   fitRect(r) {
     if (!this.API) return;
-    const st = this.API.getAppState(), W = st.width, H = st.height; if (!W || !H) return;
+    const st = this.API.getAppState(), W = st.width, H = st.height;
+    if (!W || !H) { this._fitEnAttente = r; this._fitSonde(); return; }          // zone de dessin pas encore mise en page : le cadrage est refait dès qu'elle a une taille
+    this._fitEnAttente = null;
     const top = Math.min(72, H * 0.16), bas = 8, z = Math.max(0.05, Math.min(2, (W * 0.97) / r.w, (H - top - bas) / r.h));
-    const y = top + (H - top - bas - r.h * z) / 2;
-    this.API.updateScene({ appState: { zoom: { value: z }, scrollX: W / (2 * z) - r.x - r.w / 2, scrollY: y / z - r.y }, captureUpdate: this.EX.CaptureUpdateAction.NEVER });
+    const y = top + (H - top - bas - r.h * z) / 2, sx = W / (2 * z) - r.x - r.w / 2, sy = y / z - r.y;
+    if (![z, sx, sy].every(Number.isFinite)) return;          // jamais de zoom ou de défilement invalide (NaN)
+    this.API.updateScene({ appState: { zoom: { value: z }, scrollX: sx, scrollY: sy }, captureUpdate: this.EX.CaptureUpdateAction.NEVER });
   }
   // Rangée de la version courante : carte à gauche, cadre de travail à droite. C'est ce cadrage que la scène reprend (voir _sendVue).
   fit() { const c = this.curCard(); if (c) this.fitRect({ x: 0, y: rowY(c, this.cur.version), w: ROW_W, h: c.h }); }
@@ -144,7 +169,9 @@ export class TableauConsole {
   overview() { const c = this.curCard(); if (!c) return; const n = this.versions().length; this.fitRect({ x: 0, y: c.y, w: ROW_W, h: n * c.h + (n - 1) * ROW_GAP }); }
   // La scène montre exactement ce que la console montre : zone visible de la scène (coordonnées de la scène), renvoyée à chaque changement de défilement ou de zoom.
   _sendVue(force = false) {
-    if (!this.API) return; const a = this.API.getAppState(); if (!a.width || !a.height) return;
+    if (!this.API) return; const a = this.API.getAppState();
+    if (![a.zoom.value, a.scrollX, a.scrollY].every(Number.isFinite)) { this.fit(); return; }          // vue devenue invalide (zoom « NaN % ») : on recadre tout de suite
+    if (!a.width || !a.height) return;
     const k = [a.scrollX, a.scrollY, a.zoom.value, a.width, a.height].join("|"); if (!force && k === this.vueKey) return; this.vueKey = k;
     this.send({ k: "tbl", t: "vue", x: -a.scrollX, y: -a.scrollY, w: a.width / a.zoom.value, h: a.height / a.zoom.value });
   }
@@ -161,6 +188,7 @@ export class TableauConsole {
     if (!cardId) return;
     const card = await this.ensureCard(cardId); if (!card) return;
     if (this.cur.card !== cardId) this.goto(cardId, "O"); else if (!this.curFrame()) this.goto(cardId, "O");
+    this._apresMiseEnPage(cardId);
   }
   version(v) { const c = this.curCard(); if (c && this.frameFor(c, v)) this.goto(c.id, v); }
   // Pointeur : c'est la scène qui le dessine, quand la souris du modérateur passe sur sa propre fenêtre (partagée avec les participants). La console ne fait que l'autoriser ou l'interdire.

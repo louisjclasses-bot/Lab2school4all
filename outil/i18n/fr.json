@@ -4476,6 +4476,66 @@
    "status": "source",
    "version": "0.8.0"
   },
+  "cartes.precedente": {
+   "text": "Carte précédente",
+   "context": "Cartes : bouton de retour à la carte précédente (les notes déjà prises sont conservées)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "err.pas_de_carte_precedente": {
+   "text": "Il n'y a pas de carte précédente dans cette étape.",
+   "context": "Erreur de commande",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer": {
+   "text": "Supprimer l'adaptation",
+   "context": "Tableau : bouton qui supprime l'adaptation affichée",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.titre": {
+   "text": "Supprimer l'adaptation {v} ?",
+   "context": "Tableau : titre de la confirmation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.corps": {
+   "text": "La carte de référence, le cadre de travail et tout le dessin de cette adaptation seront retirés de la scène. Le journal des gestes garde la trace de la suppression.",
+   "context": "Tableau : texte de la confirmation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.ok": {
+   "text": "Supprimer",
+   "context": "Tableau : bouton de confirmation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.info": {
+   "text": "Supprime l'adaptation affichée (l'original ne se supprime jamais)",
+   "context": "Tableau : info-bulle du bouton Supprimer",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.original": {
+   "text": "L'original ne peut pas être supprimé",
+   "context": "Tableau : info-bulle quand l'original est affiché",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.supprimer.derniere": {
+   "text": "Il faut garder au moins une adaptation : créez-en une nouvelle avant de supprimer celle-ci",
+   "context": "Tableau : info-bulle quand il ne reste qu'une adaptation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "err.adaptation_derniere": {
+   "text": "Il faut garder au moins une adaptation : créez-en une nouvelle avant de supprimer celle-ci.",
+   "context": "Erreur de commande du tableau",
+   "status": "source",
+   "version": "0.8.0"
+  },
   "tableau.dupliquer": {
    "text": "Dupliquer l'adaptation",
    "context": "Tableau : copie de l'adaptation courante avec son dessin",

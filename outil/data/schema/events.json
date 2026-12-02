@@ -1,5 +1,5 @@
 {
- "dictionary_version": 9,
+ "dictionary_version": 10,
  "note": "Dictionnaire des événements du journal. Une entrée par type : module, version du schéma, champs (type ; '?' = facultatif ou nul). Source de vérité pour les contrôles de l'export (tests) et pour TRAPD/analyse.",
  "types": {
   "session_creee": {
@@ -201,6 +201,17 @@
     "phase": "string",
     "carte": "string",
     "rang": "number"
+   }
+  },
+  "carte_retour": {
+   "module": "cartes",
+   "version": 1,
+   "fields": {
+    "phase": "string",
+    "carte": "string",
+    "vers": "string",
+    "rang": "number",
+    "duree_ms": "number"
    }
   },
   "carte_suivante": {
