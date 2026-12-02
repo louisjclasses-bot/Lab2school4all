@@ -7,16 +7,16 @@
  },
  "strings": {
   "app.title.console": {
-   "text": "Console du modérateur (FG lab2school4all)",
-   "context": "Titre de l'onglet de la console",
+   "text": "Scoville Deck : console du modérateur",
+   "context": "Titre de l'onglet de la console (nom de l'outil : Scoville Deck, abrégé SD)",
    "status": "source",
-   "version": "0.1.0"
+   "version": "0.7.0"
   },
   "app.title.scene": {
-   "text": "Scène (FG lab2school4all)",
+   "text": "Scoville Deck : scène",
    "context": "Titre de l'onglet de la scène partagée",
    "status": "source",
-   "version": "0.1.0"
+   "version": "0.7.0"
   },
   "console.phase": {
    "text": "Phase : {name}",
@@ -203,6 +203,96 @@
    "context": "Nom de phase",
    "status": "source",
    "version": "0.1.0"
+  },
+  "phase.pause1": {
+   "text": "Première pause",
+   "context": "Nom de phase : première pause de la séance",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "phase.pause2": {
+   "text": "Seconde pause",
+   "context": "Nom de phase : seconde pause de la séance",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "stage.title.pause": {
+   "text": "Pause",
+   "context": "Titre de la scène pendant une pause",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "stage.pause.soon": {
+   "text": "La pause va commencer",
+   "context": "Scène : message avant que le modérateur ne démarre la pause",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "stage.pause.left": {
+   "text": "Temps restant de la pause",
+   "context": "Scène : texte au-dessus du compte à rebours de la pause",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "stage.pause.over": {
+   "text": "La pause est terminée",
+   "context": "Scène : message quand le compte à rebours de la pause arrive à zéro",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "stage.pause.over2": {
+   "text": "Nous reprenons dans un instant",
+   "context": "Scène : second message quand la pause est terminée",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "pause.hint": {
+   "text": "Pause prévue : {n} min, hors des minutes de travail. « Démarrer la pause » lance le compte à rebours affiché sur la scène. Quand la pause est finie, passer à la phase suivante.",
+   "context": "Console : aide pendant une étape de pause. {n} = durée prévue en minutes",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "pause.start": {
+   "text": "Démarrer la pause",
+   "context": "Console : bouton qui démarre la pause et le compte à rebours de la scène",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "pause.started": {
+   "text": "Pause démarrée à {at}.",
+   "context": "Console : rappel après le démarrage de la pause. {at} = heure",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "pause.left": {
+   "text": "Temps restant : {t}",
+   "context": "Console : temps restant de la pause. {t} = minutes:secondes",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "pause.over": {
+   "text": "Le temps de pause est écoulé.",
+   "context": "Console : quand le compte à rebours de la pause est à zéro",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "train.b.pause.ok": {
+   "text": "Pause démarrée : la scène a affiché le compte à rebours.",
+   "context": "Bilan d'entraînement : la pause a été démarrée",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "train.b.pause.ko": {
+   "text": "Pause non démarrée : les participants n'ont pas vu de compte à rebours.",
+   "context": "Bilan d'entraînement : la pause n'a pas été démarrée",
+   "status": "source",
+   "version": "0.6.0"
+  },
+  "train.tip.pause": {
+   "text": "Dans une étape de pause, appuyer sur « Démarrer la pause » : la scène affiche le temps restant.",
+   "context": "Bilan d'entraînement : conseil sur la pause",
+   "status": "source",
+   "version": "0.6.0"
   },
   "plain.hint.accueil": {
    "text": "Accueillir les participants et donner les consignes (voir le guide).",
@@ -1249,10 +1339,10 @@
    "version": "0.4.0"
   },
   "tour.run.4": {
-   "text": "Pause fige les comptes à rebours. Incident technique note l'heure d'un incident en un clic.",
+   "text": "Pause fige les comptes à rebours. Repère (M) horodate un instant. Incident technique note le début en un clic ; « Incident terminé » note la fin et la durée.",
    "context": "Visite guidée, séance",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.7.0"
   },
   "tour.run.5": {
    "text": "Quand la phase est terminée, passez à la suivante ici.",
@@ -1339,13 +1429,13 @@
    "version": "0.4.0"
   },
   "pres.title": {
-   "text": "Présentation de l'outil",
+   "text": "Scoville Deck : présentation de l'outil",
    "context": "Titre de la page de présentation animée",
    "status": "source",
    "version": "0.4.0"
   },
   "pres.sub": {
-   "text": "Outil de manipulation des cartes, focus groups lab2school4all",
+   "text": "Scoville Deck, outil de manipulation des cartes (focus groups Lab2School4All)",
    "context": "Sous-titre de la page de présentation",
    "status": "source",
    "version": "0.4.0"
@@ -1585,7 +1675,7 @@
    "version": "0.4.0"
   },
   "memo.title": {
-   "text": "Aide-mémoire du modérateur",
+   "text": "Scoville Deck : aide-mémoire du modérateur",
    "context": "Titre de l'aide-mémoire imprimable",
    "status": "source",
    "version": "0.4.0"
@@ -2742,6 +2832,18 @@
    "status": "source",
    "version": "0.1.0"
   },
+  "err.dans_une_pause": {
+   "text": "Une étape de pause est en cours : elle a son propre compte à rebours",
+   "context": "Message d'erreur bref de la console",
+   "status": "source",
+   "version": "0.1.0"
+  },
+  "err.pas_une_pause": {
+   "text": "Ce n'est pas une étape de pause",
+   "context": "Message d'erreur bref de la console",
+   "status": "source",
+   "version": "0.1.0"
+  },
   "err.note_vide": {
    "text": "La note est vide",
    "context": "Message d'erreur bref de la console",
@@ -2850,6 +2952,420 @@
    "status": "source",
    "version": "0.1.0"
   },
+  "phase.echange_manuels": {
+   "text": "Échange sur les manuels actuels",
+   "context": "Nom de phase : échange libre sur les manuels actuels",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "phase.manuel_ideal": {
+   "text": "Manuel idéal",
+   "context": "Nom de phase : échange libre sur le manuel scolaire idéal",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "echange.st.todo": {
+   "text": "À poser",
+   "context": "Console, échange libre : état d'une question pas encore affichée",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "echange.st.cur": {
+   "text": "En cours",
+   "context": "Console, échange libre : état de la question affichée sur la scène",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "echange.st.done": {
+   "text": "Posée",
+   "context": "Console, échange libre : état d'une question déjà affichée",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "echange.relances": {
+   "text": "Relances possibles :",
+   "context": "Console, échange libre : titre de la liste des relances (visibles du modérateur seul)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "echange.prev": {
+   "text": "Question précédente",
+   "context": "Console, échange libre : bouton qui réaffiche la question précédente",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "echange.next": {
+   "text": "Question suivante",
+   "context": "Console, échange libre : bouton qui affiche la question suivante sur la scène",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "echange.first": {
+   "text": "Afficher la première question",
+   "context": "Console, échange libre : bouton quand aucune question n'est encore affichée",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "echange.notes.hint": {
+   "text": "Les notes brèves sont rattachées à la question en cours.",
+   "context": "Console, échange libre : rappel sous les boutons",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "echange.absent": {
+   "text": "Aucune question disponible pour cette étape : mener l'échange à l'oral. Les notes restent possibles.",
+   "context": "Console, échange libre : fichier de questions absent ou population sans libellé",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "keyhelp.qnext": {
+   "text": "question suivante",
+   "context": "Rappel des touches : action (échange libre)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "keyhelp.qprev": {
+   "text": "question précédente",
+   "context": "Rappel des touches : action (échange libre)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "key.shift": {
+   "text": "Maj",
+   "context": "Nom de la touche Majuscule sur un bouton ou un rappel de touches",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "check.plan": {
+   "text": "Plan de la séance",
+   "context": "Vérification au démarrage : somme des durées des étapes",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "check.plan.diff": {
+   "text": "{total} min prévues au lieu de {expected} (travail : {work} min, pauses : {breaks} min). Information seulement : rien n'est bloqué.",
+   "context": "Vérification au démarrage : le plan ne totalise pas la durée attendue",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "check.questions": {
+   "text": "Questions des échanges libres",
+   "context": "Vérification au démarrage",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "check.questions.err": {
+   "text": "{name} : aucune question trouvée (fichier absent ou population sans libellé). L'échange se fera à l'oral.",
+   "context": "Vérification au démarrage. {name} = nom de l'étape",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "dlg.next.body.q": {
+   "text": "{n} question(s) n'ont pas été affichées. Elles seront consignées comme non traitées.",
+   "context": "Confirmation avant de quitter un échange libre",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.pas_un_echange": {
+   "text": "Indisponible dans cette phase",
+   "context": "Message d'erreur bref de la console (échange libre)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.pas_de_question": {
+   "text": "Aucune question disponible",
+   "context": "Message d'erreur bref de la console (échange libre)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.pas_de_precedente": {
+   "text": "C'est déjà la première question",
+   "context": "Message d'erreur bref de la console (échange libre)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.derniere_question": {
+   "text": "C'est la dernière question",
+   "context": "Message d'erreur bref de la console (échange libre)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "train.b.echange": {
+   "text": "Échanges libres : question affichée ({n} sur {total}).",
+   "context": "Bilan d'entraînement : questions des échanges libres affichées",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "train.tip.echange": {
+   "text": "Affichez la question avec N : la scène la montre en texte seul.",
+   "context": "Bilan d'entraînement : conseil sur les échanges libres",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "console.repere": {
+   "text": "Repère",
+   "context": "Bouton de la barre du haut : horodate un instant de la séance (console seulement)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "repere.logged": {
+   "text": "Repère posé à {at}",
+   "context": "Message bref après un clic sur Repère. {at} = heure hh:mm:ss",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "repere.label": {
+   "text": "Repère de {at} : note facultative",
+   "context": "Ligne de saisie du repère. {at} = heure du repère",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "repere.ph": {
+   "text": "Note brève, Entrée pour enregistrer",
+   "context": "Texte d'exemple du champ de note d'un repère",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "repere.saved": {
+   "text": "Note du repère enregistrée",
+   "context": "Message bref",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "keyhelp.repere": {
+   "text": "repère",
+   "context": "Rappel des touches : action",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "effectif.info": {
+   "text": "{n} présents : FG maintenu, inclusion à décider",
+   "context": "Bandeau d'information quand l'effectif est juste au minimum. {n} = nombre de présents",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "effectif.info.hint": {
+   "text": "Le FG est mené dès 3 présents ; l'inclusion dans l'analyse se décide ensuite.",
+   "context": "Infobulle du bandeau d'effectif",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "effectif.bas": {
+   "text": "Moins de {min} présents ({n}) : effectif sous le minimum",
+   "context": "Alerte quand l'effectif est sous le minimum. {n} = présents, {min} = minimum",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "effectif.bas.hint": {
+   "text": "Sous {min} présents, la séance n'a pas l'effectif minimum. La décision de poursuivre et d'inclure est prise ensuite ; l'effectif minimum atteint est exporté.",
+   "context": "Infobulle de l'alerte d'effectif",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "pause.presents.title": {
+   "text": "Présents à la reprise",
+   "context": "Titre du bloc de confirmation des présents pendant une pause",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "pause.presents.confirm": {
+   "text": "Confirmer les présents ({n})",
+   "context": "Bouton. {n} = nombre de présents",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "pause.presents.done": {
+   "text": "Présents confirmés à {at} ({n})",
+   "context": "Après la confirmation. {at} = heure, {n} = nombre de présents",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "pause.presents.hint": {
+   "text": "Sans confirmation, les présents du moment sont enregistrés à la reprise (mode implicite).",
+   "context": "Aide sous le bouton de confirmation des présents",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.pop.title": {
+   "text": "Type d'incident",
+   "context": "Ligne de saisie de l'incident : titre de la liste des types",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.type.connexion": {
+   "text": "Connexion",
+   "context": "Type d'incident technique",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.type.audio": {
+   "text": "Audio",
+   "context": "Type d'incident technique",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.type.video": {
+   "text": "Vidéo",
+   "context": "Type d'incident technique",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.type.plateforme_visio": {
+   "text": "Plateforme de visio",
+   "context": "Type d'incident technique",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.type.sd": {
+   "text": "Scoville Deck",
+   "context": "Type d'incident technique",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.type.autre": {
+   "text": "Autre",
+   "context": "Type d'incident technique",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.type.non_precise": {
+   "text": "Non précisé",
+   "context": "Type d'incident technique",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.end": {
+   "text": "Incident terminé",
+   "context": "Bouton qui horodate la fin de l'incident technique et sa durée",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.close": {
+   "text": "Fermer",
+   "context": "Bouton qui ferme la ligne de saisie de l'incident (l'incident reste ouvert)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.set": {
+   "text": "Préciser le type",
+   "context": "Bouton de la puce d'incident ouvert : rouvre la liste des types",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.chip": {
+   "text": "Incident en cours ({type}) :",
+   "context": "Puce d'alerte d'un incident ouvert, suivie de sa durée",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "incident.ended.toast": {
+   "text": "Incident terminé, durée enregistrée",
+   "context": "Message bref",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.repere_inconnu": {
+   "text": "Repère inconnu",
+   "context": "Message d'erreur bref de la console",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.incident_inconnu": {
+   "text": "Incident inconnu ou déjà terminé",
+   "context": "Message d'erreur bref de la console",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.pas_de_pause": {
+   "text": "Pas de pause en cours",
+   "context": "Message d'erreur bref de la console",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.view.adapt": {
+   "text": "Montrer l'adaptation",
+   "context": "Discussion, console : bouton qui affiche l'adaptation sur la scène",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.view.orig": {
+   "text": "Revenir à l'original",
+   "context": "Discussion, console : bouton qui réaffiche l'exercice original sur la scène",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.vue.original": {
+   "text": "Scène : l'exercice original",
+   "context": "Discussion, console : ce que la scène affiche",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.vue.adaptation": {
+   "text": "Scène : l'adaptation",
+   "context": "Discussion, console : ce que la scène affiche",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.noadapt": {
+   "text": "Pas d'adaptation pour cette carte dans le manifeste : seul l'original peut être montré.",
+   "context": "Discussion, console : bouton de bascule désactivé, explication",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.none.motif": {
+   "text": "Aucune carte n'a été placée en Difficile ou en Impossible au tri : la scène reste vide.",
+   "context": "Discussion ou jugement sans carte, motif affiché sur la console",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.st.todo": {
+   "text": "À faire",
+   "context": "Discussion, console : état d'une carte éligible dans la liste",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.st.cur": {
+   "text": "En cours",
+   "context": "Discussion, console : état d'une carte éligible dans la liste",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.st.done": {
+   "text": "Traitée",
+   "context": "Discussion, console : état d'une carte éligible dans la liste",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "disc.st.skipped": {
+   "text": "Non traitée",
+   "context": "Discussion, console : état d'une carte éligible dans la liste",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "console.finishphase": {
+   "text": "Terminer la phase",
+   "context": "Bouton de passage à la suite quand la phase n'a rien à traiter (discussion ou jugement sans carte)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "keyhelp.bascule": {
+   "text": "original ou adaptation",
+   "context": "Rappel des touches : action (discussion)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.pas_de_discussion": {
+   "text": "Indisponible dans cette phase",
+   "context": "Message d'erreur bref de la console (discussion)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.pas_d_adaptation": {
+   "text": "Pas d'adaptation pour cette carte",
+   "context": "Message d'erreur bref de la console (discussion)",
+   "status": "source",
+   "version": "0.7.0"
+  },
   "pop.enseignants_ordinaires": {
    "text": "Enseignants ordinaires",
    "context": "Population du FG (code de la configuration)",
@@ -2861,6 +3377,1620 @@
    "context": "Population du FG (code de la configuration)",
    "status": "source",
    "version": "0.1.0"
+  },
+  "phase.journal": {
+   "text": "Journal du modérateur",
+   "context": "Nom de l'étape 10 (après la séance)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "console.endsession": {
+   "text": "Participants partis : fin de la séance",
+   "context": "Clôture, console : bouton qui termine la séance (arrête les chronos, horodate la fin, enregistre les présents)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "dlg.end.title": {
+   "text": "Terminer la séance ?",
+   "context": "Clôture : titre de la confirmation",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "dlg.end.body": {
+   "text": "Les chronos s'arrêtent et les présents à la fin sont enregistrés. Pensez ensuite à arrêter l'enregistrement de la visio et l'audio local.",
+   "context": "Clôture : texte de la confirmation",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "dlg.end.ok": {
+   "text": "Oui, la séance est terminée",
+   "context": "Clôture : bouton de confirmation",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.rec.reminder": {
+   "text": "Arrêtez l'enregistrement de la visio et l'audio local de secours avant de fermer la console.",
+   "context": "Fin de séance, console : rappel",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.export.title": {
+   "text": "Vérification de l'export",
+   "context": "Fin de séance, console : titre du bloc de vérification de l'export",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.export.last": {
+   "text": "Dernière écriture : {at}",
+   "context": "Fin de séance : {at} = hh:mm:ss, ou « jamais »",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.export.events": {
+   "text": "{n} événements dans le journal de séance",
+   "context": "Fin de séance : nombre d'événements du journal",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.export.state": {
+   "text": "État de la sauvegarde : {etat}",
+   "context": "Fin de séance : {etat} = ok, en retard, en échec ou absente",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.export.st.ok": {
+   "text": "à jour",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.export.st.none": {
+   "text": "rien d'écrit",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.export.st.error": {
+   "text": "en échec",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.export.st.stale": {
+   "text": "en retard",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "end.export.st.off": {
+   "text": "absente",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.open": {
+   "text": "Ouvrir le journal",
+   "context": "Fin de séance, console : bouton qui ouvre la page Journal du modérateur",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.title": {
+   "text": "Journal du modérateur",
+   "context": "Titre de la page Journal",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.practice": {
+   "text": "Entraînement : ce journal n'est jamais écrit dans un export de séance.",
+   "context": "Page Journal en mode entraînement",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.draft": {
+   "text": "Brouillon enregistré automatiquement dans le journal de séance ; la reprise est possible après un rechargement.",
+   "context": "Page Journal : rappel de l'enregistrement automatique",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.names": {
+   "text": "P1 à P6, jamais de noms",
+   "context": "Page Journal : rappel près de chaque champ de saisie",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.rien": {
+   "text": "Rien à signaler",
+   "context": "Page Journal : case à cocher qui distingue « rien » de « oublié »",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.nav": {
+   "text": "Blocs du journal",
+   "context": "Page Journal : nom de la barre de progression",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.go": {
+   "text": "Aller au bloc {name}",
+   "context": "Page Journal : lien vers un bloc",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.select.none": {
+   "text": "Choisir…",
+   "context": "Page Journal : première option d'une liste déroulante",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.close": {
+   "text": "Clôturer le journal",
+   "context": "Page Journal : bouton de clôture",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.reclose": {
+   "text": "Clôturer à nouveau",
+   "context": "Page Journal : bouton de clôture après une première clôture",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.close.hint": {
+   "text": "Obligatoire manquant : {n} champ(s). Les blocs concernés sont signalés dans la barre du haut.",
+   "context": "Page Journal : raison pour laquelle la clôture est impossible",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.closed": {
+   "text": "Journal clôturé le {at}. Il reste modifiable : chaque modification est horodatée.",
+   "context": "Page Journal : état après la clôture. {at} = date et heure",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.export": {
+   "text": "Télécharger le journal (JSON et texte)",
+   "context": "Page Journal : bouton de téléchargement",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.export.hint": {
+   "text": "Rangez ces deux fichiers dans le même dossier que l'export de la séance (le navigateur ne peut pas écrire à côté du fichier de séance).",
+   "context": "Page Journal : rappel après la clôture",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.mod.title": {
+   "text": "Modifications après clôture ({n})",
+   "context": "Page Journal : liste des modifications horodatées",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.by.at": {
+   "text": "Date et heure : {at}",
+   "context": "Page Journal : date et heure automatiques",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.reperes.title": {
+   "text": "Repères posés pendant la séance",
+   "context": "Page Journal : liste horodatée des repères",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.reperes.none": {
+   "text": "Aucun repère posé.",
+   "context": "Page Journal",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.st.rempli": {
+   "text": "rempli",
+   "context": "Page Journal : état d'un bloc dans la barre de progression (texte et icône, pas la couleur seule)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.st.rien": {
+   "text": "rien à signaler",
+   "context": "Page Journal : état d'un bloc dans la barre de progression (texte et icône, pas la couleur seule)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.st.a_remplir": {
+   "text": "à remplir",
+   "context": "Page Journal : état d'un bloc dans la barre de progression (texte et icône, pas la couleur seule)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.st.manquant": {
+   "text": "obligatoire manquant",
+   "context": "Page Journal : état d'un bloc dans la barre de progression (texte et icône, pas la couleur seule)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.b.A": {
+   "text": "A. Récapitulatif",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.b.B": {
+   "text": "B. Statut de la séance",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.b.C": {
+   "text": "C. Fidélité au protocole",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.b.D": {
+   "text": "D. Dynamiques observées",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.b.E": {
+   "text": "E. Incidents non techniques",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.b.F": {
+   "text": "F. Pour le gel du guide et l'outil",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.b.G": {
+   "text": "G. Suites et vérifications",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.readonly": {
+   "text": "Lecture seule : calculé depuis la séance, rien à retaper.",
+   "context": "Page Journal, bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.fg": {
+   "text": "FG {id}, pays {pays}, langue {langue}, population {pop}",
+   "context": "Bloc A : identité du FG",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.date": {
+   "text": "Séance du {date}",
+   "context": "Bloc A : date",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.versions": {
+   "text": "Versions : outil {outil}, guide {guide}",
+   "context": "Bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.effectif": {
+   "text": "Effectif : {go} au Go, minimum {min}, {fin} à la fin",
+   "context": "Bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.mouvements": {
+   "text": "Arrivées et départs : {liste}",
+   "context": "Bloc A. {liste} = P1 arrivé à hh:mm:ss, ...",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.mouv.in": {
+   "text": "{p} arrivé à {at}",
+   "context": "Bloc A : arrivée",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.mouv.out": {
+   "text": "{p} parti à {at}",
+   "context": "Bloc A : départ",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.aucun": {
+   "text": "aucun",
+   "context": "Bloc A : liste vide",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.etapes": {
+   "text": "Étapes (prévu, réel, écart)",
+   "context": "Bloc A : titre du tableau des étapes",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.etape": {
+   "text": "{nom} : {prevu} min prévues, {reel} min réelles, écart {ecart} min",
+   "context": "Bloc A : une étape",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.pauses": {
+   "text": "Pauses : {liste} ; pause imprévue cumulée : {globale} min",
+   "context": "Bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.cartes": {
+   "text": "Cartes (tri, discussion, jugement)",
+   "context": "Bloc A : titre du tableau des cartes",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.carte": {
+   "text": "{id} : placements {placements} ; tri {tri} ; discussion {disc} ; jugement {juge}",
+   "context": "Bloc A : une carte",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.st.traitee": {
+   "text": "traitée",
+   "context": "Bloc A : état d'une carte",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.st.non_traitee": {
+   "text": "non traitée",
+   "context": "Bloc A : état d'une carte",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.st.sautee": {
+   "text": "sautée",
+   "context": "Bloc A : état d'une carte",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.na": {
+   "text": "sans objet",
+   "context": "Bloc A : phase non concernée par la carte",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.questions": {
+   "text": "Questions rituelles passées sans la question : {n}{motifs}",
+   "context": "Bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.incidents": {
+   "text": "Incidents techniques : {n}",
+   "context": "Bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.incident": {
+   "text": "{id} à {at} : {type}, {duree} min{ouvert}",
+   "context": "Bloc A : un incident. {ouvert} = texte si jamais clos",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.incident.open": {
+   "text": " (jamais clos)",
+   "context": "Bloc A : incident non clos",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.reperes": {
+   "text": "Repères posés : {n}",
+   "context": "Bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.zoom": {
+   "text": "Zoom du groupe : {niveau} %{defaut} ; relevé de calibration {releve}",
+   "context": "Bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.defaut": {
+   "text": " (valeur par défaut)",
+   "context": "Bloc A : valeur non modifiée",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.releve.defaut": {
+   "text": "inchangé (valeurs par défaut)",
+   "context": "Bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.a.releve.saisi": {
+   "text": "renseigné",
+   "context": "Bloc A",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.B.statut": {
+   "text": "Statut de la séance",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.B.statut_motif": {
+   "text": "Motif si la séance n'est pas menée en entier (déconnexions, moins de 3 participants, autre)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.B.donnees": {
+   "text": "Données utilisables",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.B.donnees_motif": {
+   "text": "Motif de la réserve ou de la décision à prendre (notamment avec 3 participants)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.C.ecarts": {
+   "text": "Écarts au guide non tracés par l'outil (consignes reformulées, relances improvisées, ordre modifié, questions ajoutées ou sautées)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.C.ecarts_etapes": {
+   "text": "Étapes concernées par les écarts",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.C.etapes_longues": {
+   "text": "Étapes trop longues",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.C.etapes_courtes": {
+   "text": "Étapes trop courtes",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.D.dynamique": {
+   "text": "Dynamique générale du groupe (prises de parole, retrait, accord, désaccord)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.D.tres_presents": {
+   "text": "Participants très présents",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.D.peu_intervenus": {
+   "text": "Participants peu intervenus",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.D.desaccords": {
+   "text": "Moments de désaccord marquants (carte ou sujet)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.D.orientation": {
+   "text": "Moments où le modérateur pense avoir orienté les réponses",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.D.fatigue": {
+   "text": "Fatigue ou baisse d'attention",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.D.fatigue_etape": {
+   "text": "Étape où la fatigue a été observée",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.E.types": {
+   "text": "Incidents non techniques",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.E.description": {
+   "text": "Description des incidents",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.E.etapes": {
+   "text": "Étapes concernées",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.E.repere": {
+   "text": "Repère de temps",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.F.guide": {
+   "text": "Remarques sur le guide (consignes peu claires, formulations, ordre, durées)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.F.guide_etapes": {
+   "text": "Étapes du guide concernées",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.F.sd": {
+   "text": "Remarques sur SD (bogue, lisibilité, ergonomie)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.F.cartes": {
+   "text": "Cartes dont la description ou l'adaptation a posé problème",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.F.cartes_texte": {
+   "text": "Précisions sur ces cartes",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.G.suivi": {
+   "text": "Suivi à faire (sans noms)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.G.verifs": {
+   "text": "Vérifications",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.G.verifs_motif": {
+   "text": "Motif si une vérification n'est pas faite",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.f.G.rempli_par": {
+   "text": "Rempli par (initiales, assistant éventuel)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.statut.entier": {
+   "text": "Menée en entier",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.statut.ecourtee": {
+   "text": "Écourtée",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.statut.interrompue": {
+   "text": "Interrompue",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.donnees.oui": {
+   "text": "Oui",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.donnees.oui_reserve": {
+   "text": "Oui avec réserve",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.donnees.non": {
+   "text": "Non",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.donnees.a_decider": {
+   "text": "À décider",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.fatigue.aucune": {
+   "text": "Aucune",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.fatigue.legere": {
+   "text": "Légère",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.fatigue.nette": {
+   "text": "Nette",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.interruption_exterieure": {
+   "text": "Interruption extérieure",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.bruit_gene": {
+   "text": "Bruit ou gêne",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.participant_difficulte": {
+   "text": "Participant en difficulté",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.tension": {
+   "text": "Tension entre participants",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.arrivee_depart": {
+   "text": "Arrivée tardive ou départ anticipé",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.identifiant_cite": {
+   "text": "Nom ou information identifiante cités à l'oral (à anonymiser dans la transcription)",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.tiers_present": {
+   "text": "Tiers présent",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.autre": {
+   "text": "Autre",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.verifs.export_json": {
+   "text": "Export JSON complet vérifié",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.verifs.audio_local": {
+   "text": "Audio local sauvegardé",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.verifs.visio_recuperee": {
+   "text": "Enregistrement de la visio récupéré",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.o.verifs.marque_sync": {
+   "text": "Marque de synchronisation présente",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.md.title": {
+   "text": "Journal du modérateur : {fg}",
+   "context": "Fichier .md : titre",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.md.fg": {
+   "text": "FG {id}, pays {pays}, langue {langue}, population {population}",
+   "context": "Fichier .md",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.md.versions": {
+   "text": "Outil {outil}, guide {guide}",
+   "context": "Fichier .md",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.md.effectif": {
+   "text": "Effectif : {go} au Go, minimum {min}, {fin} à la fin",
+   "context": "Fichier .md",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.md.incidents": {
+   "text": "Incidents techniques : {n}",
+   "context": "Fichier .md",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.md.reperes": {
+   "text": "Repères posés : {n}",
+   "context": "Fichier .md",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.md.modifs": {
+   "text": "Modifications après clôture",
+   "context": "Fichier .md",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "journal.md.close": {
+   "text": "Clôturé le {t}",
+   "context": "Fichier .md",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.journal_apres_fin": {
+   "text": "Le journal s'ouvre après la fin de la séance",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.pas_de_journal": {
+   "text": "Pas de journal dans ce plan",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.champ_inconnu": {
+   "text": "Champ de journal inconnu",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.journal_incomplet": {
+   "text": "Champs obligatoires manquants",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "err.journal_non_cloture": {
+   "text": "Clôturez d'abord le journal",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "check.link.blocked": {
+   "text": "Ouverture de la scène bloquée tant qu'une vérification échoue : {what}.",
+   "context": "Démarrage, étape 1 : raison du blocage du bouton « Ouvrir la scène »",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "check.link.planb": {
+   "text": "Plan B : réessayez, rechargez la page, vérifiez la connexion au site des cartes, ou utilisez un autre navigateur.",
+   "context": "Démarrage : conduite à tenir quand une vérification échoue",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "check.retry": {
+   "text": "Réessayer",
+   "context": "Démarrage : bouton qui refait les vérifications bloquantes (rechargement des cartes)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "check.blocker.cards": {
+   "text": "cartes non chargées",
+   "context": "Démarrage : vérification bloquante",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "check.blocker.store": {
+   "text": "stockage de reprise indisponible",
+   "context": "Démarrage : vérification bloquante",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "brand.name": {
+   "text": "Scoville Deck",
+   "context": "Nom de l'outil (deux mots), abrégé SD",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "brand.alt": {
+   "text": "Scoville Deck, SD",
+   "context": "Texte alternatif du logo de l'outil",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "credits.line": {
+   "text": "Conçu par {auteur} ({affiliation}), développé avec Claude (Anthropic), dans le cadre du projet {projet}.",
+   "context": "Ligne de crédit. {auteur}, {affiliation} et {projet} viennent de config/outil.json (credits) : jamais en dur",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "credits.ue.mention": {
+   "text": "Funded by the European Union",
+   "context": "Mention de financement européen : en anglais dans les deux langues, identique dans fr.json et en.json (exigence de la convention de subvention)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "credits.ue.decharge": {
+   "text": "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency (REA). Neither the European Union nor the granting authority can be held responsible for them. Grant Agreement No {convention}.",
+   "context": "Décharge standard du financement européen : texte anglais dans les deux langues, identique dans fr.json et en.json. {convention} = numéro de la convention (config/outil.json). Le nom de l'autorité (REA) est à confirmer",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "credits.ue.alt": {
+   "text": "Funded by the European Union",
+   "context": "Texte alternatif de l'emblème de l'Union européenne",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "credits.licence": {
+   "text": "Tous droits réservés. Licence à définir.",
+   "context": "Licence provisoire de l'outil (aucun fichier LICENSE tant qu'elle n'est pas confirmée)",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "credits.exclus": {
+   "text": "Les exercices, adaptations et cartes affichés par l'outil appartiennent à leurs auteurs et ne sont pas couverts par la licence de l'outil.",
+   "context": "Panneau « À propos » : ce que la licence de l'outil ne couvre pas",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "about.link": {
+   "text": "À propos",
+   "context": "Lien de la console qui ouvre le panneau « À propos »",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "about.title": {
+   "text": "À propos de Scoville Deck",
+   "context": "Titre du panneau « À propos »",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "about.version": {
+   "text": "Scoville Deck version {version}",
+   "context": "Panneau « À propos » : nom et version",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "about.funding": {
+   "text": "Financement",
+   "context": "Panneau « À propos » : titre du bloc de financement",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "about.licence": {
+   "text": "Licence",
+   "context": "Panneau « À propos » : titre du bloc de licence",
+   "status": "source",
+   "version": "0.7.0"
+  },
+  "phase.cartes_1": {
+   "text": "Cartes, première partie",
+   "context": "Nom de phase : première moitié des cartes (profil « FG pratiques »)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "phase.cartes_2": {
+   "text": "Cartes, seconde partie",
+   "context": "Nom de phase : seconde moitié des cartes (profil « FG pratiques »)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pop.pilote": {
+   "text": "Pilote",
+   "context": "Population du FG pilote (code de la configuration)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.none": {
+   "text": "Aucune carte dans cette partie : passer à l'étape suivante.",
+   "context": "Module cartes, console : liste vide",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.domaine.langue": {
+   "text": "Langue",
+   "context": "Module cartes, console : domaine de la carte (étiquette du manifeste)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.domaine.maths": {
+   "text": "Mathématiques",
+   "context": "Module cartes, console : domaine de la carte (étiquette du manifeste)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.question.title": {
+   "text": "Question à poser (console seulement)",
+   "context": "Module cartes, console : titre du bloc de la question par carte. Jamais affichée sur la scène",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.relance.title": {
+   "text": "Relance neutre",
+   "context": "Module cartes, console : relance qui ouvre la dissidence",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.relance.btn": {
+   "text": "Relance posée",
+   "context": "Module cartes, console : bouton qui journalise la relance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.relance.none": {
+   "text": "Relance non posée sur cette carte",
+   "context": "Module cartes, console : état de la relance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.relance.done": {
+   "text": "Relance posée {n} fois, la dernière à {at}",
+   "context": "Module cartes, console : état de la relance. {n} = nombre, {at} = heure hh:mm:ss",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.reponses.title": {
+   "text": "Réponses légitimes à noter (une ou plusieurs)",
+   "context": "Module cartes, console : étiquettes de note rapide, journalisées",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "consignes.draft": {
+   "text": "texte de travail",
+   "context": "Étiquette à côté d'un texte de protocole au statut draft (question, relance, consigne)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "consignes.absentes": {
+   "text": "Texte du protocole introuvable (fichier {fichier}) : mener l'échange à l'oral, les notes restent possibles.",
+   "context": "Alerte console : fichier de consignes absent ou sans texte dans cette langue",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "consigne.lue": {
+   "text": "Consigne lue",
+   "context": "Accueil, console : bouton qui horodate la lecture de la consigne de dissidence",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "consigne.lue.hint": {
+   "text": "À lire une seule fois, puis cliquer",
+   "context": "Accueil, console : aide près du bouton",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "consigne.lue.done": {
+   "text": "Lue à {at}",
+   "context": "Accueil, console : confirmation. {at} = heure hh:mm:ss",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "keyhelp.rep": {
+   "text": "noter une réponse",
+   "context": "Rappel des touches : action (cartes)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "keyhelp.relance": {
+   "text": "relance posée",
+   "context": "Rappel des touches : action (cartes)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "journal.a.cartes.pratiques": {
+   "text": "Cartes (réponses notées et relances)",
+   "context": "Journal, bloc A : titre du tableau des cartes (profil sans tri)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "journal.a.carte.pratiques": {
+   "text": "{id} : {statut} ; réponses notées : {reponses} ; relances posées : {relances}",
+   "context": "Journal, bloc A : une carte (profil sans tri). {statut} = traitée, non traitée ou sautée",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "journal.a.rep.rien_a_adapter": {
+   "text": "rien à adapter",
+   "context": "Journal, bloc A : réponse notée",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "journal.a.rep.inadaptable": {
+   "text": "inadaptable",
+   "context": "Journal, bloc A : réponse notée",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "journal.a.rep.enfant_compense": {
+   "text": "l'enfant pourrait compenser",
+   "context": "Journal, bloc A : réponse notée",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.mot.carte": {
+   "text": "Carte",
+   "context": "Tableau : mot du titre d'un cadre (« Carte 7 : original »), visible en console seulement",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.mot.original": {
+   "text": "original",
+   "context": "Tableau : mot du titre d'un cadre, version de départ (console)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.original": {
+   "text": "Original",
+   "context": "Tableau : nom de la version de départ d'une carte (bouton de la console, titre du cadre sur la scène)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.barre": {
+   "text": "Commandes du tableau",
+   "context": "Tableau : nom accessible de la barre de commandes",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.versions": {
+   "text": "Versions de la carte",
+   "context": "Tableau : nom accessible du groupe de boutons original, A, B, C",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.nouvelle": {
+   "text": "Nouvelle adaptation",
+   "context": "Tableau : copie vierge de l'original, placée à droite (A, B, C...)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.dupliquer": {
+   "text": "Dupliquer l'adaptation",
+   "context": "Tableau : copie de l'adaptation courante avec son dessin",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.titre": {
+   "text": "Scoville Deck : rejeu du journal du tableau",
+   "context": "Page de rejeu : titre de l'onglet",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.barre": {
+   "text": "Commandes du rejeu",
+   "context": "Page de rejeu : nom accessible de la barre de commandes",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.journal": {
+   "text": "1. Journal (.jsonl ou sauvegarde .json)",
+   "context": "Page de rejeu : bouton de choix du journal",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.images": {
+   "text": "2. Images des cartes (dossier cartes_fg)",
+   "context": "Page de rejeu : bouton de choix des images des cartes",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.lecture": {
+   "text": "Lecture",
+   "context": "Page de rejeu : bouton de lecture automatique",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.pause": {
+   "text": "Pause",
+   "context": "Page de rejeu : bouton de pause de la lecture",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.geste": {
+   "text": "Geste",
+   "context": "Page de rejeu : étiquette du curseur",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.position": {
+   "text": "Position dans le journal",
+   "context": "Page de rejeu : nom accessible du curseur",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.invite": {
+   "text": "Choisir un journal de gestes, puis les images des cartes qu'il cite.",
+   "context": "Page de rejeu : message de départ",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.info.geste": {
+   "text": "Geste {k} sur {n} : carte {carte}, {version}, {outil}, {action}, {t} s",
+   "context": "Page de rejeu : description du geste affiché",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.info.total": {
+   "text": "{n} gestes",
+   "context": "Page de rejeu : nombre de gestes du journal chargé",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.version.original": {
+   "text": "original",
+   "context": "Page de rejeu : version de départ de la carte",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.version.autre": {
+   "text": "version {v}",
+   "context": "Page de rejeu : adaptation A, B, C...",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.chaine.ok": {
+   "text": "Chaîne de hachage intacte",
+   "context": "Page de rejeu : le journal n'a pas été modifié",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.chaine.ko": {
+   "text": "Chaîne rompue au maillon {i}",
+   "context": "Page de rejeu : le journal a été modifié ou tronqué",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "rejeu.manque": {
+   "text": "{n} image(s) de carte manquante(s)",
+   "context": "Page de rejeu : images à choisir pour voir les cartes",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "dlg.skiprel": {
+   "text": "Passer sans la relance",
+   "context": "Boîte de dialogue : Carte suivante alors que la relance n'a pas été posée (module cartes)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.relance.faite": {
+   "text": "Relance posée sur cette carte",
+   "context": "Module cartes : info-bulle du bouton de relance une fois la relance posée",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "cartes.probleme.btn": {
+   "text": "Carte à problème",
+   "context": "Module cartes, console : bascule qui signale la carte courante au journal (touche P)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "keyhelp.probleme": {
+   "text": "carte à problème",
+   "context": "Rappel des touches : action (cartes)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "journal.a.relance.passee": {
+   "text": "relance non posée ({motif})",
+   "context": "Journal, bloc A : carte passée sans la relance. {motif} = temps, incident ou autre",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "journal.a.probleme.carte": {
+   "text": "signalée à problème",
+   "context": "Journal, bloc A : carte signalée pendant la séance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "journal.a.problemes": {
+   "text": "Cartes signalées à problème pendant la séance",
+   "context": "Journal, bloc A : liste des cartes signalées",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.pointeur": {
+   "text": "Pointeur",
+   "context": "Tableau : bouton qui montre ou cache, sur la scène, le point qui suit la souris du modérateur",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.pointeur.info": {
+   "text": "Montre aux participants, sur la scène, où se trouve votre souris au-dessus du dessin",
+   "context": "Tableau : info-bulle du bouton Pointeur",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_pointeur": {
+   "text": "Tableau : pointeur inconnu « {pointeur} » (survol ou aucun).",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.ensemble": {
+   "text": "Vue d'ensemble",
+   "context": "Tableau : cadre toutes les versions de la carte (original et adaptations) pour les comparer",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.recentrer": {
+   "text": "Recentrer",
+   "context": "Tableau : ramène la vue sur la version courante",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.rappel": {
+   "text": "P1 à P6, jamais de noms",
+   "context": "Tableau : rappel permanent près du dessin (aucun nom de participant dans le dessin)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.panneau": {
+   "text": "Consigne, notes et présents",
+   "context": "Tableau : nom accessible du panneau latéral",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.panneau.ouvrir": {
+   "text": "Consigne et notes",
+   "context": "Tableau : bouton qui ouvre le panneau (question, relance, notes rapides, présents)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.panneau.replier": {
+   "text": "Replier le panneau",
+   "context": "Tableau : bouton qui replie le panneau",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.alerte.sauvegarde": {
+   "text": "Sauvegarde du dessin indisponible : exporter le journal du tableau régulièrement.",
+   "context": "Tableau : avertissement si l'écriture dans le navigateur échoue (le journal reste en mémoire et dans le fichier de secours)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.alerte.erreur": {
+   "text": "Le tableau n'a pas pu démarrer : mener l'échange à l'oral, les notes restent possibles.",
+   "context": "Tableau : erreur de chargement d'Excalidraw",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.export.title": {
+   "text": "Tableau d'adaptations",
+   "context": "Fin de séance : titre du bloc d'export du dessin",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.export.hint": {
+   "text": "Le dessin est une donnée secondaire, la transcription reste la donnée principale. Le journal du tableau est aussi dans le fichier de la séance.",
+   "context": "Fin de séance : rappel sous le titre du bloc d'export du dessin",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.export.json": {
+   "text": "Scène (JSON)",
+   "context": "Fin de séance : export de la scène du tableau",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.export.png": {
+   "text": "Images (PNG)",
+   "context": "Fin de séance : un PNG par version de chaque carte",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.export.jsonl": {
+   "text": "Journal des gestes (JSONL)",
+   "context": "Fin de séance : le dessin geste par geste, rejouable",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.export.csv.gestes": {
+   "text": "Gestes (CSV)",
+   "context": "Fin de séance : une ligne par geste, pour les statistiques",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "tableau.export.csv.elements": {
+   "text": "Éléments (CSV)",
+   "context": "Fin de séance : une ligne par élément dessiné",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "err.adaptations_max": {
+   "text": "Nombre maximal d'adaptations atteint pour cette carte.",
+   "context": "Erreur de commande du tableau",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.tableau": {
+   "text": "Tableau d'adaptations",
+   "context": "Écran de contrôle : ligne du tableau",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.tableau.detail": {
+   "text": "Excalidraw {version} (contenu vendorisé, empreinte {empreinte}), style {style}, {max} adaptations au plus par carte, panneau {panneau}",
+   "context": "Écran de contrôle : détail de la ligne du tableau",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.tableau.sans_empreinte": {
+   "text": "Empreinte du contenu vendorisé introuvable (vendor/excalidraw/SHA256SUMS.txt) : le tableau fonctionne, mais l'export n'en portera pas la preuve.",
+   "context": "Écran de contrôle : avertissement",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_actif": {
+   "text": "Tableau : le champ « actif » (vrai ou faux) est obligatoire.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_style": {
+   "text": "Tableau : style inconnu « {style} » (defaut ou net).",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_adaptations": {
+   "text": "Tableau : « adaptations_max » doit être un entier de 1 à 7.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_geste": {
+   "text": "Tableau : « geste_ms » doit être un entier de 20 à 2000.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_panneau": {
+   "text": "Tableau : panneau inconnu « {panneau} » (auto, ouvert ou replie).",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_sans_cartes": {
+   "text": "Tableau : le profil n'a aucune étape de cartes.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "progress.h.reponses": {
+   "text": "Réponses notées",
+   "context": "Tableau d'avancement : en-tête (profil sans tri)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "err.pas_de_cartes": {
+   "text": "Aucune carte n'est affichée dans une étape de cartes.",
+   "context": "Erreur de commande",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "err.reponse_inconnue": {
+   "text": "Réponse inconnue pour cette étape.",
+   "context": "Erreur de commande",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "err.consigne_inconnue": {
+   "text": "Consigne inconnue pour cette étape.",
+   "context": "Erreur de commande",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "setup.miss.profil": {
+   "text": "corriger le profil de protocole",
+   "context": "Élément manquant avant le Go : le profil est invalide",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.profil": {
+   "text": "Profil de protocole",
+   "context": "Écran de contrôle avant le FG",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.profil.detail": {
+   "text": "{nom}, version {version} ({statut}), empreinte {empreinte}",
+   "context": "Écran de contrôle : identité du profil. L'empreinte (12 premiers caractères du SHA-256 du fichier) figure aussi dans l'export",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.profil.ancien": {
+   "text": "ancien format (étapes dans la configuration du FG), empreinte du plan {empreinte}",
+   "context": "Écran de contrôle : FG sans fichier de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.jeu": {
+   "text": "Langue et jeu de cartes",
+   "context": "Écran de contrôle avant le FG",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.jeu.detail": {
+   "text": "{langue}, jeu « {jeu} », {n} cartes, ordre {ordre}",
+   "context": "Écran de contrôle : langue, jeu de cartes, nombre de cartes, option d'ordre",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.jeu.survey": {
+   "text": "survey",
+   "context": "Nom du jeu de cartes des anciens FG (11 exercices de la survey)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.ordre.fixe": {
+   "text": "fixe",
+   "context": "Option d'ordre du profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.ordre.equilibre": {
+   "text": "équilibré",
+   "context": "Option d'ordre du profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.ordre.graine": {
+   "text": "graine",
+   "context": "Option d'ordre des anciens FG (séquence ou graine)",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.order.profil_fixe": {
+   "text": "Ordre fixe défini par le profil (le même pour tous les FG)",
+   "context": "Ordre des cartes pris dans le profil de protocole",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.plan.detail": {
+   "text": "Plan du profil",
+   "context": "Écran de contrôle : plan du profil, étape par étape",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "check.plan.profil": {
+   "text": "{total} min prévues (travail : {work} min, pauses : {breaks} min), marge de {marge} min sur {duree} : {etapes}",
+   "context": "Écran de contrôle : durées par étape du profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.titre": {
+   "text": "Le profil {fichier} ne peut pas être utilisé :",
+   "context": "Écran de contrôle : en-tête de la liste des erreurs du profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.fichier": {
+   "text": "Fichier du profil introuvable ou illisible ({fichier}).",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.manifeste": {
+   "text": "Manifeste du jeu de cartes introuvable ({fichier}).",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.format": {
+   "text": "Le profil n'est pas un objet JSON valide.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.identite": {
+   "text": "Nom ou version du profil manquants.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.etapes": {
+   "text": "Le profil ne contient aucune étape.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.etape_sans_id": {
+   "text": "L'étape de rang {rang} n'a pas d'identifiant.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.id_double": {
+   "text": "L'étape « {phase} » est déclarée plusieurs fois.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.module_inconnu": {
+   "text": "Étape « {phase} » : module « {module} » inconnu.",
+   "context": "Erreur de profil : module absent de la liste des modules du moteur",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.duree": {
+   "text": "Étape « {phase} » : durée prévue invalide ou manquante.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.fichier_requis": {
+   "text": "Étape « {phase} » : le champ « {champ} » (nom de fichier) est obligatoire.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.partie": {
+   "text": "Étape « {phase} » : partie de cartes invalide (champs partie et parties).",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.parties_incompletes": {
+   "text": "Les étapes de cartes ne forment pas un ensemble complet de parties (1 à k, une fois chacune).",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.ordre_mode": {
+   "text": "Option d'ordre inconnue : « {mode} » (fixe ou equilibre).",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.ordre_liste": {
+   "text": "La liste de l'ordre fixe est vide ou contient des doublons.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.ordre_cartes": {
+   "text": "L'ordre fixe ne correspond pas aux cartes actives du manifeste (inconnues : {inconnues} ; manquantes : {manquantes}).",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "profil.err.manifeste_requis": {
+   "text": "Le profil a des étapes de cartes mais aucun manifeste de cartes.",
+   "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
   }
  }
 }

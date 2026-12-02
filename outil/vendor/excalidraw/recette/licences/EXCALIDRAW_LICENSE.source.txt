@@ -1,0 +1,1 @@
+source: https://raw.githubusercontent.com/excalidraw/excalidraw/v0.18.1/LICENSE

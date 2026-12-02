@@ -305,6 +305,48 @@
    "status": "source",
    "version": "0.4.0"
   },
+  "ech.1": {
+   "text": "Échange libre : affichez la première question avec « Afficher la première question » (N). La scène montre le texte seul. Écoutez, notez brièvement, puis passez à la question suivante.",
+   "context": "Conseil au modérateur, échange libre sur les manuels",
+   "status": "source",
+   "version": "0.4.0"
+  },
+  "ech.2": {
+   "text": "Je m'en sers surtout pour préparer mes séances, rarement en classe.",
+   "context": "Réplique d'un participant simulé, échange libre",
+   "status": "source",
+   "version": "0.4.0"
+  },
+  "ech.3": {
+   "text": "Moi je le donne aux élèves pour les exercices à la maison.",
+   "context": "Réplique d'un participant simulé, échange libre",
+   "status": "source",
+   "version": "0.4.0"
+  },
+  "ide.1": {
+   "text": "Même principe : affichez la question, écoutez, puis utilisez les relances (mise en page, typographie, structure de la page) si l'échange s'arrête. Elles ne s'affichent que sur la console.",
+   "context": "Conseil au modérateur, échange libre sur le manuel idéal",
+   "status": "source",
+   "version": "0.4.0"
+  },
+  "ide.2": {
+   "text": "Des consignes courtes et des exercices bien espacés sur la page.",
+   "context": "Réplique d'un participant simulé, échange libre",
+   "status": "source",
+   "version": "0.4.0"
+  },
+  "pau.2": {
+   "text": "Seconde pause : même principe, démarrez-la puis passez à la phase suivante quand tout le monde est revenu.",
+   "context": "Conseil au modérateur, seconde pause",
+   "status": "source",
+   "version": "0.4.0"
+  },
+  "pau.1": {
+   "text": "Appuyez sur « Démarrer la pause » : la scène affiche le temps restant. Quand vous voulez reprendre, passez à la phase suivante.",
+   "context": "Conseil au modérateur, étape de pause",
+   "status": "source",
+   "version": "0.4.0"
+  },
   "clo.1": {
    "text": "Remerciez les participants, puis terminez la séance pour voir votre bilan.",
    "context": "Conseil au modérateur, clôture",

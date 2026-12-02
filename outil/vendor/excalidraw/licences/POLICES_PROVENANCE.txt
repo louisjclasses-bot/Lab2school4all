@@ -1,0 +1,28 @@
+POLICES LIVREES (aucune autre famille n'est livree)
+
+1. Arimo 1.341, graisse Regular  (texte du tableau)
+   Licence : SIL Open Font License 1.1, SANS nom de police reserve (licences/ARIMO_OFL.txt : la ligne de copyright ne contient aucun « Reserved Font Name »).
+   Copyright : 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo). Concepteur : Steve Matteson.
+   Source : depot google/fonts, fichier ofl/arimo/Arimo[wght].ttf (police variable, axe de graisse 400 a 700), commit d7b3b07542b00e0ec7c48886d305eb8f08ef89d5 (27 avril 2026, « New OFL release v1.341 »)
+            SHA-256 du fichier source : e43898b143ec826ac8cb4034816458a7047fbe0836558de2a1f8c6223ae3e0ca
+   Fichier livre : polices/Arimo-Regular-1.341.woff2 (SHA-256 619f2ae134664bb4537f69b4f6ea4516009ba139679573b0f76b4a105074f531)
+   Transformation (fonttools 4.69.1, brotli 1.2.1) : extraction de la graisse 400 puis conversion en WOFF2, sans retrait de glyphe (3301 glyphes) :
+     python -c "from fontTools.ttLib import TTFont; from fontTools.varLib import instancer; f=instancer.instantiateVariableFont(TTFont('Arimo[wght].ttf'), {'wght': 400}); f.flavor='woff2'; f.save('Arimo-Regular-1.341.woff2')"
+   C'est une version modifiee au sens de l'OFL (extraction d'une graisse). Aucun nom reserve n'existe pour Arimo : le nom « Arimo » reste exact, la licence et le copyright sont conserves dans le fichier et dans licences/.
+   Metriques : unites par em 2048, ascendante 1854, descendante -434 (celles qu'attend Excalidraw). Largeurs d'avance identiques a Arial (A 1366, a 1139, espace 569, chiffre 1139 sur 2048).
+   Couverture : accents du francais, ponctuation et symboles usuels (verifie).
+   Pourquoi pas Arial : propriete de Monotype, ne peut pas etre livre, et la police du systeme change d'un poste a l'autre. Arimo est concue comme equivalent metrique d'Arial.
+   EMPLACEMENT : Excalidraw demande ce fichier a l'adresse fonts/Liberation/LiberationSans-Regular.woff2 (adresse fixee dans son code) ; assemble.mjs y place Arimo.
+   Le contenu est de l'Arimo, quel que soit le nom du fichier. Le nom « Liberation Sans » n'est qu'un identifiant interne d'Excalidraw (il apparait dans FONT_FAMILY), pas la police livree.
+
+   POURQUOI ON REMPLACE LE FICHIER LIVRE PAR EXCALIDRAW
+   Le paquet @excalidraw/excalidraw 0.18.1 livre Liberation Sans VERSION 1.05 (2007), dont la licence n'est pas l'OFL : les versions 1.x de Liberation sont
+   sous GPL version 2 avec exceptions (Red Hat), avec clause de marque (texte : https://sources.debian.org/data/main/f/fonts-liberation/1:1.07.4-11/License.txt).
+   Les versions 2.x de Liberation sont sous OFL 1.1 mais reservent le nom « Liberation » : toute version modifiee, y compris une conversion WOFF2 qui ne conserverait pas
+   les donnees a l'octet pres (FAQ de l'OFL, question 2.2.1), ne pourrait pas garder ce nom. Constate : la conversion WOFF2 de Liberation Sans 2.1.5 par fonttools ne conserve pas
+   les tables glyf et name a l'octet pres. Arimo, de meme dessin, n'a pas de nom reserve : c'est la solution retenue.
+
+2. Assistant 3.000  (police de l'interface d'Excalidraw : fonts/Assistant/ et assets/Assistant-*.woff2, fichiers livres tels quels par Excalidraw)
+   Licence : SIL Open Font License 1.1, declaree dans le fichier de police lui-meme (champs 13 et 14 de la table de noms) et dans licences/ASSISTANT_OFL.txt
+   (copie de https://raw.githubusercontent.com/hafontia/Assistant/master/OFL.txt).
+   Copyright 2020 The Assistant Project Authors (https://github.com/hafontia/Assistant) ; Copyright 2010 The Source Sans Pro Authors (nom reserve : Source, absent du nom « Assistant »).

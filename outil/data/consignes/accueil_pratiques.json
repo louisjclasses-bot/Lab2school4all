@@ -1,0 +1,17 @@
+{
+ "_meta": {
+  "version": "0.1.0",
+  "statut": "draft",
+  "note": "Textes de travail de l'étape d'accueil du profil « FG pratiques » (console seulement, jamais sur la scène). Ils sont à remplacer par les libellés du guide. Proposition de l'assistant, non validée (consigne de dissidence : option A de la section 0.5 du contexte, lue une seule fois à l'accueil)."
+ },
+ "fr": {
+  "lignes": [
+   { "id": "dissidence", "titre": "Consigne de dissidence (à lire une fois)", "texte": "Nous cherchons vos avis réels, y compris ceux qui vont à contre-courant des nôtres, de ceux de l'équipe ou des autres participants. Il n'y a pas de bonne réponse : voir les choses autrement, ou ne rien trouver à adapter, est tout aussi utile." }
+  ]
+ },
+ "en": {
+  "lignes": [
+   { "id": "dissidence", "titre": "Dissent instruction (read once)", "texte": "We are looking for your real opinions, including those that go against ours, against the team's or against the other participants'. There is no right answer: seeing things differently, or finding nothing to adapt, is just as useful." }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "_meta": {
+  "version": "0.1.0",
+  "statut": "draft",
+  "fichier": "manuel_ideal",
+  "note": "Textes de travail (statut draft), à remplacer par les libellés du guide. Le libellé « vous et vos élèves » varie selon la population.",
+  "population_codes": "defaut, enseignants_ordinaires, pop2, pop3, pop4 (codes de population de la configuration du FG)"
+ },
+ "alias": {
+  "teachers_mainstream": "enseignants_ordinaires"
+ },
+ "populations": {
+  "defaut": {
+   "fr": {
+    "questions": [
+     {
+      "id": "q1",
+      "texte": "Que doit comporter le manuel scolaire idéal, le plus pertinent pour vous et pour les élèves concernés ?"
+     }
+    ],
+    "relances": [
+     "Et la mise en page ?",
+     "Et la typographie ?",
+     "Et la structuration spatiale de la page ?"
+    ]
+   },
+   "en": {
+    "questions": [
+     {
+      "id": "q1",
+      "texte": "What should the ideal school textbook include, the one most relevant for you and for the pupils concerned?"
+     }
+    ],
+    "relances": [
+     "What about the page layout?",
+     "What about the typography?",
+     "What about the spatial structure of the page?"
+    ]
+   }
+  },
+  "enseignants_ordinaires": {
+   "fr": {
+    "questions": [
+     {
+      "id": "q1",
+      "texte": "Que doit comporter le manuel scolaire idéal, le plus pertinent pour vous et vos élèves ?"
+     }
+    ],
+    "relances": [
+     "Et la mise en page ?",
+     "Et la typographie ?",
+     "Et la structuration spatiale de la page ?"
+    ]
+   },
+   "en": {
+    "questions": [
+     {
+      "id": "q1",
+      "texte": "What should the ideal school textbook include, the one most relevant for you and your pupils?"
+     }
+    ],
+    "relances": [
+     "What about the page layout?",
+     "What about the typography?",
+     "What about the spatial structure of the page?"
+    ]
+   }
+  }
+ }
+}

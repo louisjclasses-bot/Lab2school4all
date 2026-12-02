@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Export automatique : fichier réécrit à chaque événement (Chrome/Edge) ou instantanés téléchargés (mode dégradé).
 export const canWriteFiles = () => typeof window.showSaveFilePicker === "function";
 

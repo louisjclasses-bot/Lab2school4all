@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Visite guidée : bulles qui pointent les éléments réels de l'interface, une étape après l'autre.
 // Non bloquante (l'outil reste utilisable), au clavier (Suivant a le focus, Échap ferme), textes par les chaînes (TRAPD).
 import { el } from "./util.js";

@@ -1,0 +1,23 @@
+Resultat de `npm audit` sur la recette (1er decembre 2026, registre npm), a titre d'information pour l'audit.
+Total : {'info': 0, 'low': 2, 'moderate': 1, 'high': 9, 'critical': 0, 'total': 12}
+
+10 avis sur 12 concernent la chaine Mermaid (mermaid, katex, langium, chevrotain, lodash-es, @excalidraw/mermaid-to-excalidraw) : ces paquets sont EXCLUS du bundle livre.
+Restent presents dans le bundle : nanoid 3.3.3 (epingle par Excalidraw 0.18.1) et, par ricochet, @excalidraw/excalidraw.
+
+Avis sur nanoid (versions inferieures a 3.3.18) :
+  - Predictable results in nanoid generation when given non-integer values (moderate) https://github.com/advisories/GHSA-mwcw-c2x4-8c55
+  - nanoid: non-secure generators can loop indefinitely with negative size (high) https://github.com/advisories/GHSA-28wg-ghj8-5hjv
+  - nanoid: custom generators can loop indefinitely when size is zero (high) https://github.com/advisories/GHSA-2v37-7h3g-55p8
+  - nanoid: Integer Overflow or Wraparound (high) https://github.com/advisories/GHSA-xwg4-73v4-xw9w
+
+ANALYSE DES APPELS A nanoid (1er decembre 2026, sur le code livre par Excalidraw 0.18.1)
+  - nanoid 3.3.3, point d'entree navigateur (index.browser.js). Aucune importation de customAlphabet, nanoid/non-secure ou nanoid/async.
+  - Trois appels seulement dans le code d'Excalidraw (verifie en comptant toutes les occurrences des identifiants importes) :
+      1. nanoid()    : identifiant de l'instance de l'editeur (this.id)
+      2. nanoid(40)  : identifiant de repli d'un fichier image, taille constante 40
+      3. nanoid()    : identifiant de chaque element dessine
+  - Les avis visent une taille negative, nulle ou non entiere, des generateurs personnalises ou non securises, ou un debordement d'entier sur la taille :
+    aucune de ces conditions n'est reunie (tailles : defaut 21 ou constante 40). Les avis ne sont donc PAS atteignables dans ce bundle.
+  - La version 4.0.2 de nanoid, tiree par Mermaid, est exclue du bundle avec Mermaid.
+  - Le code de SD n'utilise pas nanoid (identifiants du tableau : Math.random, sans enjeu de securite).
+  Conclusion : avis connus, analyses, non atteignables. A reverifier a chaque changement de version d'Excalidraw.

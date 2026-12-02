@@ -1,0 +1,71 @@
+{
+ "dictionary_version": 1,
+ "note": "Dictionnaire du JOURNAL DU TABLEAU (dessin du modérateur), fichier JSONL à part, distinct du journal de séance. Un événement par ligne : {seq, h, type, t, ...champs}. `seq` numéro d'ordre ; `h` = SHA-256(h précédent + événement sans h) : la chaîne rend toute modification détectable. Le dessin est une donnée secondaire ; la transcription reste la donnée principale. Champs : type ; '?' = facultatif ou nul.",
+ "types": {
+  "tableau_entete": {
+   "version": 1,
+   "fields": {
+    "format": "number",
+    "session": "string",
+    "outil": "string",
+    "excalidraw": "string",
+    "sha256_sommes_vendor": "string?",
+    "debut": "string",
+    "geste_ms": "number",
+    "style": "string",
+    "adaptations_max": "number"
+   }
+  },
+  "tableau_carte_ajoutee": {
+   "version": 1,
+   "fields": {
+    "t": "string",
+    "carte": "string",
+    "numero": "string",
+    "file_id": "string",
+    "sha256_image": "string",
+    "mime": "string",
+    "largeur_px": "number",
+    "hauteur_px": "number",
+    "y": "number",
+    "h": "number",
+    "bloc": "number?"
+   }
+  },
+  "tableau_geste": {
+   "version": 1,
+   "fields": {
+    "t": "string",
+    "t_ms": "number",
+    "duree_ms": "number",
+    "carte": "string?",
+    "version": "string?",
+    "entree": "string?",
+    "outil": "string?",
+    "action": "string",
+    "ops": "array",
+    "n_elements": "number",
+    "sha256_cadre": "string"
+   }
+  },
+  "tableau_instantane": {
+   "version": 1,
+   "fields": {
+    "t": "string",
+    "cause": "string",
+    "n_elements_scene": "number",
+    "sha256_scene": "string"
+   }
+  },
+  "tableau_reprise": {
+   "version": 1,
+   "fields": {
+    "t": "string",
+    "evenements_relus": "number",
+    "tronque": "boolean",
+    "evenement_invalide": "number?",
+    "images_differentes": "array"
+   }
+  }
+ }
+}

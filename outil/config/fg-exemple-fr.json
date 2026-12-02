@@ -10,7 +10,13 @@
   {
    "id": "accueil",
    "module": "plain",
-   "planned_min": 10
+   "planned_min": 5
+  },
+  {
+   "id": "echange_manuels",
+   "module": "echange_libre",
+   "planned_min": 10,
+   "questions": "echange_manuels"
   },
   {
    "id": "tutoriel",
@@ -20,22 +26,43 @@
   {
    "id": "tri",
    "module": "tri",
-   "planned_min": 25
+   "planned_min": 35
+  },
+  {
+   "id": "pause1",
+   "module": "pause",
+   "planned_min": 15
   },
   {
    "id": "discussion",
    "module": "discussion",
-   "planned_min": 35
+   "planned_min": 25
   },
   {
    "id": "jugement",
    "module": "jugement",
-   "planned_min": 35
+   "planned_min": 25
+  },
+  {
+   "id": "pause2",
+   "module": "pause",
+   "planned_min": 15
+  },
+  {
+   "id": "manuel_ideal",
+   "module": "echange_libre",
+   "planned_min": 10,
+   "questions": "manuel_ideal"
   },
   {
    "id": "cloture",
    "module": "plain",
-   "planned_min": 10
+   "planned_min": 5
+  },
+  {
+   "id": "journal",
+   "module": "journal",
+   "planned_min": null
   }
  ],
  "cards": "all"

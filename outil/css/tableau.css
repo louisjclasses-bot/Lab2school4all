@@ -1,0 +1,20 @@
+/* Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir. */
+/* Tableau d'adaptations (0.8.0), console : réduction de l'interface d'Excalidraw. Les sélecteurs data-testid d'Excalidraw sont fragiles d'une version à l'autre : ils sont épinglés par la version 0.18.1 vendorisée.
+   Outils offerts : tous ceux d'Excalidraw (main, sélection, rectangle, losange, ellipse, flèche, ligne, tracé libre, texte, gomme, verrou de l'outil, cadre dans « autres outils »), sauf l'image (risque de noms), l'intégration de pages web (contenu extérieur) et le pointeur laser (il ne passe pas sur la scène).
+   Masqués : ces trois outils, menu, aide, bibliothèque, sélecteur de police. Les touches des outils masqués sont bloquées par tableau_console.js. */
+.board-host .excalidraw .ToolIcon:has(input[data-testid="toolbar-image"]), .board-host .excalidraw .ToolIcon:has(input[data-testid="toolbar-embeddable"]),
+.excalidraw [data-testid="toolbar-embeddable"], .excalidraw [data-testid="toolbar-laser"],
+.board-host .excalidraw .color-picker__button.properties-trigger, .board-host .excalidraw .help-icon, .board-host .excalidraw .HintViewer, .board-host .excalidraw .main-menu-trigger,
+.board-host .excalidraw .sidebar-trigger, .board-host .excalidraw .library-button { display: none !important; }
+.board-host .excalidraw fieldset:has([data-testid^="font-family-"]) { display: none !important; }
+.board-host .excalidraw { --color-surface-primary-container: #fff; }
+
+/* Page de rejeu (rejeu.html) : barre de commandes puis zone de relecture sans défilement. */
+body.rejeu { margin: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; background: #fff; font-family: system-ui, sans-serif; }
+body.rejeu #bar { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; background: #f1f3f5; border-bottom: 1px solid #adb5bd; font-size: 14px; }
+body.rejeu #bar button, body.rejeu #bar .btn { font: inherit; padding: 5px 10px; min-height: 32px; border: 1px solid #495057; background: #fff; color: #1e1e1e; border-radius: 4px; cursor: pointer; }
+body.rejeu #bar button:disabled { opacity: 0.5; cursor: default; }
+body.rejeu #bar input[type=range] { width: 320px; } body.rejeu #bar .btn input { display: none; }
+body.rejeu #info { font-weight: 600; padding: 0 6px; }
+body.rejeu #root { flex: 1 1 auto; min-height: 0; position: relative; }
+body.rejeu .excalidraw .layer-ui__wrapper__footer, body.rejeu .excalidraw .disable-zen-mode, body.rejeu .excalidraw .HintViewer { display: none !important; }

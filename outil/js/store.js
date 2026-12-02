@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Sauvegarde de reprise dans IndexedDB (jamais localStorage : les cartes compilées l'effacent à l'ouverture).
 const DB = "fg-outil", V = 1;
 function open() {

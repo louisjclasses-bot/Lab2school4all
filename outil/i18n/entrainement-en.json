@@ -305,6 +305,48 @@
    "status": "draft_translation",
    "version": "0.4.0"
   },
+  "ech.1": {
+   "text": "Free discussion: show the first question with \"Show the first question\" (N). The stage shows the text alone. Listen, take brief notes, then move on to the next question.",
+   "context": "Conseil au modérateur, échange libre sur les manuels",
+   "status": "draft_translation",
+   "version": "0.4.0"
+  },
+  "ech.2": {
+   "text": "I mostly use it to prepare my lessons, rarely in class.",
+   "context": "Réplique d'un participant simulé, échange libre",
+   "status": "draft_translation",
+   "version": "0.4.0"
+  },
+  "ech.3": {
+   "text": "I give it to the pupils for homework exercises.",
+   "context": "Réplique d'un participant simulé, échange libre",
+   "status": "draft_translation",
+   "version": "0.4.0"
+  },
+  "ide.1": {
+   "text": "Same principle: show the question, listen, then use the prompts (layout, typography, page structure) if the discussion stalls. They only appear on the console.",
+   "context": "Conseil au modérateur, échange libre sur le manuel idéal",
+   "status": "draft_translation",
+   "version": "0.4.0"
+  },
+  "ide.2": {
+   "text": "Short instructions and well-spaced exercises on the page.",
+   "context": "Réplique d'un participant simulé, échange libre",
+   "status": "draft_translation",
+   "version": "0.4.0"
+  },
+  "pau.2": {
+   "text": "Second break: same principle, start it then move on to the next phase when everyone is back.",
+   "context": "Conseil au modérateur, seconde pause",
+   "status": "draft_translation",
+   "version": "0.4.0"
+  },
+  "pau.1": {
+   "text": "Press \"Start the break\": the stage shows the time left. When you want to resume, move on to the next phase.",
+   "context": "Conseil au modérateur, étape de pause",
+   "status": "draft_translation",
+   "version": "0.4.0"
+  },
   "clo.1": {
    "text": "Thank the participants, then end the session to see your review.",
    "context": "Conseil au modérateur, clôture",

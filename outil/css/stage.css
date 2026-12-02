@@ -1,3 +1,4 @@
+/* Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir. */
 /* Scène : résolution logique 1920 x 1080, mise à l'échelle uniforme, aucune animation. */
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
@@ -50,7 +51,14 @@ body.scene-page { background: #eeeff1; overflow: hidden; }
 /* contour noir extérieur : porte le contraste graphique 3:1 (la couleur n'est qu'un renfort) */
 .tok .thumb { box-shadow: 0 0 0 3px #111; }
 /* écrans d'attente, d'accueil et de fin : message centré sur toute la hauteur */
-.mode-wait .frame-note, .mode-plain .frame-note { font-size: 76px; font-weight: 700; line-height: 1.2; color: #1d3a66; }
+.frame-note.pause { flex-direction: column; gap: 36px; }
+.pause-msg { font-size: 76px; font-weight: 700; line-height: 1.2; color: #1d3a66; }
+.pause-clock { font-size: 300px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #111; }
+.pause-sub { font-size: 56px; color: #1d3a66; }
+/* échange libre : la question en cours, en texte seul, à grande taille */
+.frame-note.question-libre { padding: 60px 120px; }
+.ql-text { font-size: 88px; font-weight: 700; line-height: 1.25; color: #111; max-width: 1560px; }
+.mode-wait .frame-note, .mode-plain .frame-note, .mode-echange_libre .frame-note { font-size: 76px; font-weight: 700; line-height: 1.2; color: #1d3a66; }
 /* entraînement : étiquette en coin de la scène */
 .train-badge { position: absolute; right: 40px; top: 10px; height: 52px; line-height: 52px; padding: 0 22px; font-size: 30px; font-weight: 700; letter-spacing: .06em; color: #5c3800; background: #fff4e0; border: 3px solid #7a4a00; border-radius: 12px; }
 
@@ -60,3 +68,15 @@ body.scene-page { background: #eeeff1; overflow: hidden; }
 /* calibration : un seul texte à taille normale, sans chiffres */
 .calib-text { width: 100%; height: 100%; padding: 70px 110px; font-size: 36px; line-height: 1.7; color: #111; }
 .calib-text p { margin: 0; max-width: 1500px; }
+.stage-logo { position: absolute; right: 48px; bottom: 28px; height: 84px; width: auto; opacity: .9; }
+
+/* Version 0.8.0 : tableau d'adaptations sur la scène (Excalidraw en lecture seule, couche plein écran) */
+#root[hidden] { display: none; }
+.tbl-scene { position: fixed; inset: 0; background: #fff; }
+.tbl-scene[hidden] { display: block; visibility: hidden; pointer-events: none; }          /* préchargé : dimensionné mais invisible (Excalidraw ne charge pas les images dans un conteneur sans taille) */
+.tbl-scene .layer-ui__wrapper__footer, .tbl-scene .disable-zen-mode, .tbl-scene .HintViewer { display: none !important; }
+.tbl-scene .main-menu-trigger, .tbl-scene .sidebar-trigger, .tbl-scene .help-icon, .tbl-scene .library-button, .tbl-scene .App-menu_top, .tbl-scene .layer-ui__wrapper__top-right { display: none !important; }
+/* Pointeur du modérateur sur la scène (tableau) : point rouge qui suit sa souris au-dessus du dessin. */
+.tbl-scene .tbl-pointeur { position: fixed; left: 0; top: 0; width: 1.6rem; height: 1.6rem; margin: -0.8rem 0 0 -0.8rem; border-radius: 50%; background: rgba(224, 49, 49, 0.9); box-shadow: 0 0 0 0.45rem rgba(224, 49, 49, 0.3); pointer-events: none; z-index: 20; }
+.tbl-scene .tbl-pointeur[hidden] { display: none; }
+.tbl-scene .tbl-trainee { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 19; }

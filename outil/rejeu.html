@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="rejeu.titre"></title>
+<link rel="stylesheet" href="css/tableau.css">
+<script type="module" src="js/rejeu.js"></script>
+</head>
+<body class="rejeu">
+<!-- Page de relecture : rejoue geste par geste le tableau d'adaptations à partir du seul journal (fichier .jsonl ou fichier de sauvegarde .json).
+     Aucun envoi sur le réseau : tout reste dans ce navigateur. Les images des cartes ne sont pas dans le journal : on les choisit dans le dossier cartes_fg. -->
+<div id="bar" role="toolbar" data-i18n-aria="rejeu.barre">
+  <label class="btn"><span data-i18n="rejeu.journal"></span> <input type="file" id="f-journal" accept=".jsonl,.json,application/x-ndjson,application/json"></label>
+  <label class="btn"><span data-i18n="rejeu.images"></span> <input type="file" id="f-images" accept="image/*" multiple></label>
+  <button id="b-lecture" type="button" data-i18n="rejeu.lecture" disabled></button>
+  <label for="curseur" data-i18n="rejeu.geste"></label>
+  <input type="range" id="curseur" min="0" max="0" value="0" disabled data-i18n-aria="rejeu.position">
+  <span id="info" role="status"></span>
+</div>
+<div id="root"></div>
+</body>
+</html>

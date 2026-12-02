@@ -7,16 +7,16 @@
  },
  "strings": {
   "app.title.console": {
-   "text": "Moderator console (FG lab2school4all)",
-   "context": "Titre de l'onglet de la console",
+   "text": "Scoville Deck: moderator console",
+   "context": "Titre de l'onglet de la console (nom de l'outil : Scoville Deck, abrégé SD)",
    "status": "draft_translation",
-   "version": "0.1.0"
+   "version": "0.7.0"
   },
   "app.title.scene": {
-   "text": "Stage (FG lab2school4all)",
+   "text": "Scoville Deck: stage",
    "context": "Titre de l'onglet de la scène partagée",
    "status": "draft_translation",
-   "version": "0.1.0"
+   "version": "0.7.0"
   },
   "console.phase": {
    "text": "Phase: {name}",
@@ -203,6 +203,96 @@
    "context": "Nom de phase",
    "status": "draft_translation",
    "version": "0.1.0"
+  },
+  "phase.pause1": {
+   "text": "First break",
+   "context": "Nom de phase : première pause de la séance",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "phase.pause2": {
+   "text": "Second break",
+   "context": "Nom de phase : seconde pause de la séance",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "stage.title.pause": {
+   "text": "Break",
+   "context": "Titre de la scène pendant une pause",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "stage.pause.soon": {
+   "text": "The break is about to start",
+   "context": "Scène : message avant que le modérateur ne démarre la pause",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "stage.pause.left": {
+   "text": "Break time remaining",
+   "context": "Scène : texte au-dessus du compte à rebours de la pause",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "stage.pause.over": {
+   "text": "The break is over",
+   "context": "Scène : message quand le compte à rebours de la pause arrive à zéro",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "stage.pause.over2": {
+   "text": "We will resume in a moment",
+   "context": "Scène : second message quand la pause est terminée",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "pause.hint": {
+   "text": "Planned break: {n} min, outside the working minutes. \"Start the break\" starts the countdown shown on the stage. When the break is over, move on to the next phase.",
+   "context": "Console : aide pendant une étape de pause. {n} = durée prévue en minutes",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "pause.start": {
+   "text": "Start the break",
+   "context": "Console : bouton qui démarre la pause et le compte à rebours de la scène",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "pause.started": {
+   "text": "Break started at {at}.",
+   "context": "Console : rappel après le démarrage de la pause. {at} = heure",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "pause.left": {
+   "text": "Time left: {t}",
+   "context": "Console : temps restant de la pause. {t} = minutes:secondes",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "pause.over": {
+   "text": "The break time is up.",
+   "context": "Console : quand le compte à rebours de la pause est à zéro",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "train.b.pause.ok": {
+   "text": "Break started: the stage showed the countdown.",
+   "context": "Bilan d'entraînement : la pause a été démarrée",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "train.b.pause.ko": {
+   "text": "Break not started: the participants saw no countdown.",
+   "context": "Bilan d'entraînement : la pause n'a pas été démarrée",
+   "status": "draft_translation",
+   "version": "0.6.0"
+  },
+  "train.tip.pause": {
+   "text": "In a break step, press \"Start the break\": the stage shows the time left.",
+   "context": "Bilan d'entraînement : conseil sur la pause",
+   "status": "draft_translation",
+   "version": "0.6.0"
   },
   "plain.hint.accueil": {
    "text": "Welcome the participants and give the instructions (see the guide).",
@@ -1249,10 +1339,10 @@
    "version": "0.4.0"
   },
   "tour.run.4": {
-   "text": "Pause freezes the countdowns. Technical incident logs the time of an incident in one click.",
+   "text": "Pause freezes the countdowns. Marker (M) time-stamps a moment. Technical incident logs the start in one click; \"Incident over\" logs the end and the duration.",
    "context": "Visite guidée, séance",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.7.0"
   },
   "tour.run.5": {
    "text": "When the phase is over, move to the next one here.",
@@ -1339,13 +1429,13 @@
    "version": "0.4.0"
   },
   "pres.title": {
-   "text": "Tool overview",
+   "text": "Scoville Deck: tool overview",
    "context": "Titre de la page de présentation animée",
    "status": "draft_translation",
    "version": "0.4.0"
   },
   "pres.sub": {
-   "text": "Card handling tool, lab2school4all focus groups",
+   "text": "Scoville Deck, card handling tool (Lab2School4All focus groups)",
    "context": "Sous-titre de la page de présentation",
    "status": "draft_translation",
    "version": "0.4.0"
@@ -1585,7 +1675,7 @@
    "version": "0.4.0"
   },
   "memo.title": {
-   "text": "Moderator quick reference",
+   "text": "Scoville Deck: moderator quick reference",
    "context": "Titre de l'aide-mémoire imprimable",
    "status": "draft_translation",
    "version": "0.4.0"
@@ -2742,6 +2832,18 @@
    "status": "draft_translation",
    "version": "0.1.0"
   },
+  "err.dans_une_pause": {
+   "text": "A break step is under way: it has its own countdown",
+   "context": "Message d'erreur bref de la console",
+   "status": "draft_translation",
+   "version": "0.1.0"
+  },
+  "err.pas_une_pause": {
+   "text": "This is not a break step",
+   "context": "Message d'erreur bref de la console",
+   "status": "draft_translation",
+   "version": "0.1.0"
+  },
   "err.note_vide": {
    "text": "The note is empty",
    "context": "Message d'erreur bref de la console",
@@ -2850,6 +2952,420 @@
    "status": "draft_translation",
    "version": "0.1.0"
   },
+  "phase.echange_manuels": {
+   "text": "Discussion about current textbooks",
+   "context": "Nom de phase : échange libre sur les manuels actuels",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "phase.manuel_ideal": {
+   "text": "Ideal textbook",
+   "context": "Nom de phase : échange libre sur le manuel scolaire idéal",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "echange.st.todo": {
+   "text": "To ask",
+   "context": "Console, échange libre : état d'une question pas encore affichée",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "echange.st.cur": {
+   "text": "Current",
+   "context": "Console, échange libre : état de la question affichée sur la scène",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "echange.st.done": {
+   "text": "Asked",
+   "context": "Console, échange libre : état d'une question déjà affichée",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "echange.relances": {
+   "text": "Possible prompts:",
+   "context": "Console, échange libre : titre de la liste des relances (visibles du modérateur seul)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "echange.prev": {
+   "text": "Previous question",
+   "context": "Console, échange libre : bouton qui réaffiche la question précédente",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "echange.next": {
+   "text": "Next question",
+   "context": "Console, échange libre : bouton qui affiche la question suivante sur la scène",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "echange.first": {
+   "text": "Show the first question",
+   "context": "Console, échange libre : bouton quand aucune question n'est encore affichée",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "echange.notes.hint": {
+   "text": "Short notes are attached to the current question.",
+   "context": "Console, échange libre : rappel sous les boutons",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "echange.absent": {
+   "text": "No question available for this step: run the discussion orally. Notes are still possible.",
+   "context": "Console, échange libre : fichier de questions absent ou population sans libellé",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "keyhelp.qnext": {
+   "text": "next question",
+   "context": "Rappel des touches : action (échange libre)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "keyhelp.qprev": {
+   "text": "previous question",
+   "context": "Rappel des touches : action (échange libre)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "key.shift": {
+   "text": "Shift",
+   "context": "Nom de la touche Majuscule sur un bouton ou un rappel de touches",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "check.plan": {
+   "text": "Session plan",
+   "context": "Vérification au démarrage : somme des durées des étapes",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "check.plan.diff": {
+   "text": "{total} min planned instead of {expected} (work: {work} min, breaks: {breaks} min). Information only: nothing is blocked.",
+   "context": "Vérification au démarrage : le plan ne totalise pas la durée attendue",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "check.questions": {
+   "text": "Free-discussion questions",
+   "context": "Vérification au démarrage",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "check.questions.err": {
+   "text": "{name}: no question found (missing file or population without wording). The discussion will be run orally.",
+   "context": "Vérification au démarrage. {name} = nom de l'étape",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "dlg.next.body.q": {
+   "text": "{n} question(s) have not been shown. They will be logged as not dealt with.",
+   "context": "Confirmation avant de quitter un échange libre",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.pas_un_echange": {
+   "text": "Not available in this phase",
+   "context": "Message d'erreur bref de la console (échange libre)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.pas_de_question": {
+   "text": "No question available",
+   "context": "Message d'erreur bref de la console (échange libre)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.pas_de_precedente": {
+   "text": "This is already the first question",
+   "context": "Message d'erreur bref de la console (échange libre)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.derniere_question": {
+   "text": "This is the last question",
+   "context": "Message d'erreur bref de la console (échange libre)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "train.b.echange": {
+   "text": "Free discussions: question shown ({n} of {total}).",
+   "context": "Bilan d'entraînement : questions des échanges libres affichées",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "train.tip.echange": {
+   "text": "Show the question with N: the stage shows it as plain text.",
+   "context": "Bilan d'entraînement : conseil sur les échanges libres",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "console.repere": {
+   "text": "Marker",
+   "context": "Bouton de la barre du haut : horodate un instant de la séance (console seulement)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "repere.logged": {
+   "text": "Marker set at {at}",
+   "context": "Message bref après un clic sur Repère. {at} = heure hh:mm:ss",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "repere.label": {
+   "text": "Marker at {at}: optional note",
+   "context": "Ligne de saisie du repère. {at} = heure du repère",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "repere.ph": {
+   "text": "Short note, Enter to save",
+   "context": "Texte d'exemple du champ de note d'un repère",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "repere.saved": {
+   "text": "Marker note saved",
+   "context": "Message bref",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "keyhelp.repere": {
+   "text": "marker",
+   "context": "Rappel des touches : action",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "effectif.info": {
+   "text": "{n} present: FG goes ahead, inclusion to be decided",
+   "context": "Bandeau d'information quand l'effectif est juste au minimum. {n} = nombre de présents",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "effectif.info.hint": {
+   "text": "The FG is run from 3 participants; inclusion in the analysis is decided afterwards.",
+   "context": "Infobulle du bandeau d'effectif",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "effectif.bas": {
+   "text": "Fewer than {min} present ({n}): below the minimum",
+   "context": "Alerte quand l'effectif est sous le minimum. {n} = présents, {min} = minimum",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "effectif.bas.hint": {
+   "text": "Below {min} participants the session is under the minimum. The decision to continue and to include is taken afterwards; the minimum reached is exported.",
+   "context": "Infobulle de l'alerte d'effectif",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "pause.presents.title": {
+   "text": "Present at the restart",
+   "context": "Titre du bloc de confirmation des présents pendant une pause",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "pause.presents.confirm": {
+   "text": "Confirm who is present ({n})",
+   "context": "Bouton. {n} = nombre de présents",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "pause.presents.done": {
+   "text": "Attendance confirmed at {at} ({n})",
+   "context": "Après la confirmation. {at} = heure, {n} = nombre de présents",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "pause.presents.hint": {
+   "text": "Without confirmation, the current attendance is recorded at the restart (implicit mode).",
+   "context": "Aide sous le bouton de confirmation des présents",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.pop.title": {
+   "text": "Incident type",
+   "context": "Ligne de saisie de l'incident : titre de la liste des types",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.type.connexion": {
+   "text": "Connection",
+   "context": "Type d'incident technique",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.type.audio": {
+   "text": "Audio",
+   "context": "Type d'incident technique",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.type.video": {
+   "text": "Video",
+   "context": "Type d'incident technique",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.type.plateforme_visio": {
+   "text": "Video platform",
+   "context": "Type d'incident technique",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.type.sd": {
+   "text": "Scoville Deck",
+   "context": "Type d'incident technique",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.type.autre": {
+   "text": "Other",
+   "context": "Type d'incident technique",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.type.non_precise": {
+   "text": "Not specified",
+   "context": "Type d'incident technique",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.end": {
+   "text": "Incident over",
+   "context": "Bouton qui horodate la fin de l'incident technique et sa durée",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.close": {
+   "text": "Close",
+   "context": "Bouton qui ferme la ligne de saisie de l'incident (l'incident reste ouvert)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.set": {
+   "text": "Set the type",
+   "context": "Bouton de la puce d'incident ouvert : rouvre la liste des types",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.chip": {
+   "text": "Incident in progress ({type}):",
+   "context": "Puce d'alerte d'un incident ouvert, suivie de sa durée",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "incident.ended.toast": {
+   "text": "Incident over, duration recorded",
+   "context": "Message bref",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.repere_inconnu": {
+   "text": "Unknown marker",
+   "context": "Message d'erreur bref de la console",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.incident_inconnu": {
+   "text": "Unknown or already finished incident",
+   "context": "Message d'erreur bref de la console",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.pas_de_pause": {
+   "text": "No break in progress",
+   "context": "Message d'erreur bref de la console",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.view.adapt": {
+   "text": "Show the adaptation",
+   "context": "Discussion, console : bouton qui affiche l'adaptation sur la scène",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.view.orig": {
+   "text": "Back to the original",
+   "context": "Discussion, console : bouton qui réaffiche l'exercice original sur la scène",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.vue.original": {
+   "text": "Stage: the original exercise",
+   "context": "Discussion, console : ce que la scène affiche",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.vue.adaptation": {
+   "text": "Stage: the adaptation",
+   "context": "Discussion, console : ce que la scène affiche",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.noadapt": {
+   "text": "No adaptation for this card in the manifest: only the original can be shown.",
+   "context": "Discussion, console : bouton de bascule désactivé, explication",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.none.motif": {
+   "text": "No card was placed in Difficult or Impossible during the sorting: the stage stays empty.",
+   "context": "Discussion ou jugement sans carte, motif affiché sur la console",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.st.todo": {
+   "text": "To do",
+   "context": "Discussion, console : état d'une carte éligible dans la liste",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.st.cur": {
+   "text": "Current",
+   "context": "Discussion, console : état d'une carte éligible dans la liste",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.st.done": {
+   "text": "Done",
+   "context": "Discussion, console : état d'une carte éligible dans la liste",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "disc.st.skipped": {
+   "text": "Not dealt with",
+   "context": "Discussion, console : état d'une carte éligible dans la liste",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "console.finishphase": {
+   "text": "End the phase",
+   "context": "Bouton de passage à la suite quand la phase n'a rien à traiter (discussion ou jugement sans carte)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "keyhelp.bascule": {
+   "text": "original or adaptation",
+   "context": "Rappel des touches : action (discussion)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.pas_de_discussion": {
+   "text": "Not available in this phase",
+   "context": "Message d'erreur bref de la console (discussion)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.pas_d_adaptation": {
+   "text": "No adaptation for this card",
+   "context": "Message d'erreur bref de la console (discussion)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
   "pop.enseignants_ordinaires": {
    "text": "Mainstream teachers",
    "context": "Population du FG (code de la configuration)",
@@ -2861,6 +3377,1620 @@
    "context": "Population du FG (code de la configuration)",
    "status": "draft_translation",
    "version": "0.1.0"
+  },
+  "phase.journal": {
+   "text": "Moderator journal",
+   "context": "Nom de l'étape 10 (après la séance)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "console.endsession": {
+   "text": "Participants left: end of the session",
+   "context": "Clôture, console : bouton qui termine la séance (arrête les chronos, horodate la fin, enregistre les présents)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "dlg.end.title": {
+   "text": "End the session?",
+   "context": "Clôture : titre de la confirmation",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "dlg.end.body": {
+   "text": "The timers stop and the participants present at the end are recorded. Then remember to stop the video call recording and the local audio.",
+   "context": "Clôture : texte de la confirmation",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "dlg.end.ok": {
+   "text": "Yes, the session is over",
+   "context": "Clôture : bouton de confirmation",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.rec.reminder": {
+   "text": "Stop the video call recording and the local backup audio before closing the console.",
+   "context": "Fin de séance, console : rappel",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.export.title": {
+   "text": "Export check",
+   "context": "Fin de séance, console : titre du bloc de vérification de l'export",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.export.last": {
+   "text": "Last write: {at}",
+   "context": "Fin de séance : {at} = hh:mm:ss, ou « jamais »",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.export.events": {
+   "text": "{n} events in the session log",
+   "context": "Fin de séance : nombre d'événements du journal",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.export.state": {
+   "text": "Backup state: {etat}",
+   "context": "Fin de séance : {etat} = ok, en retard, en échec ou absente",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.export.st.ok": {
+   "text": "up to date",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.export.st.none": {
+   "text": "nothing written",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.export.st.error": {
+   "text": "failing",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.export.st.stale": {
+   "text": "late",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "end.export.st.off": {
+   "text": "absent",
+   "context": "Fin de séance : état de la sauvegarde",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.open": {
+   "text": "Open the journal",
+   "context": "Fin de séance, console : bouton qui ouvre la page Journal du modérateur",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.title": {
+   "text": "Moderator journal",
+   "context": "Titre de la page Journal",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.practice": {
+   "text": "Training: this journal is never written to a session export.",
+   "context": "Page Journal en mode entraînement",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.draft": {
+   "text": "Draft saved automatically in the session log; it can be resumed after a reload.",
+   "context": "Page Journal : rappel de l'enregistrement automatique",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.names": {
+   "text": "P1 to P6, never names",
+   "context": "Page Journal : rappel près de chaque champ de saisie",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.rien": {
+   "text": "Nothing to report",
+   "context": "Page Journal : case à cocher qui distingue « rien » de « oublié »",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.nav": {
+   "text": "Journal blocks",
+   "context": "Page Journal : nom de la barre de progression",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.go": {
+   "text": "Go to block {name}",
+   "context": "Page Journal : lien vers un bloc",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.select.none": {
+   "text": "Choose...",
+   "context": "Page Journal : première option d'une liste déroulante",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.close": {
+   "text": "Close the journal",
+   "context": "Page Journal : bouton de clôture",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.reclose": {
+   "text": "Close again",
+   "context": "Page Journal : bouton de clôture après une première clôture",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.close.hint": {
+   "text": "Required missing: {n} field(s). The blocks concerned are flagged in the top bar.",
+   "context": "Page Journal : raison pour laquelle la clôture est impossible",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.closed": {
+   "text": "Journal closed on {at}. It can still be edited: each change is time-stamped.",
+   "context": "Page Journal : état après la clôture. {at} = date et heure",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.export": {
+   "text": "Download the journal (JSON and text)",
+   "context": "Page Journal : bouton de téléchargement",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.export.hint": {
+   "text": "Store these two files in the same folder as the session export (the browser cannot write next to the session file).",
+   "context": "Page Journal : rappel après la clôture",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.mod.title": {
+   "text": "Changes after closing ({n})",
+   "context": "Page Journal : liste des modifications horodatées",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.by.at": {
+   "text": "Date and time: {at}",
+   "context": "Page Journal : date et heure automatiques",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.reperes.title": {
+   "text": "Markers set during the session",
+   "context": "Page Journal : liste horodatée des repères",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.reperes.none": {
+   "text": "No marker set.",
+   "context": "Page Journal",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.st.rempli": {
+   "text": "filled",
+   "context": "Page Journal : état d'un bloc dans la barre de progression (texte et icône, pas la couleur seule)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.st.rien": {
+   "text": "nothing to report",
+   "context": "Page Journal : état d'un bloc dans la barre de progression (texte et icône, pas la couleur seule)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.st.a_remplir": {
+   "text": "to fill",
+   "context": "Page Journal : état d'un bloc dans la barre de progression (texte et icône, pas la couleur seule)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.st.manquant": {
+   "text": "required missing",
+   "context": "Page Journal : état d'un bloc dans la barre de progression (texte et icône, pas la couleur seule)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.b.A": {
+   "text": "A. Summary",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.b.B": {
+   "text": "B. Session status",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.b.C": {
+   "text": "C. Protocol fidelity",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.b.D": {
+   "text": "D. Observed dynamics",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.b.E": {
+   "text": "E. Non-technical incidents",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.b.F": {
+   "text": "F. For the guide and tool freeze",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.b.G": {
+   "text": "G. Follow-up and checks",
+   "context": "Page Journal : titre d'un bloc",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.readonly": {
+   "text": "Read only: computed from the session, nothing to retype.",
+   "context": "Page Journal, bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.fg": {
+   "text": "FG {id}, country {pays}, language {langue}, population {pop}",
+   "context": "Bloc A : identité du FG",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.date": {
+   "text": "Session of {date}",
+   "context": "Bloc A : date",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.versions": {
+   "text": "Versions: tool {outil}, guide {guide}",
+   "context": "Bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.effectif": {
+   "text": "Headcount: {go} at Go, minimum {min}, {fin} at the end",
+   "context": "Bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.mouvements": {
+   "text": "Arrivals and departures: {liste}",
+   "context": "Bloc A. {liste} = P1 arrivé à hh:mm:ss, ...",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.mouv.in": {
+   "text": "{p} arrived at {at}",
+   "context": "Bloc A : arrivée",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.mouv.out": {
+   "text": "{p} left at {at}",
+   "context": "Bloc A : départ",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.aucun": {
+   "text": "none",
+   "context": "Bloc A : liste vide",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.etapes": {
+   "text": "Steps (planned, actual, gap)",
+   "context": "Bloc A : titre du tableau des étapes",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.etape": {
+   "text": "{nom}: {prevu} min planned, {reel} min actual, gap {ecart} min",
+   "context": "Bloc A : une étape",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.pauses": {
+   "text": "Breaks: {liste}; unplanned break total: {globale} min",
+   "context": "Bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.cartes": {
+   "text": "Cards (sorting, discussion, judging)",
+   "context": "Bloc A : titre du tableau des cartes",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.carte": {
+   "text": "{id}: placements {placements}; sorting {tri}; discussion {disc}; judging {juge}",
+   "context": "Bloc A : une carte",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.st.traitee": {
+   "text": "done",
+   "context": "Bloc A : état d'une carte",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.st.non_traitee": {
+   "text": "not dealt with",
+   "context": "Bloc A : état d'une carte",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.st.sautee": {
+   "text": "skipped",
+   "context": "Bloc A : état d'une carte",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.na": {
+   "text": "n/a",
+   "context": "Bloc A : phase non concernée par la carte",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.questions": {
+   "text": "Ritual questions skipped: {n}{motifs}",
+   "context": "Bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.incidents": {
+   "text": "Technical incidents: {n}",
+   "context": "Bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.incident": {
+   "text": "{id} at {at}: {type}, {duree} min{ouvert}",
+   "context": "Bloc A : un incident. {ouvert} = texte si jamais clos",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.incident.open": {
+   "text": " (never closed)",
+   "context": "Bloc A : incident non clos",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.reperes": {
+   "text": "Markers set: {n}",
+   "context": "Bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.zoom": {
+   "text": "Group zoom: {niveau}%{defaut}; calibration survey {releve}",
+   "context": "Bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.defaut": {
+   "text": " (default value)",
+   "context": "Bloc A : valeur non modifiée",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.releve.defaut": {
+   "text": "unchanged (default values)",
+   "context": "Bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.a.releve.saisi": {
+   "text": "filled in",
+   "context": "Bloc A",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.B.statut": {
+   "text": "Session status",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.B.statut_motif": {
+   "text": "Reason if not run in full (disconnections, fewer than 3 participants, other)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.B.donnees": {
+   "text": "Usable data",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.B.donnees_motif": {
+   "text": "Reason for the reservation or the decision to take (especially with 3 participants)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.C.ecarts": {
+   "text": "Deviations from the guide not tracked by the tool (reworded instructions, improvised prompts, changed order, questions added or skipped)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.C.ecarts_etapes": {
+   "text": "Steps concerned by the deviations",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.C.etapes_longues": {
+   "text": "Steps that were too long",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.C.etapes_courtes": {
+   "text": "Steps that were too short",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.D.dynamique": {
+   "text": "General group dynamics (turn taking, withdrawal, agreement, disagreement)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.D.tres_presents": {
+   "text": "Very present participants",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.D.peu_intervenus": {
+   "text": "Participants who spoke little",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.D.desaccords": {
+   "text": "Notable moments of disagreement (card or topic)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.D.orientation": {
+   "text": "Moments when the moderator thinks they steered the answers",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.D.fatigue": {
+   "text": "Tiredness or drop in attention",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.D.fatigue_etape": {
+   "text": "Step where tiredness was observed",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.E.types": {
+   "text": "Non-technical incidents",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.E.description": {
+   "text": "Description of the incidents",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.E.etapes": {
+   "text": "Steps concerned",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.E.repere": {
+   "text": "Time marker",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.F.guide": {
+   "text": "Remarks on the guide (unclear instructions, wording, order, durations)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.F.guide_etapes": {
+   "text": "Guide steps concerned",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.F.sd": {
+   "text": "Remarks on SD (bug, legibility, ergonomics)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.F.cartes": {
+   "text": "Cards whose description or adaptation caused problems",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.F.cartes_texte": {
+   "text": "Details about these cards",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.G.suivi": {
+   "text": "Follow-up to do (no names)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.G.verifs": {
+   "text": "Checks",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.G.verifs_motif": {
+   "text": "Reason if a check is not done",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.f.G.rempli_par": {
+   "text": "Filled in by (initials, assistant if any)",
+   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.statut.entier": {
+   "text": "Run in full",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.statut.ecourtee": {
+   "text": "Cut short",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.statut.interrompue": {
+   "text": "Interrupted",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.donnees.oui": {
+   "text": "Yes",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.donnees.oui_reserve": {
+   "text": "Yes with reservations",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.donnees.non": {
+   "text": "No",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.donnees.a_decider": {
+   "text": "To be decided",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.fatigue.aucune": {
+   "text": "None",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.fatigue.legere": {
+   "text": "Slight",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.fatigue.nette": {
+   "text": "Clear",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.interruption_exterieure": {
+   "text": "External interruption",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.bruit_gene": {
+   "text": "Noise or nuisance",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.participant_difficulte": {
+   "text": "Participant in difficulty",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.tension": {
+   "text": "Tension between participants",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.arrivee_depart": {
+   "text": "Late arrival or early departure",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.identifiant_cite": {
+   "text": "Name or identifying information said aloud (to anonymise in the transcript)",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.tiers_present": {
+   "text": "Third party present",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.incident_types.autre": {
+   "text": "Other",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.verifs.export_json": {
+   "text": "Full JSON export checked",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.verifs.audio_local": {
+   "text": "Local audio saved",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.verifs.visio_recuperee": {
+   "text": "Video call recording retrieved",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.o.verifs.marque_sync": {
+   "text": "Synchronisation mark present",
+   "context": "Page Journal : option d'une liste ou d'une sélection (identifiant stable, exporté tel quel)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.md.title": {
+   "text": "Moderator journal: {fg}",
+   "context": "Fichier .md : titre",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.md.fg": {
+   "text": "FG {id}, country {pays}, language {langue}, population {population}",
+   "context": "Fichier .md",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.md.versions": {
+   "text": "Tool {outil}, guide {guide}",
+   "context": "Fichier .md",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.md.effectif": {
+   "text": "Headcount: {go} at Go, minimum {min}, {fin} at the end",
+   "context": "Fichier .md",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.md.incidents": {
+   "text": "Technical incidents: {n}",
+   "context": "Fichier .md",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.md.reperes": {
+   "text": "Markers set: {n}",
+   "context": "Fichier .md",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.md.modifs": {
+   "text": "Changes after closing",
+   "context": "Fichier .md",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "journal.md.close": {
+   "text": "Closed on {t}",
+   "context": "Fichier .md",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.journal_apres_fin": {
+   "text": "The journal opens after the session ends",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.pas_de_journal": {
+   "text": "No journal in this plan",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.champ_inconnu": {
+   "text": "Unknown journal field",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.journal_incomplet": {
+   "text": "Required fields missing",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "err.journal_non_cloture": {
+   "text": "Close the journal first",
+   "context": "Message d'erreur bref de la console (journal)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "check.link.blocked": {
+   "text": "Opening the stage is blocked while a check fails: {what}.",
+   "context": "Démarrage, étape 1 : raison du blocage du bouton « Ouvrir la scène »",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "check.link.planb": {
+   "text": "Plan B: retry, reload the page, check the connection to the cards site, or use another browser.",
+   "context": "Démarrage : conduite à tenir quand une vérification échoue",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "check.retry": {
+   "text": "Retry",
+   "context": "Démarrage : bouton qui refait les vérifications bloquantes (rechargement des cartes)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "check.blocker.cards": {
+   "text": "cards not loaded",
+   "context": "Démarrage : vérification bloquante",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "check.blocker.store": {
+   "text": "resume storage unavailable",
+   "context": "Démarrage : vérification bloquante",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "brand.name": {
+   "text": "Scoville Deck",
+   "context": "Nom de l'outil (deux mots), abrégé SD",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "brand.alt": {
+   "text": "Scoville Deck, SD",
+   "context": "Texte alternatif du logo de l'outil",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "credits.line": {
+   "text": "Designed by {auteur} ({affiliation}), developed with Claude (Anthropic), as part of the {projet} project.",
+   "context": "Ligne de crédit. {auteur}, {affiliation} et {projet} viennent de config/outil.json (credits) : jamais en dur",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "credits.ue.mention": {
+   "text": "Funded by the European Union",
+   "context": "Mention de financement européen : en anglais dans les deux langues, identique dans fr.json et en.json (exigence de la convention de subvention)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "credits.ue.decharge": {
+   "text": "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency (REA). Neither the European Union nor the granting authority can be held responsible for them. Grant Agreement No {convention}.",
+   "context": "Décharge standard du financement européen : texte anglais dans les deux langues, identique dans fr.json et en.json. {convention} = numéro de la convention (config/outil.json). Le nom de l'autorité (REA) est à confirmer",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "credits.ue.alt": {
+   "text": "Funded by the European Union",
+   "context": "Texte alternatif de l'emblème de l'Union européenne",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "credits.licence": {
+   "text": "All rights reserved. Licence to be defined.",
+   "context": "Licence provisoire de l'outil (aucun fichier LICENSE tant qu'elle n'est pas confirmée)",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "credits.exclus": {
+   "text": "The exercises, adaptations and cards shown by the tool belong to their authors and are not covered by the tool's licence.",
+   "context": "Panneau « À propos » : ce que la licence de l'outil ne couvre pas",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "about.link": {
+   "text": "About",
+   "context": "Lien de la console qui ouvre le panneau « À propos »",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "about.title": {
+   "text": "About Scoville Deck",
+   "context": "Titre du panneau « À propos »",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "about.version": {
+   "text": "Scoville Deck version {version}",
+   "context": "Panneau « À propos » : nom et version",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "about.funding": {
+   "text": "Funding",
+   "context": "Panneau « À propos » : titre du bloc de financement",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "about.licence": {
+   "text": "Licence",
+   "context": "Panneau « À propos » : titre du bloc de licence",
+   "status": "draft_translation",
+   "version": "0.7.0"
+  },
+  "phase.cartes_1": {
+   "text": "Cards, first part",
+   "context": "Nom de phase : première moitié des cartes (profil « FG pratiques »)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "phase.cartes_2": {
+   "text": "Cards, second part",
+   "context": "Nom de phase : seconde moitié des cartes (profil « FG pratiques »)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pop.pilote": {
+   "text": "Pilot",
+   "context": "Population du FG pilote (code de la configuration)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.none": {
+   "text": "No card in this part: go to the next step.",
+   "context": "Module cartes, console : liste vide",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.domaine.langue": {
+   "text": "Language",
+   "context": "Module cartes, console : domaine de la carte (étiquette du manifeste)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.domaine.maths": {
+   "text": "Mathematics",
+   "context": "Module cartes, console : domaine de la carte (étiquette du manifeste)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.question.title": {
+   "text": "Question to ask (console only)",
+   "context": "Module cartes, console : titre du bloc de la question par carte. Jamais affichée sur la scène",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.relance.title": {
+   "text": "Neutral follow-up",
+   "context": "Module cartes, console : relance qui ouvre la dissidence",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.relance.btn": {
+   "text": "Follow-up asked",
+   "context": "Module cartes, console : bouton qui journalise la relance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.relance.none": {
+   "text": "Follow-up not asked on this card",
+   "context": "Module cartes, console : état de la relance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.relance.done": {
+   "text": "Follow-up asked {n} time(s), the last at {at}",
+   "context": "Module cartes, console : état de la relance. {n} = nombre, {at} = heure hh:mm:ss",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.reponses.title": {
+   "text": "Legitimate answers to note (one or several)",
+   "context": "Module cartes, console : étiquettes de note rapide, journalisées",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "consignes.draft": {
+   "text": "working text",
+   "context": "Étiquette à côté d'un texte de protocole au statut draft (question, relance, consigne)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "consignes.absentes": {
+   "text": "Protocol text not found (file {fichier}): run the exchange orally, notes remain possible.",
+   "context": "Alerte console : fichier de consignes absent ou sans texte dans cette langue",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "consigne.lue": {
+   "text": "Instruction read",
+   "context": "Accueil, console : bouton qui horodate la lecture de la consigne de dissidence",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "consigne.lue.hint": {
+   "text": "Read once, then click",
+   "context": "Accueil, console : aide près du bouton",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "consigne.lue.done": {
+   "text": "Read at {at}",
+   "context": "Accueil, console : confirmation. {at} = heure hh:mm:ss",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "keyhelp.rep": {
+   "text": "note an answer",
+   "context": "Rappel des touches : action (cartes)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "keyhelp.relance": {
+   "text": "follow-up asked",
+   "context": "Rappel des touches : action (cartes)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "journal.a.cartes.pratiques": {
+   "text": "Cards (answers noted and follow-ups)",
+   "context": "Journal, bloc A : titre du tableau des cartes (profil sans tri)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "journal.a.carte.pratiques": {
+   "text": "{id}: {statut}; answers noted: {reponses}; follow-ups asked: {relances}",
+   "context": "Journal, bloc A : une carte (profil sans tri). {statut} = traitée, non traitée ou sautée",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "journal.a.rep.rien_a_adapter": {
+   "text": "nothing to adapt",
+   "context": "Journal, bloc A : réponse notée",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "journal.a.rep.inadaptable": {
+   "text": "cannot be adapted",
+   "context": "Journal, bloc A : réponse notée",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "journal.a.rep.enfant_compense": {
+   "text": "the child could compensate",
+   "context": "Journal, bloc A : réponse notée",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.mot.carte": {
+   "text": "Card",
+   "context": "Tableau : mot du titre d'un cadre (« Carte 7 : original »), visible en console seulement",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.mot.original": {
+   "text": "original",
+   "context": "Tableau : mot du titre d'un cadre, version de départ (console)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.original": {
+   "text": "Original",
+   "context": "Tableau : nom de la version de départ d'une carte (bouton de la console, titre du cadre sur la scène)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.barre": {
+   "text": "Board controls",
+   "context": "Tableau : nom accessible de la barre de commandes",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.versions": {
+   "text": "Card versions",
+   "context": "Tableau : nom accessible du groupe de boutons original, A, B, C",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.nouvelle": {
+   "text": "New adaptation",
+   "context": "Tableau : copie vierge de l'original, placée à droite (A, B, C...)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.dupliquer": {
+   "text": "Duplicate adaptation",
+   "context": "Tableau : copie de l'adaptation courante avec son dessin",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.titre": {
+   "text": "Scoville Deck: board journal replay",
+   "context": "Page de rejeu : titre de l'onglet",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.barre": {
+   "text": "Replay controls",
+   "context": "Page de rejeu : nom accessible de la barre de commandes",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.journal": {
+   "text": "1. Journal (.jsonl or backup .json)",
+   "context": "Page de rejeu : bouton de choix du journal",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.images": {
+   "text": "2. Card images (cartes_fg folder)",
+   "context": "Page de rejeu : bouton de choix des images des cartes",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.lecture": {
+   "text": "Play",
+   "context": "Page de rejeu : bouton de lecture automatique",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.pause": {
+   "text": "Pause",
+   "context": "Page de rejeu : bouton de pause de la lecture",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.geste": {
+   "text": "Gesture",
+   "context": "Page de rejeu : étiquette du curseur",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.position": {
+   "text": "Position in the journal",
+   "context": "Page de rejeu : nom accessible du curseur",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.invite": {
+   "text": "Choose a gesture journal, then the card images it cites.",
+   "context": "Page de rejeu : message de départ",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.info.geste": {
+   "text": "Gesture {k} of {n}: card {carte}, {version}, {outil}, {action}, {t} s",
+   "context": "Page de rejeu : description du geste affiché",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.info.total": {
+   "text": "{n} gestures",
+   "context": "Page de rejeu : nombre de gestes du journal chargé",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.version.original": {
+   "text": "original",
+   "context": "Page de rejeu : version de départ de la carte",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.version.autre": {
+   "text": "version {v}",
+   "context": "Page de rejeu : adaptation A, B, C...",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.chaine.ok": {
+   "text": "Hash chain intact",
+   "context": "Page de rejeu : le journal n'a pas été modifié",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.chaine.ko": {
+   "text": "Chain broken at link {i}",
+   "context": "Page de rejeu : le journal a été modifié ou tronqué",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "rejeu.manque": {
+   "text": "{n} card image(s) missing",
+   "context": "Page de rejeu : images à choisir pour voir les cartes",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "dlg.skiprel": {
+   "text": "Skip without the follow-up",
+   "context": "Boîte de dialogue : Carte suivante alors que la relance n'a pas été posée (module cartes)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.relance.faite": {
+   "text": "Follow-up asked on this card",
+   "context": "Module cartes : info-bulle du bouton de relance une fois la relance posée",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "cartes.probleme.btn": {
+   "text": "Problem card",
+   "context": "Module cartes, console : bascule qui signale la carte courante au journal (touche P)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "keyhelp.probleme": {
+   "text": "problem card",
+   "context": "Rappel des touches : action (cartes)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "journal.a.relance.passee": {
+   "text": "follow-up not asked ({motif})",
+   "context": "Journal, bloc A : carte passée sans la relance. {motif} = temps, incident ou autre",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "journal.a.probleme.carte": {
+   "text": "flagged as a problem",
+   "context": "Journal, bloc A : carte signalée pendant la séance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "journal.a.problemes": {
+   "text": "Cards flagged as a problem during the session",
+   "context": "Journal, bloc A : liste des cartes signalées",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.pointeur": {
+   "text": "Pointer",
+   "context": "Tableau : bouton qui montre ou cache, sur la scène, le point qui suit la souris du modérateur",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.pointeur.info": {
+   "text": "Shows participants, on the stage, where your mouse is over the drawing",
+   "context": "Tableau : info-bulle du bouton Pointeur",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_pointeur": {
+   "text": "Board: unknown pointer \"{pointeur}\" (survol or aucun).",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.ensemble": {
+   "text": "Overview",
+   "context": "Tableau : cadre toutes les versions de la carte (original et adaptations) pour les comparer",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.recentrer": {
+   "text": "Re-centre",
+   "context": "Tableau : ramène la vue sur la version courante",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.rappel": {
+   "text": "P1 to P6, never names",
+   "context": "Tableau : rappel permanent près du dessin (aucun nom de participant dans le dessin)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.panneau": {
+   "text": "Instruction, notes and attendance",
+   "context": "Tableau : nom accessible du panneau latéral",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.panneau.ouvrir": {
+   "text": "Instruction and notes",
+   "context": "Tableau : bouton qui ouvre le panneau (question, relance, notes rapides, présents)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.panneau.replier": {
+   "text": "Collapse panel",
+   "context": "Tableau : bouton qui replie le panneau",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.alerte.sauvegarde": {
+   "text": "Drawing save unavailable: export the board journal regularly.",
+   "context": "Tableau : avertissement si l'écriture dans le navigateur échoue (le journal reste en mémoire et dans le fichier de secours)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.alerte.erreur": {
+   "text": "The board could not start: run the exchange orally, notes remain possible.",
+   "context": "Tableau : erreur de chargement d'Excalidraw",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.export.title": {
+   "text": "Adaptation board",
+   "context": "Fin de séance : titre du bloc d'export du dessin",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.export.hint": {
+   "text": "The drawing is secondary data, the transcript remains the main data. The board journal is also in the session file.",
+   "context": "Fin de séance : rappel sous le titre du bloc d'export du dessin",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.export.json": {
+   "text": "Scene (JSON)",
+   "context": "Fin de séance : export de la scène du tableau",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.export.png": {
+   "text": "Images (PNG)",
+   "context": "Fin de séance : un PNG par version de chaque carte",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.export.jsonl": {
+   "text": "Gesture journal (JSONL)",
+   "context": "Fin de séance : le dessin geste par geste, rejouable",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.export.csv.gestes": {
+   "text": "Gestures (CSV)",
+   "context": "Fin de séance : une ligne par geste, pour les statistiques",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "tableau.export.csv.elements": {
+   "text": "Elements (CSV)",
+   "context": "Fin de séance : une ligne par élément dessiné",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "err.adaptations_max": {
+   "text": "Maximum number of adaptations reached for this card.",
+   "context": "Erreur de commande du tableau",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.tableau": {
+   "text": "Adaptation board",
+   "context": "Écran de contrôle : ligne du tableau",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.tableau.detail": {
+   "text": "Excalidraw {version} (vendored, fingerprint {empreinte}), style {style}, at most {max} adaptations per card, panel {panneau}",
+   "context": "Écran de contrôle : détail de la ligne du tableau",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.tableau.sans_empreinte": {
+   "text": "Vendored content fingerprint not found (vendor/excalidraw/SHA256SUMS.txt): the board works, but the export will not carry the proof.",
+   "context": "Écran de contrôle : avertissement",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_actif": {
+   "text": "Board: the \"actif\" field (true or false) is required.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_style": {
+   "text": "Board: unknown style \"{style}\" (defaut or net).",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_adaptations": {
+   "text": "Board: \"adaptations_max\" must be an integer from 1 to 7.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_geste": {
+   "text": "Board: \"geste_ms\" must be an integer from 20 to 2000.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_panneau": {
+   "text": "Board: unknown panel \"{panneau}\" (auto, ouvert or replie).",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.tableau_sans_cartes": {
+   "text": "Board: the profile has no cards step.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "progress.h.reponses": {
+   "text": "Answers noted",
+   "context": "Tableau d'avancement : en-tête (profil sans tri)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "err.pas_de_cartes": {
+   "text": "No card is shown in a cards step.",
+   "context": "Erreur de commande",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "err.reponse_inconnue": {
+   "text": "Unknown answer for this step.",
+   "context": "Erreur de commande",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "err.consigne_inconnue": {
+   "text": "Unknown instruction for this step.",
+   "context": "Erreur de commande",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "setup.miss.profil": {
+   "text": "fix the protocol profile",
+   "context": "Élément manquant avant le Go : le profil est invalide",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.profil": {
+   "text": "Protocol profile",
+   "context": "Écran de contrôle avant le FG",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.profil.detail": {
+   "text": "{nom}, version {version} ({statut}), fingerprint {empreinte}",
+   "context": "Écran de contrôle : identité du profil. L'empreinte (12 premiers caractères du SHA-256 du fichier) figure aussi dans l'export",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.profil.ancien": {
+   "text": "old format (steps in the FG configuration), plan fingerprint {empreinte}",
+   "context": "Écran de contrôle : FG sans fichier de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.jeu": {
+   "text": "Language and card set",
+   "context": "Écran de contrôle avant le FG",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.jeu.detail": {
+   "text": "{langue}, set \"{jeu}\", {n} cards, order: {ordre}",
+   "context": "Écran de contrôle : langue, jeu de cartes, nombre de cartes, option d'ordre",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.jeu.survey": {
+   "text": "survey",
+   "context": "Nom du jeu de cartes des anciens FG (11 exercices de la survey)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.ordre.fixe": {
+   "text": "fixed",
+   "context": "Option d'ordre du profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.ordre.equilibre": {
+   "text": "balanced",
+   "context": "Option d'ordre du profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.ordre.graine": {
+   "text": "seed",
+   "context": "Option d'ordre des anciens FG (séquence ou graine)",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.order.profil_fixe": {
+   "text": "Fixed order set by the profile (the same for every FG)",
+   "context": "Ordre des cartes pris dans le profil de protocole",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.plan.detail": {
+   "text": "Profile plan",
+   "context": "Écran de contrôle : plan du profil, étape par étape",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "check.plan.profil": {
+   "text": "{total} min planned (work: {work} min, breaks: {breaks} min), {marge} min margin out of {duree}: {etapes}",
+   "context": "Écran de contrôle : durées par étape du profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.titre": {
+   "text": "Profile {fichier} cannot be used:",
+   "context": "Écran de contrôle : en-tête de la liste des erreurs du profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.fichier": {
+   "text": "Profile file not found or unreadable ({fichier}).",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.manifeste": {
+   "text": "Card set manifest not found ({fichier}).",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.format": {
+   "text": "The profile is not a valid JSON object.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.identite": {
+   "text": "Profile name or version missing.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.etapes": {
+   "text": "The profile contains no step.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.etape_sans_id": {
+   "text": "Step number {rang} has no identifier.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.id_double": {
+   "text": "Step \"{phase}\" is declared more than once.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.module_inconnu": {
+   "text": "Step \"{phase}\": unknown module \"{module}\".",
+   "context": "Erreur de profil : module absent de la liste des modules du moteur",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.duree": {
+   "text": "Step \"{phase}\": planned duration invalid or missing.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.fichier_requis": {
+   "text": "Step \"{phase}\": the \"{champ}\" field (file name) is required.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.partie": {
+   "text": "Step \"{phase}\": invalid card part (fields partie and parties).",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.parties_incompletes": {
+   "text": "The card steps do not form a complete set of parts (1 to k, once each).",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.ordre_mode": {
+   "text": "Unknown order option: \"{mode}\" (fixe or equilibre).",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.ordre_liste": {
+   "text": "The fixed order list is empty or contains duplicates.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.ordre_cartes": {
+   "text": "The fixed order does not match the active cards of the manifest (unknown: {inconnues}; missing: {manquantes}).",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "profil.err.manifeste_requis": {
+   "text": "The profile has card steps but no card manifest.",
+   "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
   }
  }
 }

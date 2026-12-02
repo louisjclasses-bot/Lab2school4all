@@ -1,0 +1,34 @@
+BUNDLE EXCALIDRAW VENDORISE (spike tableau d'adaptations de SD)
+================================================================
+
+Contenu
+  excalidraw.js, excalidraw.css, chunks/ (modules ES charges a la demande), assets/ (police de l'interface), fonts/ (polices d'Excalidraw)
+  Les fichiers JavaScript et CSS sont le resultat d'un build ponctuel (esbuild, sans plugin) : ils ne se lisent pas, ils se verifient
+  (SHA256SUMS.txt) et se reconstruisent (recette/).
+
+Versions epinglees
+  @excalidraw/excalidraw  0.18.1   (licence MIT, copyright (c) 2020 Excalidraw)
+  react, react-dom        19.3.1   (licence MIT, copyright (c) Meta Platforms, Inc. et ses affilies ; texte dans NOTICES_TIERS.txt)
+  esbuild                 0.28.2   (outil de build, non livre)
+  Node.js                 24.23.0  (darwin-arm64, empreinte SHA-256 de l'archive : fceeebf57c1f4f18aa6aa92114e60e3a55fa8a31210fffac52a2886b24a957c6,
+                                    identique a celle publiee dans SHASUMS256.txt par nodejs.org), npm 11.21.3
+  Reconstruction : recette/package-lock.json (empreintes d'integrite de chaque paquet), recette/build.sh, recette/assemble.mjs, recette/src/.
+
+Ce qui est exclu du bundle
+  - Mermaid et KaTeX (conversion « texte vers diagramme »), remplaces par un module vide (recette/src/mermaid-stub.js, option alias d'esbuild).
+  - 52 modules de langue sur 55 (restent fr-FR, en, percentages), la langue de SD etant fixee.
+  - Toutes les polices sauf Liberation Sans et Assistant (dont la police CJK Xiaolai, 12,8 Mo).
+
+Licences
+  - Texte de la licence MIT d'Excalidraw : licences/EXCALIDRAW_LICENSE.txt (copie du fichier LICENSE de l'etiquette v0.18.1 du depot public ;
+    le paquet npm ne le contient pas) ; source dans licences/EXCALIDRAW_LICENSE.source.txt.
+  - Licences des 88 paquets presents dans le bundle : NOTICES_TIERS.txt (genere d'apres le metafile d'esbuild), AVEC le texte de licence de chacun.
+    82 MIT, 2 Apache-2.0 (browser-fs-access, crc-32), 1 CC0-1.0 (fractional-indexing), 1 MIT AND Zlib (pako), 1 0BSD (tslib), 1 sans champ de licence (fuzzy 0.1.3, MIT d'apres son depot).
+    41 paquets ne livrent pas de fichier de licence dans leur archive npm (38 @radix-ui, fuzzy, react-remove-scroll-bar, Excalidraw) : leur texte vient du depot amont,
+    copie dans licences/ et licences/tiers/ (sources et empreintes dans licences/tiers/SOURCES.txt).
+  - Polices : deux familles seulement, toutes deux sous SIL Open Font License 1.1 (verifie sur les fichiers eux-memes et sur les depots amont) :
+      Arimo 1.341 (texte du tableau ; equivalent metrique d'Arial ; licence OFL SANS nom de police reserve). Elle est servie a l'adresse
+      fonts/Liberation/LiberationSans-Regular.woff2 car Excalidraw y cherche sa police de texte : le contenu est de l'Arimo.
+      Excalidraw 0.18.1 livre Liberation Sans 1.05 (GPL v2 avec exceptions) ; il est REMPLACE, voir recette/polices/PROVENANCE.txt.
+      Assistant 3.000 (interface d'Excalidraw, livree telle quelle).
+    Textes de licence : licences/. Le selecteur de police est masque : aucune autre famille ne peut etre choisie.

@@ -1,0 +1,118 @@
+{
+ "_meta": {
+  "version": "0.1.0",
+  "statut": "draft",
+  "fichier": "echange_manuels",
+  "note": "Textes de travail (statut draft), à remplacer par les libellés du guide. Résolution : population exacte, sinon defaut. Alias : code alternatif de population vers le code retenu.",
+  "population_codes": "defaut, enseignants_ordinaires, pop2, pop3, pop4 (codes de population de la configuration du FG)"
+ },
+ "alias": {
+  "teachers_mainstream": "enseignants_ordinaires"
+ },
+ "populations": {
+  "defaut": {
+   "fr": {
+    "questions": [
+     {
+      "id": "q1",
+      "texte": "Comment et à quels moments utilisez-vous les manuels scolaires ?"
+     },
+     {
+      "id": "q2",
+      "texte": "Qu'y recherchez-vous ?"
+     },
+     {
+      "id": "q3",
+      "texte": "Qu'y appréciez-vous ?"
+     },
+     {
+      "id": "q4",
+      "texte": "Quelles sont les forces, les faiblesses, les limites et les freins des manuels actuels ?"
+     }
+    ],
+    "relances": [
+     "Pouvez-vous donner un exemple concret ?",
+     "Les autres participants ont-ils la même expérience ?",
+     "Dans quelles situations est-ce que cela pose problème ?"
+    ]
+   },
+   "en": {
+    "questions": [
+     {
+      "id": "q1",
+      "texte": "How and when do you use school textbooks?"
+     },
+     {
+      "id": "q2",
+      "texte": "What do you look for in them?"
+     },
+     {
+      "id": "q3",
+      "texte": "What do you appreciate in them?"
+     },
+     {
+      "id": "q4",
+      "texte": "What are the strengths, weaknesses, limits and obstacles of current textbooks?"
+     }
+    ],
+    "relances": [
+     "Can you give a concrete example?",
+     "Do the other participants have the same experience?",
+     "In which situations does this cause a problem?"
+    ]
+   }
+  },
+  "enseignants_ordinaires": {
+   "fr": {
+    "questions": [
+     {
+      "id": "q1",
+      "texte": "Comment et à quels moments utilisez-vous les manuels scolaires avec vos élèves ?"
+     },
+     {
+      "id": "q2",
+      "texte": "Qu'y recherchez-vous pour votre classe ?"
+     },
+     {
+      "id": "q3",
+      "texte": "Qu'y appréciez-vous ?"
+     },
+     {
+      "id": "q4",
+      "texte": "Quelles sont, pour vos élèves et pour vous, les forces, les faiblesses, les limites et les freins des manuels actuels ?"
+     }
+    ],
+    "relances": [
+     "Pouvez-vous donner un exemple concret tiré de votre classe ?",
+     "Les autres enseignants ont-ils la même expérience ?",
+     "Et pour les élèves qui ont des difficultés d'écriture ou de motricité fine ?"
+    ]
+   },
+   "en": {
+    "questions": [
+     {
+      "id": "q1",
+      "texte": "How and when do you use school textbooks with your pupils?"
+     },
+     {
+      "id": "q2",
+      "texte": "What do you look for in them for your class?"
+     },
+     {
+      "id": "q3",
+      "texte": "What do you appreciate in them?"
+     },
+     {
+      "id": "q4",
+      "texte": "For your pupils and for you, what are the strengths, weaknesses, limits and obstacles of current textbooks?"
+     }
+    ],
+    "relances": [
+     "Can you give a concrete example from your class?",
+     "Do the other teachers have the same experience?",
+     "And for pupils who have writing or fine motor difficulties?"
+    ]
+   }
+  }
+ }
+}

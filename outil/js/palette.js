@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Palette de 12 pas (vert -> écarlate). Voir docs/PALETTE.md (contrastes et daltonismes mesurés).
 // Pas 1..12 = case (facile..impossible) x zone (gauche, centre, droite).
 export const PALETTE = [

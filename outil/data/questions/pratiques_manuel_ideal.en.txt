@@ -1,0 +1,15 @@
+# QUESTIONS TO ASK: ideal textbook
+#
+# File to edit by hand (any text editor).
+#   - One question per line: it is shown on the stage, in order, one at a time.
+#   - A neutral follow-up (console only, never on the stage) starts with "Relance:".
+#   - Blank lines and lines starting with # are ignored.
+#   - To add a question: add a line. To remove one: delete the line (or put # in front of it).
+# The next two lines are recorded in the export (version and status of the text).
+#! version: 0.1.0
+#! statut: draft
+
+What should the ideal school textbook include, the one most relevant for you and for the pupils concerned?
+Relance: What about the page layout?
+Relance: What about the typography?
+Relance: What about the spatial structure of the page?

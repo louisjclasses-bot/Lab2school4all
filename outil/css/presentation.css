@@ -1,3 +1,4 @@
+/* Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir. */
 /* Présentation animée : lisible à 1280 x 720 (vidéo) comme sur téléphone ; contrastes AA ; pas d'animation si l'utilisateur la refuse. */
 :root { --ink: #14171f; --muted: #4b5563; --bg: #f3f4f6; --line: #d8dce3; --edge: #5b6475; --navy: #1d3a66; --navy-dk: #142a4b; --focus: #1a56db; }
 * { box-sizing: border-box; }
@@ -32,3 +33,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 syst
 #pres.video .slide-text h2 { font-size: 30px; } #pres.video .slide-text p { font-size: 20px; }
 @media (max-width: 900px) { .slide { grid-template-columns: 1fr; } .dots { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .pres-progress { display: none; } }
+/* Pied : emblème européen et décharge (anglais dans les deux langues) */
+.pres-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--line); }
+.pres-foot .emblem { height: 40px; width: auto; flex: none; } .pres-foot p { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }

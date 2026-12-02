@@ -1,0 +1,15 @@
+# QUESTIONS À POSER : manuel idéal
+#
+# Fichier à modifier à la main (n'importe quel éditeur de texte).
+#   - Une question par ligne : elle s'affiche sur la scène, dans l'ordre, une à la fois.
+#   - Une relance neutre (console seulement, jamais sur la scène) commence par « Relance : ».
+#   - Les lignes vides et les lignes qui commencent par # sont ignorées.
+#   - Pour ajouter une question : ajouter une ligne. Pour en supprimer une : supprimer la ligne (ou mettre # devant).
+# Les deux lignes suivantes sont consignées dans l'export (version et statut du texte).
+#! version: 0.1.0
+#! statut: draft
+
+Que doit comporter le manuel scolaire idéal, le plus pertinent pour vous et pour les élèves concernés ?
+Relance : Et la mise en page ?
+Relance : Et la typographie ?
+Relance : Et la structuration spatiale de la page ?

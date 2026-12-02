@@ -1,41 +1,63 @@
 {
- "tool_version": "0.6.0",
- "cards_base": {
-  "dev": "/Lab2school4all-main/",
-  "prod": "https://louisjclasses-bot.github.io/Lab2school4all/"
- },
- "note_cards_base": "dev = copie locale servie par dev/serve.py ; prod = GitHub Pages. Forçage possible par ?cards=<adresse> dans l'URL.",
- "manifest": "manifest/cartes.json",
- "sequences": "config/sequences.json",
- "fg_configs": [
-  "config/fg-exemple-fr.json",
-  "config/fg-exemple-en.json"
- ],
- "total_work_min": 120,
- "alerts": {
-  "warn_ratio": 0.15
- },
- "backup": {
-  "snapshot_interval_s": 120,
-  "stale_after_s": 15
- },
- "participants": [
-  "P1",
-  "P2",
-  "P3",
-  "P4",
-  "P5",
-  "P6"
- ],
- "reference_profile": "dyspraxie_tcd_primaire",
- "training_configs": {
-  "fr": "config/entrainement-fr.json",
-  "en": "config/entrainement-en.json"
- },
- "obs": {
-  "host": "localhost",
-  "port": 4455,
-  "poll_s": 5,
-  "reconnect_s": 3
- }
+  "tool_version": "0.8.0",
+  "cards_base": {
+    "dev": "/Lab2school4all-main/",
+    "prod": "https://louisjclasses-bot.github.io/Lab2school4all/"
+  },
+  "note_cards_base": "dev = copie locale servie par dev/serve.py ; prod = GitHub Pages. Forçage possible par ?cards=<adresse> dans l'URL.",
+  "manifest": "manifest/cartes.json",
+  "sequences": "config/sequences.json",
+  "fg_configs": [
+    "config/fg-exemple-fr.json",
+    "config/fg-exemple-en.json",
+    "config/fg-pratiques-fr.json"
+  ],
+  "total_work_min": 120,
+  "plan_total_min": 150,
+  "alerts": {
+    "warn_ratio": 0.15
+  },
+  "effectif": {
+    "info_a": 3,
+    "alerte_sous": 3
+  },
+  "backup": {
+    "snapshot_interval_s": 120,
+    "stale_after_s": 15
+  },
+  "participants": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "reference_profile": "dyspraxie_tcd_primaire",
+  "training_configs": {
+    "fr": "config/entrainement-fr.json",
+    "en": "config/entrainement-en.json"
+  },
+  "obs": {
+    "host": "localhost",
+    "port": 4455,
+    "poll_s": 5,
+    "reconnect_s": 3
+  },
+  "branding": {
+    "scene_logo": true,
+    "note": "scene_logo : logo discret sur les écrans d'attente, neutres, de pause et de fin de la scène (jamais pendant les étapes de travail ni sur les cartes)."
+  },
+  "credits": {
+    "auteur": "Jeremy Louis",
+    "affiliation": "Inserm, UNICOG, NeuroKidsLab",
+    "affiliation_a_confirmer": true,
+    "projet": "Lab2School4All",
+    "convention": "101288610",
+    "financement": "Funded",
+    "autorite": "European Research Executive Agency (REA)",
+    "autorite_a_confirmer": true,
+    "licence_provisoire": true,
+    "note": "Crédits et mention de financement : jamais en dur dans le code. L'affiliation et l'autorité de la subvention sont à confirmer. Aucune licence n'est appliquée tant que Jeremy ne l'a pas confirmé."
+  }
 }

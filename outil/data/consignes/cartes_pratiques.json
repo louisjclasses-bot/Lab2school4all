@@ -1,0 +1,27 @@
+{
+ "_meta": {
+  "version": "0.1.0",
+  "statut": "draft",
+  "note": "Textes de travail du module « cartes » du profil « FG pratiques » (console seulement, jamais sur la scène). Une seule formulation pour toutes les populations. Le modérateur lit simplement la consigne de la carte : la description de ce que l'exercice implique pour l'élève n'est pas reprise dans ce profil. Les trois réponses légitimes sont des étiquettes de note rapide, journalisées. Propositions de l'assistant, non validées : à remplacer par les libellés du guide."
+ },
+ "fr": {
+  "lecture": "Lire simplement la consigne de la carte, sans la commenter ni décrire l'exercice.",
+  "question": "Y a-t-il quelque chose à adapter pour qu'un enfant dyspraxique le fasse seul ? Si oui, quoi ?",
+  "relance": "Quelqu'un ferait-il autrement, ou verrait-il qu'il n'y a rien à adapter ?",
+  "reponses": [
+   { "id": "rien_a_adapter", "texte": "Rien à adapter" },
+   { "id": "inadaptable", "texte": "Inadaptable" },
+   { "id": "enfant_compense", "texte": "L'enfant pourrait compenser" }
+  ]
+ },
+ "en": {
+  "lecture": "Simply read out the card's instruction, without commenting on it or describing the exercise.",
+  "question": "Is there anything to adapt so that a child with dyspraxia can do it on their own? If so, what?",
+  "relance": "Would anyone do it differently, or see that there is nothing to adapt?",
+  "reponses": [
+   { "id": "rien_a_adapter", "texte": "Nothing to adapt" },
+   { "id": "inadaptable", "texte": "Cannot be adapted" },
+   { "id": "enfant_compense", "texte": "The child could compensate" }
+  ]
+ }
+}

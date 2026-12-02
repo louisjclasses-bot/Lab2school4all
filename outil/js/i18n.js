@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Chaînes : i18n/<langue>.json, entrées {text, context, status, version}.
 let dict = {}, current = "fr";
 export async function loadStrings(lang) {

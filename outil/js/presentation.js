@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Présentation animée de l'outil : une capture réelle par étape et son texte, en français ou en anglais.
 // Lecture automatique avec pause, navigation au clavier. Captures et liste des étapes générées par dev/make_presentation.py.
 import { loadStrings, applyI18n, t } from "./i18n.js";
@@ -46,6 +47,7 @@ function controls() {
 async function boot() {
   await loadStrings(LANG); applyI18n();
   data = await (await fetch("presentation/slides.json", { cache: "no-cache" })).json();
+  const outil = await (await fetch("config/outil.json", { cache: "no-cache" })).json();
   const other = LANG === "fr" ? "en" : "fr";
   const head = el("header", { class: "pres-head" }, el("div", {}, el("h1", {}, t("pres.title")), el("p", { class: "sub" }, t("pres.sub"))),
     el("nav", { class: "pres-links" },
@@ -58,7 +60,8 @@ async function boot() {
     el("div", { class: "dots", role: "group" }, ...data.slides.map((s, k) => el("button", { type: "button", "aria-label": t("pres.goto", { n: k + 1, title: t("pres." + s.id + ".t") }), onclick: () => go(k) }))));
   root.className = VIDEO ? "video" : "";
   root.append(...(VIDEO ? [] : [head]), el("main", { class: "slide", "aria-live": "polite", "aria-labelledby": "slide-h" }),
-    el("div", { class: "pres-progress", "aria-hidden": "true" }, el("span")), ...(VIDEO ? [] : [ctl, el("p", { class: "kb" }, t("pres.kb"))]));
+    el("div", { class: "pres-progress", "aria-hidden": "true" }, el("span")), ...(VIDEO ? [] : [ctl, el("p", { class: "kb" }, t("pres.kb"))]),
+    el("footer", { class: "pres-foot" }, el("img", { class: "emblem", src: "assets/emblem_ue/EN_FundedbytheEU_RGB_POS.png", alt: t("credits.ue.alt") }), el("p", { lang: "en" }, t("credits.ue.decharge", { convention: (outil.credits || {}).convention }))));
   document.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") go(i + 1); else if (e.key === "ArrowLeft") go(i - 1);
     else if (e.key === " " && !e.target.closest("button, a")) { e.preventDefault(); toggle(); }

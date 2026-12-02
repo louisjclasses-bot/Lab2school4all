@@ -1,5 +1,5 @@
 {
- "dictionary_version": 1,
+ "dictionary_version": 9,
  "note": "Dictionnaire des événements du journal. Une entrée par type : module, version du schéma, champs (type ; '?' = facultatif ou nul). Source de vérité pour les contrôles de l'export (tests) et pour TRAPD/analyse.",
  "types": {
   "session_creee": {
@@ -90,6 +90,60 @@
    "fields": {
     "type": "string",
     "note": "string?"
+   },
+   "note": "obsolète depuis la 0.7.0 (remplacé par incident_debut, incident_type et incident_fin) ; conservé pour relire d'anciennes séances"
+  },
+  "presents_reprise": {
+   "module": "session",
+   "version": 1,
+   "fields": {
+    "phase": "string?",
+    "liste": "array",
+    "total": "number",
+    "mode": "string",
+    "source": "string?"
+   }
+  },
+  "incident_debut": {
+   "module": "session",
+   "version": 1,
+   "fields": {
+    "id": "string",
+    "type": "string",
+    "carte": "string?"
+   }
+  },
+  "incident_type": {
+   "module": "session",
+   "version": 1,
+   "fields": {
+    "id": "string",
+    "type": "string"
+   }
+  },
+  "incident_fin": {
+   "module": "session",
+   "version": 1,
+   "fields": {
+    "id": "string",
+    "duree_ms": "number"
+   }
+  },
+  "repere": {
+   "module": "repere",
+   "version": 1,
+   "fields": {
+    "id": "string",
+    "carte": "string?",
+    "texte": "string?"
+   }
+  },
+  "repere_note": {
+   "module": "repere",
+   "version": 1,
+   "fields": {
+    "id": "string",
+    "texte": "string"
    }
   },
   "note": {
@@ -97,7 +151,18 @@
    "version": 1,
    "fields": {
     "texte": "string",
-    "carte": "string?"
+    "carte": "string?",
+    "question": "string?"
+   }
+  },
+  "question_libre_affichee": {
+   "module": "echange",
+   "version": 1,
+   "fields": {
+    "phase": "string",
+    "question": "string",
+    "rang": "number",
+    "langue": "string"
    }
   },
   "phase_debut": {
@@ -107,6 +172,14 @@
     "phase": "string",
     "module": "string",
     "rang": "number",
+    "prevue_min": "number?"
+   }
+  },
+  "etape_pause_debut": {
+   "module": "phases",
+   "version": 1,
+   "fields": {
+    "phase": "string",
     "prevue_min": "number"
    }
   },
@@ -148,6 +221,16 @@
     "carte": "string",
     "rang": "number",
     "motif": "string",
+    "duree_ms": "number"
+   }
+  },
+  "discussion_bascule": {
+   "module": "discussion",
+   "version": 1,
+   "fields": {
+    "carte": "string",
+    "vers": "string",
+    "depuis": "string",
     "duree_ms": "number"
    }
   },
@@ -337,6 +420,101 @@
    "fields": {
     "carte": "string",
     "langue": "string"
+   }
+  },
+  "journal_champ": {
+   "module": "journal",
+   "version": 1,
+   "fields": {
+    "champ": "string",
+    "valeur": "any?"
+   }
+  },
+  "journal_modifie": {
+   "module": "journal",
+   "version": 1,
+   "fields": {
+    "champ": "string",
+    "valeur": "any?",
+    "avant": "any?"
+   }
+  },
+  "journal_cloture": {
+   "module": "journal",
+   "version": 1,
+   "fields": {
+    "n_champs": "number"
+   }
+  },
+  "journal_exporte": {
+   "module": "journal",
+   "version": 1,
+   "fields": {
+    "formats": "array"
+   }
+  },
+  "scene_ouverte": {
+   "module": "session",
+   "version": 1,
+   "fields": {
+    "largeur": "number",
+    "hauteur": "number",
+    "ratio": "number"
+   }
+  },
+  "verifications_demarrage": {
+   "module": "session",
+   "version": 1,
+   "fields": {
+    "resultats": "array",
+    "largeur": "number",
+    "hauteur": "number",
+    "ratio": "number",
+    "echelle": "number?"
+   }
+  },
+  "reponse_carte": {
+   "module": "cartes",
+   "version": 1,
+   "fields": {
+    "carte": "string",
+    "reponse": "string",
+    "actif": "boolean"
+   }
+  },
+  "relance_carte": {
+   "module": "cartes",
+   "version": 2,
+   "fields": {
+    "carte": "string",
+    "statut": "string?",
+    "motif": "string?"
+   }
+  },
+  "carte_probleme": {
+   "module": "cartes",
+   "version": 1,
+   "fields": {
+    "carte": "string",
+    "actif": "boolean"
+   }
+  },
+  "consigne_lue": {
+   "module": "accueil",
+   "version": 1,
+   "fields": {
+    "phase": "string",
+    "consigne": "string"
+   }
+  },
+  "tableau_point": {
+   "module": "tableau",
+   "version": 1,
+   "fields": {
+    "cause": "string",
+    "n_evenements": "number",
+    "h_dernier": "string",
+    "carte": "string?"
    }
   }
  }

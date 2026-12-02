@@ -1,0 +1,34 @@
+Scoville Deck (SD)
+==================
+
+FR
+--
+Tous droits réservés. Licence à définir.
+
+Conçu par Jeremy Louis (Inserm, UNICOG, NeuroKidsLab), développé avec Claude (Anthropic), dans le cadre du projet Lab2School4All.
+
+Financement : Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency (REA). Neither the European Union nor the granting authority can be held responsible for them. Grant Agreement No 101288610.
+
+Ne sont PAS couverts par une licence de l'outil :
+- les exercices, les adaptations et les cartes affichés par l'outil (ils appartiennent à leurs auteurs) ;
+- le logo Scoville Deck ;
+- l'emblème de l'Union européenne, qui suit les règles de l'Union européenne pour l'usage de son emblème (assets/emblem_ue/ : fichiers fournis, jamais modifiés).
+
+Les composants tiers éventuels gardent leur propre licence.
+Aucune licence n'est appliquée tant qu'elle n'est pas confirmée (Apache 2.0 pour le code et CC BY 4.0 pour les textes sont envisagées, après validation). Il n'y a donc volontairement aucun fichier LICENSE.
+
+EN
+--
+All rights reserved. Licence to be defined.
+
+Designed by Jeremy Louis (Inserm, UNICOG, NeuroKidsLab), developed with Claude (Anthropic), as part of the Lab2School4All project.
+
+Funding: Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency (REA). Neither the European Union nor the granting authority can be held responsible for them. Grant Agreement No 101288610.
+
+NOT covered by a licence of the tool:
+- the exercises, adaptations and cards shown by the tool (they belong to their authors);
+- the Scoville Deck logo;
+- the emblem of the European Union, which follows the European Union rules for the use of its emblem (assets/emblem_ue/: files supplied, never modified).
+
+Any third-party components keep their own licence.
+No licence is applied until it is confirmed (Apache 2.0 for the code and CC BY 4.0 for the texts are being considered, pending validation). There is therefore deliberately no LICENSE file.

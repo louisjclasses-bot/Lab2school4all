@@ -1,9 +1,10 @@
+/* Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir. */
 /* Aide-mémoire : lisible à l'écran, tient sur une page A4 à l'impression. */
 :root { --ink: #14171f; --muted: #4b5563; --line: #d8dce3; --navy: #1d3a66; --edge: #5b6475; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #f3f4f6; color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
 .memo { max-width: 1000px; margin: 16px auto; background: #fff; padding: 24px 28px; border: 1px solid var(--line); border-radius: 14px; }
-header { display: flex; align-items: flex-start; gap: 16px; border-bottom: 3px solid var(--navy); padding-bottom: 10px; margin-bottom: 14px; }
+header { display: flex; align-items: center; gap: 16px; border-bottom: 3px solid var(--navy); padding-bottom: 10px; margin-bottom: 14px; }
 header > div { flex: 1; } h1 { margin: 0; font-size: 24px; color: var(--navy); } .sub { margin: 2px 0 0; color: var(--muted); }
 nav { display: flex; gap: 8px; }
 nav a, nav button { font: inherit; font-weight: 700; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--edge); background: #fff; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; }
@@ -23,3 +24,8 @@ table { border-collapse: collapse; width: 100%; } th, td { text-align: left; ver
   body { background: #fff; font-size: 10.5pt; } .memo { margin: 0; border: 0; padding: 0; max-width: none; } .noprint { display: none; }
   main { grid-template-columns: 1fr 1fr; gap: 16px; } .keycols { grid-template-columns: 1fr 1fr; } h1 { font-size: 18pt; } h2 { font-size: 11pt; }
 }
+/* Identité : logo monochrome (imprimable) en tête, emblème européen et décharge en pied. L'emblème est au moins aussi haut que le logo. */
+.memo-logo { height: 34px; width: auto; }
+.memo-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+.memo-foot .emblem { height: 38px; width: auto; flex: none; } .memo-foot p { margin: 0; font-size: 8.5pt; line-height: 1.3; color: var(--muted); }
+@media print { .memo-logo { height: 9mm; } .memo-foot { margin-top: 6px; } .memo-foot .emblem { height: 10mm; } .memo-foot p { font-size: 7pt; } }

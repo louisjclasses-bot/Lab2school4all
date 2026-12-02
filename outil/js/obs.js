@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Client obs-websocket v5 (OBS Studio 28 et plus), sans dépendance : WebSocket du navigateur et Web Crypto.
 // Protocole : Hello (op 0), Identify (op 1) avec authentification SHA256 en base64, Identified (op 2), Event (op 5), Request (op 6), Response (op 7).
 // Le mot de passe n'est conservé ni ici ni ailleurs : il est passé à connect() et sert seulement à calculer la réponse au défi.

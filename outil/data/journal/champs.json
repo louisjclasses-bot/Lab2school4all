@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "version": "0.1.0",
+    "statut": "draft",
+    "source": "docs/DEROULE_SD_v0.1.md, section 4 (blocs B à G ; le bloc A est calculé depuis l'état de la séance)",
+    "note": "Ce fichier décrit les champs du journal du modérateur. Les libellés sont des identifiants de chaînes (journal.f.<id>, journal.o.<liste>.<valeur>). Il est copié dans l'en-tête de chaque séance (header.journal_def) : la reprise et l'export n'en dépendent plus."
+  },
+  "listes": {
+    "statut": ["entier", "ecourtee", "interrompue"],
+    "donnees": ["oui", "oui_reserve", "non", "a_decider"],
+    "fatigue": ["aucune", "legere", "nette"],
+    "incident_types": ["interruption_exterieure", "bruit_gene", "participant_difficulte", "tension", "arrivee_depart", "identifiant_cite", "tiers_present", "autre"]
+  },
+  "blocs": [
+    { "id": "B", "champs": [
+      { "id": "B.statut", "type": "liste", "liste": "statut", "requis": { "mode": "toujours" } },
+      { "id": "B.statut_motif", "type": "texte_court", "requis": { "mode": "si_dans", "champ": "B.statut", "valeurs": ["ecourtee", "interrompue"] } },
+      { "id": "B.donnees", "type": "liste", "liste": "donnees", "requis": { "mode": "toujours" } },
+      { "id": "B.donnees_motif", "type": "texte", "requis": { "mode": "si_dans", "champ": "B.donnees", "valeurs": ["oui_reserve", "non", "a_decider"] } }
+    ] },
+    { "id": "C", "champs": [
+      { "id": "C.ecarts", "type": "texte", "rien": true, "requis": { "mode": "ou_rien" } },
+      { "id": "C.ecarts_etapes", "type": "multi", "source": "etapes", "requis": { "mode": "si_rempli", "champ": "C.ecarts" } },
+      { "id": "C.etapes_longues", "type": "multi", "source": "etapes", "requis": null },
+      { "id": "C.etapes_courtes", "type": "multi", "source": "etapes", "requis": null }
+    ] },
+    { "id": "D", "champs": [
+      { "id": "D.dynamique", "type": "texte", "rien": true, "requis": { "mode": "ou_rien" } },
+      { "id": "D.tres_presents", "type": "multi", "source": "participants", "requis": null },
+      { "id": "D.peu_intervenus", "type": "multi", "source": "participants", "requis": null },
+      { "id": "D.desaccords", "type": "texte", "requis": null },
+      { "id": "D.orientation", "type": "texte", "requis": null },
+      { "id": "D.fatigue", "type": "liste", "liste": "fatigue", "requis": { "mode": "toujours" } },
+      { "id": "D.fatigue_etape", "type": "multi", "source": "etapes", "requis": { "mode": "si_dans", "champ": "D.fatigue", "valeurs": ["legere", "nette"] } }
+    ] },
+    { "id": "E", "champs": [
+      { "id": "E.types", "type": "multi", "liste": "incident_types", "rien": true, "requis": { "mode": "ou_rien" } },
+      { "id": "E.description", "type": "texte", "requis": { "mode": "si_rempli", "champ": "E.types" } },
+      { "id": "E.etapes", "type": "multi", "source": "etapes", "requis": null },
+      { "id": "E.repere", "type": "texte_court", "requis": null }
+    ] },
+    { "id": "F", "champs": [
+      { "id": "F.guide", "type": "texte", "rien": true, "requis": { "mode": "ou_rien" } },
+      { "id": "F.guide_etapes", "type": "multi", "source": "etapes", "requis": null },
+      { "id": "F.sd", "type": "texte", "rien": true, "requis": { "mode": "ou_rien" } },
+      { "id": "F.cartes", "type": "multi", "source": "cartes", "requis": null },
+      { "id": "F.cartes_texte", "type": "texte", "requis": null }
+    ] },
+    { "id": "G", "champs": [
+      { "id": "G.suivi", "type": "texte", "requis": null },
+      { "id": "G.verifs", "type": "coches", "options": ["export_json", "audio_local", "visio_recuperee", "marque_sync"], "requis": { "mode": "coches_ou_motif", "motif": "G.verifs_motif" } },
+      { "id": "G.verifs_motif", "type": "texte_court", "requis": null },
+      { "id": "G.rempli_par", "type": "texte_court", "requis": { "mode": "toujours" } }
+    ] }
+  ]
+}

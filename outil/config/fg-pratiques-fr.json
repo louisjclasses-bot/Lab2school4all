@@ -1,0 +1,8 @@
+{
+ "fg_id": "FG-FR-PILOTE",
+ "country": "FR",
+ "language": "fr",
+ "population": "pilote",
+ "guide_version": "0.1",
+ "profil": "config/profils/fg_pratiques.json"
+}

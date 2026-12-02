@@ -6,12 +6,18 @@
  "guide_version": "0.1",
  "order_seed": "entrainement",
  "entrainement": true,
- "total_work_min": 22,
+ "total_work_min": 26,
  "phases": [
   {
    "id": "accueil",
    "module": "plain",
    "planned_min": 1
+  },
+  {
+   "id": "echange_manuels",
+   "module": "echange_libre",
+   "planned_min": 2,
+   "questions": "echange_manuels"
   },
   {
    "id": "tutoriel",
@@ -24,6 +30,11 @@
    "planned_min": 7
   },
   {
+   "id": "pause1",
+   "module": "pause",
+   "planned_min": 1
+  },
+  {
    "id": "discussion",
    "module": "discussion",
    "planned_min": 4
@@ -34,9 +45,25 @@
    "planned_min": 5
   },
   {
+   "id": "pause2",
+   "module": "pause",
+   "planned_min": 1
+  },
+  {
+   "id": "manuel_ideal",
+   "module": "echange_libre",
+   "planned_min": 2,
+   "questions": "manuel_ideal"
+  },
+  {
    "id": "cloture",
    "module": "plain",
    "planned_min": 2
+  },
+  {
+   "id": "journal",
+   "module": "journal",
+   "planned_min": null
   }
  ],
  "cards": [

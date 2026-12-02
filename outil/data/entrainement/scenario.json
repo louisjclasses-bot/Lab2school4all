@@ -238,6 +238,42 @@
     "who": "P1"
    }
   ],
+  "echange_manuels": [
+   {
+    "id": "ech.1",
+    "who": "coach"
+   },
+   {
+    "id": "ech.2",
+    "who": "P2"
+   },
+   {
+    "id": "ech.3",
+    "who": "P5"
+   }
+  ],
+  "manuel_ideal": [
+   {
+    "id": "ide.1",
+    "who": "coach"
+   },
+   {
+    "id": "ide.2",
+    "who": "P3"
+   }
+  ],
+  "pause2": [
+   {
+    "id": "pau.2",
+    "who": "coach"
+   }
+  ],
+  "pause1": [
+   {
+    "id": "pau.1",
+    "who": "coach"
+   }
+  ],
   "cloture": [
    {
     "id": "clo.1",

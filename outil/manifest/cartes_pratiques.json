@@ -1,0 +1,278 @@
+{
+ "manifest_version": 1,
+ "jeu": "pratiques",
+ "note": "Jeu de cartes du protocole « FG pratiques » : 19 exercices originaux en français (version anglaise non nécessaire au pilote). Le module accepte n'importe quel nombre de cartes : ajouter ou retirer une carte = modifier cette liste (actif: false pour retirer sans supprimer). Étiquette de chaque carte : domaine (langue ou maths) et type d'exercice (vide tant qu'il n'est pas établi) ; elle deviendra une colonne de la matrice d'analyse. Chemins relatifs à la base du jeu (champ « base »). « consigne_debut » : première ligne de la carte telle que le PDF la donne (indicative, parfois coupée), jamais affichée sur la scène. La carte 16 porte sa consigne en double (mascotte et ligne en italique) : à trancher par Jeremy, rien n'est changé.",
+ "base": {
+  "dev": "/outil/cartes_fg/",
+  "prod": "https://louisjclasses-bot.github.io/Lab2school4all/cartes_fg/"
+ },
+ "descriptions": false,
+ "cards": [
+  {
+   "id": "c01",
+   "numero": 1,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 1"
+   },
+   "consigne_debut": "Complète la phrase avec un groupe nominal sujet.",
+   "fr": {
+    "png": "FR/FR_01.png"
+   }
+  },
+  {
+   "id": "c02",
+   "numero": 2,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 2"
+   },
+   "consigne_debut": "Rédige une recette de cuisine en utilisant les mots que tu as",
+   "fr": {
+    "png": "FR/FR_02.png"
+   }
+  },
+  {
+   "id": "c03",
+   "numero": 3,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 3"
+   },
+   "consigne_debut": "Transforme chaque phrase pour en faire deux phrases.",
+   "fr": {
+    "png": "FR/FR_03.png"
+   }
+  },
+  {
+   "id": "c04",
+   "numero": 4,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 4"
+   },
+   "consigne_debut": "Recopie les mots et précise entre parenthèses la saison associée.",
+   "fr": {
+    "png": "FR/FR_04.png"
+   }
+  },
+  {
+   "id": "c05",
+   "numero": 5,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 5"
+   },
+   "consigne_debut": "Recopie les phrases et entoure le verbe.",
+   "fr": {
+    "png": "FR/FR_05.png"
+   }
+  },
+  {
+   "id": "c06",
+   "numero": 6,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 6"
+   },
+   "consigne_debut": "Recopie les mots, souligne le radical et",
+   "fr": {
+    "png": "FR/FR_06.png"
+   }
+  },
+  {
+   "id": "c07",
+   "numero": 7,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 7"
+   },
+   "consigne_debut": "Ordonne les nombres dans l’ordre décroissant",
+   "fr": {
+    "png": "FR/FR_07.png"
+   }
+  },
+  {
+   "id": "c08",
+   "numero": 8,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 8"
+   },
+   "consigne_debut": "Reproduit le tableau et classe les groupes nominaux selon leur nombre.",
+   "fr": {
+    "png": "FR/FR_08.png"
+   }
+  },
+  {
+   "id": "c09",
+   "numero": 9,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 9"
+   },
+   "consigne_debut": "Associe chaque nom commun à un nom propre.",
+   "fr": {
+    "png": "FR/FR_09.png"
+   }
+  },
+  {
+   "id": "c10",
+   "numero": 10,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 10"
+   },
+   "consigne_debut": "Pose et effectue l'addition.",
+   "fr": {
+    "png": "FR/FR_10.png"
+   }
+  },
+  {
+   "id": "c11",
+   "numero": 11,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 11"
+   },
+   "consigne_debut": "Recopie et complète avec < ou >.",
+   "fr": {
+    "png": "FR/FR_11.png"
+   }
+  },
+  {
+   "id": "c12",
+   "numero": 12,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 12"
+   },
+   "consigne_debut": "① Quel segment est le plus petit ?",
+   "fr": {
+    "png": "FR/FR_12.png"
+   }
+  },
+  {
+   "id": "c13",
+   "numero": 13,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 13"
+   },
+   "consigne_debut": "Écris tous les diviseurs communs aux",
+   "fr": {
+    "png": "FR/FR_13.png"
+   }
+  },
+  {
+   "id": "c14",
+   "numero": 14,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 14"
+   },
+   "consigne_debut": "Reproduis la demi-droite graduée et places-y les fractions.",
+   "fr": {
+    "png": "FR/FR_14.png"
+   }
+  },
+  {
+   "id": "c15",
+   "numero": 15,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 15"
+   },
+   "consigne_debut": "Reproduis la figure sur du papier à petit carreaux.",
+   "fr": {
+    "png": "FR/FR_15.png"
+   }
+  },
+  {
+   "id": "c16",
+   "numero": 16,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 16"
+   },
+   "consigne_debut": "Reproduis et complète les pyramides.",
+   "fr": {
+    "png": "FR/FR_16.png"
+   }
+  },
+  {
+   "id": "c17",
+   "numero": 17,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 17"
+   },
+   "consigne_debut": "Les élèves ont fait un concours de lecture pendant les vacances.",
+   "fr": {
+    "png": "FR/FR_17.png"
+   }
+  },
+  {
+   "id": "c18",
+   "numero": 18,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 18"
+   },
+   "consigne_debut": "Quelle heure affiche chaque horloge ?",
+   "fr": {
+    "png": "FR/FR_18.png"
+   }
+  },
+  {
+   "id": "c19",
+   "numero": 19,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 19"
+   },
+   "consigne_debut": "Pour chaque figure, écris la fraction",
+   "fr": {
+    "png": "FR/FR_19.png"
+   }
+  }
+ ]
+}

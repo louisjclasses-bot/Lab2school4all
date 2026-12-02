@@ -1,0 +1,13 @@
+{
+  "name": "sd-excalidraw-bundle",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Recette de construction du bundle Excalidraw vendorise pour le spike tableau de SD",
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

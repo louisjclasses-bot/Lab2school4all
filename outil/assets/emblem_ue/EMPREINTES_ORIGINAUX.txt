@@ -1,0 +1,3 @@
+Empreintes SHA-256 des fichiers de l'emblème fournis par le projet (1er decembre 2026). L'emblème ne doit JAMAIS etre modifie (ni recadre, ni recolore, ni redimensionne dans le fichier) : un test compare ces empreintes.
+143d1f18e634fd8416b860345735c6a1b57defa1ff0df12d9fa84e95b9cb0e14  EN_FundedbytheEU_RGB_POS.png   (fonds clairs)
+74cec76fb24a5c9033c3c80bd5300280df4d15bc9e728370286866f713edab23  EN_FundedbytheEU_RGB_NEG.png   (fonds sombres)

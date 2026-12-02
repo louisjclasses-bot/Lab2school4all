@@ -1,0 +1,18 @@
+# QUESTIONS À POSER : échange sur les manuels
+#
+# Fichier à modifier à la main (n'importe quel éditeur de texte).
+#   - Une question par ligne : elle s'affiche sur la scène, dans l'ordre, une à la fois.
+#   - Une relance neutre (console seulement, jamais sur la scène) commence par « Relance : ».
+#   - Les lignes vides et les lignes qui commencent par # sont ignorées.
+#   - Pour ajouter une question : ajouter une ligne. Pour en supprimer une : supprimer la ligne (ou mettre # devant).
+# Les deux lignes suivantes sont consignées dans l'export (version et statut du texte).
+#! version: 0.1.0
+#! statut: draft
+
+Comment et à quels moments utilisez-vous les manuels scolaires ?
+Qu'y recherchez-vous ?
+Qu'y appréciez-vous ?
+Quelles sont les forces, les faiblesses, les limites et les freins des manuels actuels ?
+Relance : Pouvez-vous donner un exemple concret ?
+Relance : Les autres participants ont-ils la même expérience ?
+Relance : Dans quelles situations est-ce que cela pose problème ?

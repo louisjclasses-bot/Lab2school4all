@@ -1,3 +1,4 @@
+/* Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir. */
 /* Console du modérateur : minimum 1280 x 720, texte >= 16 px, boutons >= 44 px, aucune animation ni clignotement.
    Contrastes : texte >= 4,5:1, contours des commandes >= 3:1 (WCAG 1.4.3 et 1.4.11) ; l'état n'est jamais porté par la couleur seule. */
 :root {
@@ -268,5 +269,102 @@ body.console-page { min-width: 0; min-height: 0; margin: 0; }
 .stepper { gap: 0.15rem; flex-wrap: nowrap; } .stepper .btn { min-width: 2.1rem; padding: 0; } .cnt-v { min-width: 1.6rem; }
 /* bilan d'entraînement : colonne centrale élargie, résultats sur deux colonnes */
 .run:has(.bilan) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr) minmax(0, 0.6fr); }
-.bilan-list { columns: 2; column-gap: 0.7rem; display: block; } .bilan-list li { break-inside: avoid; margin-bottom: 0.3rem; }
+.bilan-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.7rem; align-items: start; } .bilan-cols .bilan-list { margin-bottom: 0; }
 .zgrid { grid-template-columns: repeat(3, 2.1rem); } .zcell { width: 2.1rem; height: 2.1rem; }
+/* échange libre : liste des questions (à poser, en cours, posée), relances, boutons */
+.qlist { list-style: none; margin: 0.3rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.qlist li { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.2rem 0.5rem; border-left: 0.25rem solid transparent; font-size: 0.9375rem; line-height: 1.3; }
+.qlist .q-cur { border-left-color: var(--navy); background: #eef3fb; font-weight: 700; }
+.qlist .q-done { color: var(--muted); }
+.q-st { flex: 0 0 6.2rem; display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; font-weight: 700; }
+.q-tx { flex: 1 1 auto; }
+.relances { margin: 0.3rem 0; font-size: 0.875rem; color: var(--muted); }
+.relances strong { color: var(--ink); }
+.qstate.warn { color: var(--ink); }
+/* WebKit ignore min-height sur une liste déroulante native : hauteur explicite pour garder une cible d'au moins 24 px */
+.setup select { height: 2.5rem; }
+/* lot 2 : repère et incident (ligne de saisie sous la barre du haut), information d'effectif, présents à la reprise */
+.pop-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.3rem 0.75rem; background: #eef3fb; border-bottom: 1px solid var(--line); }
+.pop-row .pop-l { font-weight: 700; font-size: 0.9rem; }
+.pop-row input { font: inherit; min-height: 2.1rem; flex: 1 1 16rem; max-width: 40rem; border: 2px solid var(--edge); border-radius: 0.5rem; padding: 0.15rem 0.5rem; background: #fff; color: var(--ink); }
+.pop-row .btn { min-height: 2.1rem; padding: 0.15rem 0.6rem; font-size: 0.9rem; }
+.pop-row .btn.tgl.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.alert.info { background: #eef3fb; border-color: var(--navy); color: #14284b; }
+.inc-dur { font-variant-numeric: tabular-nums; }
+.pause-presents { margin-top: 0.5rem; } .pause-presents h3 { margin: 0 0 0.25rem; font-size: 0.95rem; }
+.confirm-presents { align-items: center; gap: 0.6rem; margin-top: 0.4rem; } .confirm-presents .hint { margin: 0; font-size: 0.85rem; }
+/* lot 3 : liste des cartes de la discussion (état et temps), vue affichée sur la scène */
+.sellist { list-style-position: inside; padding-left: 0; }
+.sellist li { display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.9rem; line-height: 1.3; } .sellist li::marker { content: none; }
+.sellist .sel-l { flex: 1 1 auto; } .sellist .sel-st { flex: 0 0 5.5rem; font-size: 0.8125rem; font-weight: 700; } .sellist .sel-time { flex: 0 0 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+.sellist .cur .sel-st::before { content: "\25B6\00a0"; } .sellist .q-none { display: none; }
+.disc-vue { font-size: 0.9rem; color: var(--muted); }
+
+/* Journal du modérateur (étape 10) : SEULE page qui défile verticalement (décision du 26 novembre : les participants sont partis). Jamais de défilement horizontal. */
+.journal { max-width: 82rem; margin: 0 auto; width: 100%; }
+.jbar { position: sticky; top: 0; z-index: 5; flex-wrap: wrap; gap: 0.5rem 0.875rem; padding: 0.5rem 1rem; box-shadow: 0 1px 3px rgba(16,24,40,.12); }
+.jnav { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.jlink { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.25rem 0.625rem; min-height: 2.25rem; border: 2px solid var(--edge); border-radius: 62.4375rem; background: #fff; color: var(--ink); text-decoration: none; font-size: 0.875rem; font-weight: 600; }
+.jlink:hover { border-color: var(--ink); }
+.jlink[data-st=manquant] { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.jlink[data-st=rempli], .jlink[data-st=rien] { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.jl-st { font-weight: 500; }
+.jclose-hint { font-size: 0.875rem; color: var(--bad); font-weight: 600; max-width: 22rem; }
+.jmain { padding: 1rem; }
+.jtrain { margin: 0; padding: 0.375rem 1rem; background: var(--warn-bg); border-bottom: 2px solid var(--warn); font-weight: 600; }
+.jbloc { scroll-margin-top: 5rem; }
+.jf { margin: 1rem 0; }
+.jf-l { display: block; font-weight: 700; margin-bottom: 0.25rem; }
+.jf-req { color: var(--bad); }
+.jf select, .jf textarea, .jf input[type=text] { width: 100%; font: inherit; min-height: 2.75rem; border: 2px solid var(--edge); border-radius: 0.625rem; padding: 0.375rem 0.625rem; background: #fff; color: var(--ink); }
+.jf.manque .jf-l { color: var(--bad); }
+.jf.manque select, .jf.manque textarea, .jf.manque input[type=text] { border-color: var(--bad); }
+.jf-checks { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.jf-chk { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; }
+.jf-chk input { width: 1.375rem; height: 1.375rem; }
+.jf-rien { margin-top: 0.25rem; font-weight: 600; }
+.jrep { background: var(--bg); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.375rem 0.875rem; margin-bottom: 0.5rem; }
+.jrep ul, .jA ul { margin: 0.25rem 0; padding-left: 1.25rem; }
+.jafter { border: 2px solid var(--ok); background: var(--ok-bg); }
+.export-check ul { margin: 0.25rem 0 0.75rem; padding-left: 1.25rem; }
+
+/* Identité (logo Scoville Deck), crédits, emblème européen et panneau « À propos ». L'emblème n'est jamais déformé et reste au moins aussi haut que le logo. */
+.brand-logo { height: 1.75rem; width: auto; display: block; }
+.emblem { height: 2.25rem; width: auto; display: block; }
+.credit-foot { display: flex; align-items: center; gap: 0.875rem; padding: 0.25rem 0.5rem; }
+.credit-txt { margin: 0; font-size: 0.875rem; color: var(--muted); }
+.about-logo { height: 2.5rem; width: auto; display: block; margin-bottom: 0.375rem; }
+.about p { margin: 0.375rem 0; } .about-version { font-size: 1.0625rem; }
+.about-cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; margin-top: 0.5rem; }
+.about-cols h3 { margin: 0 0 0.25rem; }
+.about-decharge { font-size: 0.875rem; color: var(--muted); }
+.about-row { text-align: right; } .about-row .btn { min-height: max(2rem, 26px); min-width: 26px; padding: 0 0.375rem; font-size: 0.875rem; }          /* plancher en pixels : la console se réduit à 70 % à 1366 x 650 et une cible ne doit jamais passer sous 24 px */
+.bar .brand-logo { height: 1.5rem; }
+
+/* Version 0.8.0 : protocole « FG pratiques » (module cartes, consignes, erreurs de profil) */
+.draft-tag { display: inline-block; margin-left: 0.5rem; padding: 0 0.4rem; border: 1px dashed var(--muted); border-radius: 0.25rem; font-size: 0.75rem; font-weight: 400; color: var(--muted); vertical-align: middle; }
+.consigne { border-top: 1px solid var(--line); margin-top: 0.75rem; padding-top: 0.5rem; } .consigne h3, .cartes-q h3, .reponses h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.consigne-txt { margin: 0.25rem 0 0.5rem; white-space: pre-line; } .cartes-lecture { margin: 0.25rem 0; } .relances { margin: 0.25rem 0 0.5rem; }
+.reponses { border-top: 1px solid var(--line); margin-top: 0.625rem; padding-top: 0.5rem; }
+.reponses .btn.tgl { min-height: 2.75rem; padding: 0.2rem 0.7rem; font-size: 0.95rem; } .reponses .btn.tgl.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.reponses kbd { margin-left: 0.4rem; }
+.profil-err { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+@media (max-height: 760px) { .consigne { margin-top: 0.4rem; padding-top: 0.3rem; } .reponses { margin-top: 0.4rem; padding-top: 0.3rem; } .reponses .btn.tgl { min-height: 2.2rem; } }
+
+/* Version 0.8.0 : tableau d'adaptations dans le module des cartes. Mise en page : barre de commandes compacte, zone de dessin sur toute la hauteur restante, panneau (consigne, notes, présents) repliable.
+   La hauteur de .board-run est fixée par fitUi (console.js) : jamais de défilement de la page. */
+#app > main.run.board-run { flex: 0 0 auto; }          /* la hauteur vient de fitUi : sinon le contenu du panneau agrandirait toute la page */
+.run.board-run { display: flex; flex-direction: column; gap: 0.4rem; box-sizing: border-box; overflow: hidden; padding: 0.4rem 0.75rem 0.5rem; }
+.board-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; flex: 0 0 auto; }
+.board-strip .btn { min-height: 2.3rem; padding: 0.15rem 0.6rem; } .board-card { white-space: nowrap; }
+.board-versions { display: inline-flex; gap: 0.3rem; } .board-versions .btn.tgl.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.board-rappel { color: var(--navy); font-weight: 700; border: 1px dashed var(--navy); border-radius: 0.25rem; padding: 0.1rem 0.5rem; white-space: nowrap; }
+.board-warn { color: var(--ink); font-weight: 700; background: #fff3bf; border: 1px solid #e67700; border-radius: 0.25rem; padding: 0.1rem 0.5rem; }
+.board-area { display: flex; gap: 0.5rem; flex: 1 1 auto; min-height: 0; }
+.board-wrap { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; background: #fff; border: 2px solid var(--line); border-radius: 0.375rem; overflow: hidden; }
+.board-host { position: absolute; inset: 0; }
+.board-drawer { flex: 0 0 min(26rem, 38%); min-width: 0; overflow: auto; display: flex; flex-direction: column; gap: 0.5rem; }
+.tableau-export { border-top: 1px solid var(--line); margin-top: 0.75rem; padding-top: 0.5rem; } .tableau-export h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+
+.btn.tgl.on.warn { background: #fff3bf; border-color: #e67700; color: var(--ink); }
+.board-strip .btn.tgl.on:not(.warn) { background: #d3f9d8; border-color: #2b8a3e; color: var(--ink); }

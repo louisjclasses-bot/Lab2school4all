@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Mode entraînement : participants simulés (répliques écrites, lecture vocale facultative), incidents provoqués, bilan.
 // Scénario : data/entrainement/scenario.json ; textes : i18n/entrainement-<langue>.json (procédure TRAPD).
 import { el, CASES } from "./util.js";
@@ -23,7 +24,7 @@ export class Trainer {
     if (s.status === "setup") return { key: "setup", lines: [] };
     if (s.status === "ended" || !p) return { key: "fin", lines: [] };
     const L = this.sc.lines;
-    if (p.module === "plain") return { key: p.id, lines: L[p.id] || [] };
+    if (p.module === "plain" || p.module === "pause" || p.module === "echange_libre") return { key: p.id, lines: L[p.id] || [] };
     if (p.module === "tutoriel") return { key: "tutoriel", lines: L.tutoriel || [] };
     const id = phaseCardId(s, p.id); if (!id) return { key: p.id, lines: [] };
     const first = s.cursor[p.id] === 0 ? (L[p.id] || []) : [];
@@ -65,7 +66,7 @@ export class Trainer {
   whoLabel(w) { return w === "coach" ? t("train.coach") : w === "sys" ? t("train.sys") : w; }
   // panneau des répliques
   panel() {
-    const list = el("ol", { class: "sim-lines", "aria-live": "polite" }, ...this.shown.map(l => this.item(l)));
+    const list = el("ol", { class: "sim-lines", "aria-live": "polite", dataset: { key: String(this.key) } }, ...this.shown.map(l => this.item(l)));
     const box = el("section", { class: "card sim-card", "aria-labelledby": "sim-h" },
       el("div", { class: "sim-head" }, el("h2", { id: "sim-h" }, t("train.panel")),
         this.ttsAvailable ? el("label", { class: "sim-tts" }, el("input", { type: "checkbox", checked: this.tts, onchange: e => { this.tts = e.target.checked; if (!this.tts) window.speechSynthesis.cancel(); } }), t("train.tts")) : null),
@@ -77,8 +78,8 @@ export class Trainer {
   // mise à jour en place (pas de rendu complet : le focus et le défilement sont conservés)
   sync(box) {
     if (!box) return;
-    const list = box.querySelector(".sim-lines"); const have = list.children.length;
-    if (have > this.shown.length) list.replaceChildren();
+    const list = box.querySelector(".sim-lines");
+    if (list.dataset.key !== String(this.key) || list.children.length > this.shown.length) { list.replaceChildren(); list.dataset.key = String(this.key); }          // nouveau moment de la séance : la liste repart de zéro (même si elle compte autant de lignes que la précédente)
     this.shown.slice(list.children.length).forEach(l => list.append(this.item(l)));
     box.querySelector(".sim-empty")?.remove();
     const more = box.querySelector(".sim-more");
@@ -97,6 +98,14 @@ export class Trainer {
     const nRel = participants.filter(p => Object.keys(RELEVE_DEFAUT).every(k => s.releve[p][k].valeur === ((X.releve[p] || {})[k] ?? RELEVE_DEFAUT[k]))).length;
     out.push({ ok: nRel === participants.length, text: t("train.b.releve", { n: nRel, total: participants.length }), tip: t("train.tip.releve") });
     out.push({ ok: groupZoom(s) === X.zoom_groupe, text: t("train.b.zoomg", { n: groupZoom(s) }), tip: t("train.tip.zoomg") });
+    // étape de pause (si la configuration en contient une)
+    if (s.phases.some(p => p.module === "pause")) {
+      const ok = ev.some(e => e.type === "etape_pause_debut");
+      out.push({ ok, text: t(ok ? "train.b.pause.ok" : "train.b.pause.ko"), tip: ok ? null : t("train.tip.pause") });
+    }
+    // échanges libres : au moins une question affichée sur la scène dans chaque étape
+    const ech = Object.entries(s.echanges || {});
+    if (ech.length) { const n = ech.filter(([, x]) => x.affichages.length).length; out.push({ ok: n === ech.length, text: t("train.b.echange", { n, total: ech.length }), tip: n === ech.length ? null : t("train.tip.echange") }); }
     // question rituelle
     const tri = s.seq.tri, posed = tri.filter(id => s.cards[id].question.statut === "posee").length;
     out.push({ ok: posed === tri.length, text: t("train.b.question", { n: posed, total: tri.length }), tip: t("train.tip.question") });

@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Interaction diagnostics (open the page with ?diag=1). Nothing is sent anywhere: everything stays in the browser console (Cmd+Option+J).
 // It answers: does the page reload? does the window lose focus? is the interface rebuilt? Summary at any time: window.__diag.report()
 export function startDiag(getStats) {

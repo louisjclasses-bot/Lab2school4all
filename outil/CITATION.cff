@@ -1,0 +1,22 @@
+# Fichier de citation (format CFF 1.2.0). Voir docs/ZENODO.md.
+# Aucun champ « license » tant que la licence n'est pas validée (Apache 2.0 envisagée pour le code) : à ajouter après validation par Caroline Huron et l'Inserm.
+cff-version: 1.2.0
+message: "Si vous utilisez ce logiciel, merci de le citer. If you use this software, please cite it."
+title: "Scoville Deck (SD)"
+type: software
+version: 0.8.0
+authors:
+  - family-names: Louis
+    given-names: Jeremy
+    affiliation: "Inserm, UNICOG, NeuroKidsLab"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # à renseigner
+abstract: >-
+  Scoville Deck (SD) est l'outil du modérateur pour mener des focus groups en visioconférence : une console de pilotage et une scène partagée,
+  avec un journal horodaté de la séance, conçu dans le cadre du projet Lab2School4All (convention de subvention Horizon Europe n° 101288610).
+  Scoville Deck (SD) is the moderator's tool for running focus groups by video call: a control console and a shared stage,
+  with a time-stamped session log, designed as part of the Lab2School4All project (Horizon Europe grant agreement No 101288610).
+repository-code: "https://louisjclasses-bot.github.io/Lab2school4all/outil/index.html"
+keywords:
+  - focus group
+  - Lab2School4All
+  - Scoville Deck

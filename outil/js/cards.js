@@ -1,10 +1,13 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Chargement des cartes depuis le manifeste : empreintes, préchargement, conservation en mémoire.
 import { sha256Hex } from "./util.js";
 
-export function cardsBase(outilCfg) {
+// Base des cartes : ?cards= (forçage), sinon le champ « base » du manifeste du jeu (dev ou prod), sinon la base de config/outil.json.
+export function cardsBase(outilCfg, manifest = null) {
   const q = new URLSearchParams(location.search).get("cards");
   const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-  const raw = q || (isLocal ? outilCfg.cards_base.dev : outilCfg.cards_base.prod);
+  const mb = manifest && manifest.base ? manifest.base : outilCfg.cards_base;
+  const raw = q || (isLocal ? mb.dev : mb.prod);
   const abs = new URL(raw.endsWith("/") ? raw : raw + "/", location.href).href;
   return abs;
 }
@@ -35,6 +38,7 @@ export class CardLibrary {
   ids() { return this.defs.map(c => c.id); }
   def(id) { return this.defs.find(c => c.id === id); }
   get(id) { return this.loaded.get(id); }
+  hasAdaptation(id) { const c = this.loaded.get(id); return !!(c && c.html); }
   label(id) { const d = this.def(id); return d ? (d.libelle[this.lang] || d.libelle.fr) : ""; }
   // Descriptions de ce que l'exercice implique pour l'élève (console seulement). Source unique : descriptions.json dans le dépôt des cartes (modifications reprises
   // comme pour les cartes). S'il n'y est pas encore, repli sur la copie de data/descriptions.fallback.json. Une carte sans description n'affiche rien, sans erreur.
@@ -53,10 +57,11 @@ export class CardLibrary {
     const dp = this.withDescriptions ? this.loadDescriptions() : Promise.resolve();
     await Promise.all(this.defs.map(async d => {
       try {
-        const f = d[this.lang];
+        const f = d[this.lang]; if (!f || !f.png) throw new Error("langue_absente : pas d'image de carte en " + this.lang);          // jeu sans version dans cette langue : erreur claire
+        // Une carte sans adaptation dans le manifeste (pas de fichier html) se charge quand même : seul l'exercice original sera montrable.
         const [png, html] = await Promise.all([
           loadOne(new URL(f.png, this.base).href, "image/png"),
-          loadOne(new URL(f.html, this.base).href, "text/html")]);
+          f.html ? loadOne(new URL(f.html, this.base).href, "text/html") : Promise.resolve(null)]);
         this.loaded.set(d.id, { id: d.id, png, html });
       } catch (e) { this.errors.push({ id: d.id, message: String(e.message || e) }); }
       onProgress && onProgress(++n, this.defs.length);
@@ -66,14 +71,14 @@ export class CardLibrary {
   }
   hashes() {          // empreintes, dans l'ordre du manifeste
     const o = {};
-    this.defs.forEach(d => { const c = this.loaded.get(d.id); if (c) o[d.id] = c.png.sha256 + ":" + c.html.sha256; });
+    this.defs.forEach(d => { const c = this.loaded.get(d.id); if (c) o[d.id] = c.png.sha256 + ":" + (c.html ? c.html.sha256 : ""); });
     return o;
   }
   headerCards(order) {
     return order.map((id, i) => {
       const c = this.loaded.get(id); if (!c) return { id, rang: i + 1, erreur: true };
       const strip = ({ source_url, sha256, bytes, etag, last_modified }) => ({ source_url, sha256, bytes, etag, last_modified });
-      return { id, rang: i + 1, png: strip(c.png), html: strip(c.html) };
+      return { id, rang: i + 1, png: strip(c.png), html: c.html ? strip(c.html) : null };
     });
   }
 }

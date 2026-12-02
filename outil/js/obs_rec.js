@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Enregistrement de secours piloté via OBS. L'outil ne capte aucun son : il commande OBS.
 // Ce module relie le client OBS (obs.js) au journal de séance : tout ce qui est consigné passe par session.dispatch,
 // et l'état affiché se déduit du journal (state.enregistrement_secours) et de la liaison avec OBS.

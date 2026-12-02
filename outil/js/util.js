@@ -1,3 +1,4 @@
+// Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Utilitaires sans texte visible.
 export const CASES = ["facile", "moyen", "difficile", "impossible"];
 export const ZONES = ["gauche", "centre", "droite"];
