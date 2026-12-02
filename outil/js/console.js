@@ -215,7 +215,8 @@ async function startTraining(lng, keepTours = false) {
   trainer && trainer.stop();
   trainer = new Trainer({ scenario, texts, lang: cfg.language, session, label: id => lib.label(id),
     hooks: { closeScene: () => { if (sceneWin && !sceneWin.closed) { sceneWin.close(); return true; } return false; },
-             failBackup: () => backup.simulateFailure(t("train.sys")), onLine: () => {} } });
+             failBackup: () => backup.simulateFailure(t("train.sys")), onLine: () => {},
+             board: () => board && board.started ? board.statsEntrainement() : { adaptations: 0, dessins: 0 } } });
   renderSetup();
 }
 function quitTraining() { trainer && trainer.stop(); location.href = location.pathname + (DEV ? "?dev=1" : ""); }
@@ -702,7 +703,7 @@ function doRenderRun() {
   else if (board && s.status !== "setup" && !board.ready) board.start();          // chargement d'Excalidraw dès l'accueil : prêt quand les cartes commencent
   const left = el("div", { class: "col-left" }, el("section", { class: "card preview-card" }, el("h2", {}, t("console.preview")), previewBox), descriptionCard(s, p), zoomPanel());
   presentsBox.replaceChildren(el("h2", {}, t("console.present"), el("span", { class: "n" }, t("console.present.n", { n: presentCount(s), total: outil.participants.length }))), presentsRow(),
-    s.status === "paused" ? confirmPresentsRow(session.presentsConfirmed()) : null);
+    ...(s.status === "paused" ? [confirmPresentsRow(session.presentsConfirmed())] : []));          // replaceChildren(null) écrirait « null » à l'écran
   notesBox.replaceChildren(...notesContent());
   const mid = boardMode ? null : el("div", { class: "col-mid" }, phasePanel()), right = boardMode ? null : el("div", { class: "col-right" }, sim, presentsBox, notesBox, keysHelp(), el("div", { class: "about-row" }, aboutBtn()));          // « À propos » : en bas de la colonne de droite (la barre du haut est déjà pleine à 1366 px)
   app.replaceChildren(...[head, trainingBanner(), popRow(), times, el("div", { class: "alerts", "aria-live": "assertive" }), boardMode ? boardMain(p, cid, seqN) : el("main", { class: "run" }, left, mid, right)].filter(Boolean));
@@ -1142,8 +1143,8 @@ function exportRestricted() {         // copie sans le texte des notes libres (e
 
 // ---- tableau d'adaptations (profil avec tableau) : Excalidraw vendorisé, le modérateur dessine, la scène montre en lecture seule
 function makeBoard() {
-  const tb = header.tableau; if (!tb || header.entrainement) return null;
-  return new TableauConsole({ sid: header.session_id, host: el("div", { class: "board-host" }), send: m => link.send(m),
+  const tb = header.tableau; if (!tb) return null;
+  return new TableauConsole({ sid: header.session_id, memoire: !!header.entrainement, host: el("div", { class: "board-host" }), send: m => link.send(m),
     cardsInfo: id => { const c = lib && lib.get(id), d = lib && lib.def(id); return c ? { numero: d && d.numero != null ? d.numero : id, png: c.png } : null; },
     mots: { carte: t("tableau.mot.carte"), original: t("tableau.mot.original") }, style: tb.style, gesteMs: tb.geste_ms, adaptationsMax: tb.adaptations_max, pointeur: tb.pointeur === "survol",
     onChange: () => renderIf(), onJournal: () => backup && backup.markDirty(), onAlerte: kind => toast(t("tableau.alerte." + kind)), onSdKey: e => onKey(e, true) });
@@ -1175,7 +1176,7 @@ function boardStrip(p, cid, seqN) {
 }
 function boardMain(p, cid, seqN) {
   const wrap = el("div", { class: "board-wrap", dataset: { board: "1" } }, board.host);
-  const drawer = drawerOpen() ? el("aside", { class: "board-drawer", "aria-label": t("tableau.panneau") }, phasePanel(), presentsBox, notesBox, keysHelp(), el("div", { class: "about-row" }, aboutBtn())) : null;
+  const drawer = drawerOpen() ? el("aside", { class: "board-drawer", "aria-label": t("tableau.panneau") }, trainer && TRAINING() ? trainer.panel() : null, phasePanel(), presentsBox, notesBox, keysHelp(), el("div", { class: "about-row" }, aboutBtn())) : null;
   return el("main", { class: "run board-run" }, boardStrip(p, cid, seqN), el("div", { class: "board-area" }, wrap, drawer));
 }
 function downloadBlob(blob, name) { const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }

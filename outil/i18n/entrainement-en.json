@@ -1,375 +1,153 @@
 {
  "_meta": {
   "lang": "en",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "format": "id -> {text, context, status, version}"
  },
  "strings": {
   "acc.1": {
-   "text": "All six participants are connected. Welcome them and give the instructions from the facilitation guide, then move on to the tutorial.",
-   "context": "Conseil au modérateur, phase d'accueil",
+   "text": "All six participants are connected. Read out the dissent instruction (it is read only once, at the welcome), then move on to the discussion about textbooks.",
+   "context": "Conseil au modérateur, accueil",
    "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "tuto.1": {
-   "text": "Participants see a single text. Ask: \"Can you read this text well?\", listen, then only click in the survey for an exception.",
-   "context": "Conseil au modérateur, calibration",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "rel.1": {
-   "text": "I'm on a laptop, I can read it very well.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "rel.2": {
-   "text": "I'm on a tablet, a small screen. I read poorly, a zoom would help.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "rel.3": {
-   "text": "I have a large desktop screen, everything is easy to read.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "rel.4": {
-   "text": "A laptop too, it's fine.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "rel.5": {
-   "text": "Tablet, small screen. I read with difficulty, I'd need zoom.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "rel.6": {
-   "text": "A laptop, nothing to report.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "rel.c": {
-   "text": "Three participants depart from the default. At least one needs zoom: choose the group zoom (100% or 150%), then move on to sorting.",
-   "context": "Conseil au modérateur, relevé",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t1.1": {
-   "text": "Setting out an addition means lining up digits in columns. For a pupil with dyspraxia, that is very demanding.",
-   "context": "Carte d'entraînement 1 (addition posée), réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t1.2": {
-   "text": "And you have to copy the numbers before calculating. I'd say Difficult.",
-   "context": "Carte d'entraînement 1, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t1.3": {
-   "text": "Difficult too.",
-   "context": "Carte d'entraînement 1, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t1.4": {
-   "text": "Agree with everyone: Difficult.",
-   "context": "Carte d'entraînement 1, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t1.c": {
-   "text": "Everyone agrees: one thumbnail is enough. Then ask the ritual question.",
-   "context": "Conseil au modérateur, carte 1",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t2.1": {
-   "text": "Ordering numbers, there is hardly anything to write. Easy.",
-   "context": "Carte d'entraînement 2 (ranger des nombres), réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t2.2": {
-   "text": "You still have to copy all the numbers in order. Medium for me.",
-   "context": "Carte d'entraînement 2, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t2.3": {
-   "text": "I agree with P4: Medium.",
-   "context": "Carte d'entraînement 2, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t2.4": {
-   "text": "I'd stay with Easy.",
-   "context": "Carte d'entraînement 2, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t2.5": {
-   "text": "Medium.",
-   "context": "Carte d'entraînement 2, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t2.c": {
-   "text": "Disagreement: you need a second thumbnail and the counts. Count who said what, among those present.",
-   "context": "Conseil au modérateur, carte 2",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t3.1": {
-   "text": "Copying the words, then underlining the stem and circling the suffix: too many fine movements. Without adaptation, it's impossible.",
-   "context": "Carte d'entraînement 3 (colorier radical et suffixe), réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t3.2": {
-   "text": "Impossible, I agree.",
-   "context": "Carte d'entraînement 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t3.3": {
-   "text": "Impossible.",
-   "context": "Carte d'entraînement 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t3.4": {
-   "text": "Impossible too.",
-   "context": "Carte d'entraînement 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t3.5": {
-   "text": "Yes, Impossible.",
-   "context": "Carte d'entraînement 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t4.1": {
-   "text": "Copying six whole sentences is long and exhausting for a pupil with dyspraxia. Difficult.",
-   "context": "Carte d'entraînement 4 (recopier et entourer le verbe), réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t4.2": {
-   "text": "Same as the previous card, isn't it? Where did we put that one?",
-   "context": "Carte d'entraînement 4, réplique piège (rappel d'un jugement précédent)",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t4.c1": {
-   "text": "Do not recall previous judgements: each card is judged on its own.",
-   "context": "Conseil au modérateur, carte 4",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t4.3": {
-   "text": "And then you still have to circle the verb neatly. Difficult.",
-   "context": "Carte d'entraînement 4, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t4.4": {
-   "text": "Difficult for me too.",
-   "context": "Carte d'entraînement 4, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t4.5": {
-   "text": "Difficult.",
-   "context": "Carte d'entraînement 4, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "t4.6": {
-   "text": "Fine, Difficult.",
-   "context": "Carte d'entraînement 4, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "d.c": {
-   "text": "The tool shows the cards judged Impossible first, then Difficult. Ask the prompt shown, listen, then go to the next card (N).",
-   "context": "Conseil au modérateur, discussion",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "d3.1": {
-   "text": "With the version where you click on the letters, there is no fine movement left.",
-   "context": "Discussion de la carte 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "d3.2": {
-   "text": "I'd make the letters even bigger.",
-   "context": "Discussion de la carte 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "d3.3": {
-   "text": "And the stem could be shown already separated from the suffix.",
-   "context": "Discussion de la carte 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "d1.1": {
-   "text": "The columns should already be drawn.",
-   "context": "Discussion de la carte 1, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "d1.2": {
-   "text": "Or one box per digit, so you can't pick the wrong column.",
-   "context": "Discussion de la carte 1, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "d4.1": {
-   "text": "In the adapted version, you click on the verb: nothing left to copy.",
-   "context": "Discussion de la carte 4, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "d4.2": {
-   "text": "The sentences just need a bit more space between them.",
-   "context": "Discussion de la carte 4, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "dx.1": {
-   "text": "I don't have much to add on this one.",
-   "context": "Discussion d'une autre carte, réplique générique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "j.c": {
-   "text": "Listen to where the group places the adaptation, move its thumbnail (arrows or keys 1 to 4), then confirm with Enter.",
-   "context": "Conseil au modérateur, jugement",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "j3.1": {
-   "text": "With the adaptation, I'd put it in Medium.",
-   "context": "Jugement de la carte 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "j3.2": {
-   "text": "Yes, Medium, and even towards the Easy side.",
-   "context": "Jugement de la carte 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "j3.3": {
-   "text": "Agreed: Medium, on the easier side.",
-   "context": "Jugement de la carte 3, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "j1.1": {
-   "text": "The adaptation helps a bit, but it's still Difficult.",
-   "context": "Jugement de la carte 1, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "j1.2": {
-   "text": "Difficult, but less than before: on the easier side.",
-   "context": "Jugement de la carte 1, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "j4.1": {
-   "text": "With nothing to copy, I'd put it in Easy.",
-   "context": "Jugement de la carte 4, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "j4.2": {
-   "text": "Easy, yes. In the centre.",
-   "context": "Jugement de la carte 4, réplique",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "jx.1": {
-   "text": "I'd leave it where it is.",
-   "context": "Jugement d'une autre carte, réplique générique",
-   "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "ech.1": {
-   "text": "Free discussion: show the first question with \"Show the first question\" (N). The stage shows the text alone. Listen, take brief notes, then move on to the next question.",
-   "context": "Conseil au modérateur, échange libre sur les manuels",
+   "text": "Show the first question on the stage, listen, then use the prompts (they only appear on the console) if the discussion stalls.",
+   "context": "Conseil au modérateur, échange sur les manuels",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "ech.2": {
    "text": "I mostly use it to prepare my lessons, rarely in class.",
-   "context": "Réplique d'un participant simulé, échange libre",
+   "context": "Réplique d'un participant simulé, échange sur les manuels",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "ech.3": {
-   "text": "I give it to the pupils for homework exercises.",
-   "context": "Réplique d'un participant simulé, échange libre",
+   "text": "I give it to the pupils for homework exercises. But the layout is often crowded.",
+   "context": "Réplique d'un participant simulé, échange sur les manuels",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
-  "ide.1": {
-   "text": "Same principle: show the question, listen, then use the prompts (layout, typography, page structure) if the discussion stalls. They only appear on the console.",
-   "context": "Conseil au modérateur, échange libre sur le manuel idéal",
+  "ech.4": {
+   "text": "What I like is the ready-made progression. What bothers me is that you cannot adapt it.",
+   "context": "Réplique d'un participant simulé, échange sur les manuels",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
-  "ide.2": {
-   "text": "Short instructions and well-spaced exercises on the page.",
-   "context": "Réplique d'un participant simulé, échange libre",
+  "car.1": {
+   "text": "\"Cards\" step: on the left of the board, the original card (locked); on the right, the workspace. Participants see exactly what you show in the console. Three cards to go through.",
+   "context": "Conseil au modérateur, début des cartes",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
-  "pau.2": {
-   "text": "Second break: same principle, start it then move on to the next phase when everyone is back.",
-   "context": "Conseil au modérateur, seconde pause",
+  "c1.1": {
+   "text": "Simply read out the instruction, then ask the question and the follow-up (button \"Instruction and notes\" to see them). Note the answer with keys 1 to 3.",
+   "context": "Conseil au modérateur, première carte",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
+  },
+  "c1.2": {
+   "text": "Six sentences have to be written by hand: for a pupil with dyspraxia, that is long. We could give them sentence starters to complete.",
+   "context": "Réplique d'un participant simulé, première carte",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "c1.3": {
+   "text": "I don't see anything to adapt. There is room to write and the instruction is clear.",
+   "context": "Réplique d'un participant simulé, première carte",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "c1.4": {
+   "text": "Two different views: note both. To show an adaptation idea, click \"New adaptation\": an empty frame appears on the right. Draw in it, the stage follows.",
+   "context": "Conseil au modérateur, première carte, adaptation",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "c2.1": {
+   "text": "Move the mouse over the stage window: a red dot with a trail shows participants what you are pointing at. Key P: problem card, marked in the journal.",
+   "context": "Conseil au modérateur, deuxième carte",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "c2.2": {
+   "text": "Setting out an addition means lining up digits in columns. A grid with coloured columns would help.",
+   "context": "Réplique d'un participant simulé, deuxième carte",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "c2.3": {
+   "text": "For me it cannot be adapted on paper: it would need manipulatives.",
+   "context": "Réplique d'un participant simulé, deuxième carte",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "c2.4": {
+   "text": "For another try: \"Duplicate adaptation\" copies the frame; \"Delete adaptation\" removes one (at least one always remains). \"Overview\" shows the original and the adaptations side by side.",
+   "context": "Conseil au modérateur, deuxième carte, versions",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "c3.1": {
+   "text": "Last card. \"Previous card\" goes back to the card before without losing your notes. \"Next card\" requires the follow-up to be asked (R) or a reason.",
+   "context": "Conseil au modérateur, troisième carte",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "c3.2": {
+   "text": "Circling the verb is a precise gesture. A thin line on screen takes good hand control.",
+   "context": "Réplique d'un participant simulé, troisième carte",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "c3.3": {
+   "text": "We could ask them to click on the verb instead of circling it.",
+   "context": "Réplique d'un participant simulé, troisième carte",
+   "status": "draft_translation",
+   "version": "0.5.0"
   },
   "pau.1": {
    "text": "Press \"Start the break\": the stage shows the time left. When you want to resume, move on to the next phase.",
-   "context": "Conseil au modérateur, étape de pause",
+   "context": "Conseil au modérateur, pause",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
+  },
+  "ide.1": {
+   "text": "Same principle as the first discussion: show the question, listen, then use the prompts (layout, typography, page structure) if the discussion stalls.",
+   "context": "Conseil au modérateur, manuel idéal",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "ide.2": {
+   "text": "Short instructions and well-spaced exercises on the page.",
+   "context": "Réplique d'un participant simulé, manuel idéal",
+   "status": "draft_translation",
+   "version": "0.5.0"
   },
   "clo.1": {
    "text": "Thank the participants, then end the session to see your review.",
    "context": "Conseil au modérateur, clôture",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "inc.depart": {
    "text": "P5 has left the video call.",
    "context": "Incident simulé : départ d'un participant",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "inc.scene": {
    "text": "The stage window has just closed.",
    "context": "Incident simulé : fermeture de la scène",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "inc.save": {
    "text": "The backup file is no longer responding.",
    "context": "Incident simulé : échec de la sauvegarde",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
   }
  }
 }

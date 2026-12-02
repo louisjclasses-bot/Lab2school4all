@@ -16,7 +16,7 @@ const STORE_V = 1;
 export class TableauConsole {
   // opts : sid, host (élément permanent), send (liaison scène), cards (id -> { numero, png: { url, sha256, w, h } } ou null), mots, style, gesteMs, adaptationsMax, onChange, onJournal, onNav
   constructor(opts) {
-    Object.assign(this, { gesteMs: 80, adaptationsMax: 3, style: "defaut", mots: MOTS, onChange() {}, onJournal() {}, onAlerte() {}, onSdKey: null, pointeur: true }, opts);
+    Object.assign(this, { gesteMs: 80, adaptationsMax: 3, style: "defaut", mots: MOTS, onChange() {}, onJournal() {}, onAlerte() {}, onSdKey: null, pointeur: true, memoire: false }, opts);
     this.EX = null; this.API = null; this.ready = null;
     this.cards = [];                              // { id, numero, fileId, natW, natH, imgW, imgH, mime, y, h }
     this.cur = { card: null, version: "O" };
@@ -134,6 +134,8 @@ export class TableauConsole {
     this.pendingCause = "structure"; this._update([...this.all(), ...els, ...copies]);
     this.goto(card.id, v); return { ok: true, version: v };
   }
+  // Pour le bilan de l'entraînement : nombre d'adaptations créées et de gestes de dessin faits.
+  statsEntrainement() { return { adaptations: this.frames().filter(f => meta(f).version !== "O").length, dessins: this.journal.events.filter(e => e.type === "tableau_geste" && e.action === "geste").length }; }
   // Supprimer l'adaptation courante (rangée entière : carte de référence, cadre de travail et dessin). L'original ne se supprime jamais, et il reste toujours au moins une adaptation :
   // pour repartir de zéro, on en crée une nouvelle puis on supprime l'ancienne. La lettre libérée sera reprise par la prochaine adaptation.
   supprimerAdaptation() {
@@ -222,8 +224,11 @@ export class TableauConsole {
     });
     // Survol : le dessin prend le focus clavier (sans lui Excalidraw ignore ses raccourcis) ; en le quittant le focus est rendu, pour que les touches de SD fonctionnent.
     const conteneur = () => this.host.querySelector(".excalidraw"), saisie = () => /^(TEXTAREA|INPUT|SELECT)$/.test((document.activeElement || {}).tagName || "");
-    this.host.addEventListener("pointerenter", () => { const c = conteneur(); if (c && !saisie() && document.activeElement !== c) c.focus({ preventScroll: true }); });
-    this.host.addEventListener("pointerleave", e => { if (!I.down && !saisie() && this.host.contains(document.activeElement) && e.buttons === 0) document.activeElement.blur(); });
+    this.survol = false;
+    this.host.addEventListener("pointerenter", () => { this.survol = true; const c = conteneur(); if (c && !saisie() && document.activeElement !== c) c.focus({ preventScroll: true }); });
+    this.host.addEventListener("pointerleave", e => { this.survol = false; if (!I.down && !saisie() && this.host.contains(document.activeElement) && e.buttons === 0) document.activeElement.blur(); });
+    // Excalidraw peut prendre le focus tout seul (montage, mise à jour) alors que la souris est ailleurs : ses raccourcis (1, 2, 4...) voleraient alors les touches de SD. On le rend aussitôt.
+    this.host.addEventListener("focusin", e => { const c = conteneur(); if (e.target === c && !this.survol && !I.down && !saisie()) setTimeout(() => { if (document.activeElement === c && !this.survol) c.blur(); }, 0); });
     const up = () => { if (!I.down) return; I.down = false; I.tUp = performance.now(); this._armFlush(); };
     on("pointerup", up); on("pointercancel", up);
     on("keydown", e => {
@@ -309,6 +314,7 @@ export class TableauConsole {
   }
   // ---------- Base locale (IndexedDB) : chaque événement y est écrit dès qu'il est chaîné ----------
   _openDb() {
+    if (this.memoire) return Promise.resolve();          // entraînement : rien n'est conservé dans le navigateur
     return new Promise(res => {
       try {
         const r = indexedDB.open(`sd-tableau-${this.sid}`, STORE_V);
@@ -344,7 +350,10 @@ export class TableauConsole {
   gestesCsv() { return gestesCsv(this.journal.events); }
   elementsCsv() { return elementsCsv(this.journal.events); }
   dispose() { (this.off || []).forEach(f => f()); this.off = []; clearTimeout(this.flushTimer); clearTimeout(this.syncTimer); try { this.root && this.root.unmount(); } catch (e) { /* déjà démonté */ } this.API = null; }
-  attached() { if (this.API) { try { this.API.refresh(); } catch (e) { /* sans effet */ } } }
+  attached() {
+    if (!this.API) return; try { this.API.refresh(); } catch (e) { /* sans effet */ }
+    const c = this.host.querySelector(".excalidraw"); if (c && document.activeElement === c && !this.survol && !this.input.down) c.blur();          // focus pris par Excalidraw alors que la souris est ailleurs : on le rend à SD
+  }
 }
 // Choisit la chaîne la plus longue entre la base locale et la copie du fichier de sauvegarde (toutes deux vérifiées par leur chaîne de hachage au moment de la reprise).
 function bestChain(a, b) { const x = a || [], y = b || []; return y.length > x.length ? y : x; }

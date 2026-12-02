@@ -26,15 +26,13 @@
   {
    "id": "04",
    "imgs": [
-    "console",
-    "scene"
+    "console"
    ]
   },
   {
    "id": "05",
    "imgs": [
-    "console",
-    "scene"
+    "console"
    ]
   },
   {
@@ -54,28 +52,26 @@
   {
    "id": "08",
    "imgs": [
-    "console"
+    "console",
+    "scene"
    ]
   },
   {
    "id": "09",
    "imgs": [
-    "console",
-    "scene"
+    "console"
    ]
   },
   {
    "id": "10",
    "imgs": [
-    "console",
-    "scene"
+    "console"
    ]
   },
   {
    "id": "11",
    "imgs": [
-    "console",
-    "scene"
+    "console"
    ]
   },
   {
@@ -86,13 +82,6 @@
   },
   {
    "id": "13",
-   "imgs": [
-    "console",
-    "scene"
-   ]
-  },
-  {
-   "id": "14",
    "imgs": [
     "console"
    ]

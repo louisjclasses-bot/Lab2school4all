@@ -1128,54 +1128,6 @@
    "status": "source",
    "version": "0.4.0"
   },
-  "train.b.question": {
-   "text": "Question rituelle confirmée pour {n} cartes sur {total}.",
-   "context": "Point du bilan",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "train.tip.question": {
-   "text": "Posez la question à chaque carte, puis « Question posée » (Q), avant « Carte suivante ».",
-   "context": "Conseil du bilan",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "train.b.placements": {
-   "text": "Placements fidèles à ce qu'a dit le groupe : {n} cartes sur {total}.",
-   "context": "Point du bilan",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "train.b.mismatch": {
-   "text": "« {card} » : {got} au lieu de {exp}.",
-   "context": "Détail d'un écart dans le bilan. {card} = nom de la carte",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "train.b.counts.ok": {
-   "text": "Effectifs du désaccord saisis correctement (« {card} »).",
-   "context": "Point du bilan",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "train.b.counts.diff": {
-   "text": "Effectifs du désaccord saisis, mais différents des avis exprimés (« {card} »).",
-   "context": "Point du bilan",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "train.b.counts.none": {
-   "text": "Effectifs du désaccord non saisis (« {card} »).",
-   "context": "Point du bilan",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "train.tip.counts": {
-   "text": "Attendu, parmi les présents : {exp}.",
-   "context": "Conseil du bilan",
-   "status": "source",
-   "version": "0.4.0"
-  },
   "train.b.absent.ok": {
    "text": "Départ de {p} noté en {s} s.",
    "context": "Point du bilan",
@@ -1236,11 +1188,83 @@
    "status": "source",
    "version": "0.4.0"
   },
-  "train.b.jugement": {
-   "text": "Adaptations placées là où le groupe l'a dit : {n} sur {total}.",
-   "context": "Point du bilan",
+  "train.b.cartes.rep": {
+   "text": "Réponses notées (touches 1 à 3) : {n} cartes sur {total}.",
+   "context": "Point du bilan d'entraînement",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
+  },
+  "train.tip.cartes.rep": {
+   "text": "À chaque carte, notez la réponse du groupe avec les touches 1 à 3 (ou les boutons du panneau « Consigne et notes »).",
+   "context": "Conseil du bilan",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.b.cartes.relance": {
+   "text": "Relance posée ou passée avec motif : {n} cartes sur {total}.",
+   "context": "Point du bilan d'entraînement",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.tip.cartes.relance": {
+   "text": "Posez la relance neutre, puis « Relance posée » (R), avant « Carte suivante ».",
+   "context": "Conseil du bilan",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.b.adapt.ok": {
+   "text": "Adaptation créée et dessinée ({n} adaptation(s) sur le tableau).",
+   "context": "Point du bilan d'entraînement",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.b.adapt.ko": {
+   "text": "Aucune adaptation créée et dessinée.",
+   "context": "Point du bilan d'entraînement",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.tip.adapt": {
+   "text": "Cliquez sur « Nouvelle adaptation », puis dessinez dans le cadre de droite : la scène suit votre écran.",
+   "context": "Conseil du bilan",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.b.probleme.ok": {
+   "text": "Carte à problème signalée avec la touche P ({n}).",
+   "context": "Point du bilan d'entraînement",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.b.probleme.ko": {
+   "text": "Aucune carte à problème signalée.",
+   "context": "Point du bilan d'entraînement",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.tip.probleme": {
+   "text": "Quand une carte pose difficulté, appuyez sur P : le journal la retrouvera.",
+   "context": "Conseil du bilan",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.b.retour.ok": {
+   "text": "Retour à la carte précédente essayé.",
+   "context": "Point du bilan d'entraînement",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.b.retour.ko": {
+   "text": "Retour à la carte précédente non essayé.",
+   "context": "Point du bilan d'entraînement",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "train.tip.retour": {
+   "text": "« Carte précédente » revient à la carte d'avant sans perdre les notes déjà prises.",
+   "context": "Conseil du bilan",
+   "status": "source",
+   "version": "0.5.0"
   },
   "train.b.time.ok": {
    "text": "Aucune phase n'a dépassé son temps.",
@@ -1416,6 +1440,48 @@
    "status": "source",
    "version": "0.4.0"
   },
+  "tour.cartes.1": {
+   "text": "Le tableau : la carte originale est à gauche (verrouillée), l'espace de travail à droite. La scène des participants montre exactement la même zone que votre écran.",
+   "context": "Visite guidée, cartes",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "tour.cartes.2": {
+   "text": "« Nouvelle adaptation » crée un cadre vide à droite de la carte ; « Dupliquer » le copie, « Supprimer » le retire (il en reste toujours une). Dessinez avec les outils d'Excalidraw.",
+   "context": "Visite guidée, cartes",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "tour.cartes.3": {
+   "text": "« Vue d'ensemble » montre toute la rangée de la carte (original et adaptations) ; « Recentrer » revient à la version affichée.",
+   "context": "Visite guidée, cartes",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "tour.cartes.4": {
+   "text": "Pointeur : passez la souris sur la fenêtre de la scène et un point rouge avec une traînée montre aux participants ce que vous désignez. Sur la console, ils ne voient rien.",
+   "context": "Visite guidée, cartes",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "tour.cartes.5": {
+   "text": "Après la question, posez la relance puis « Relance posée » (R). « Carte à problème » (P) repère une carte dans le journal.",
+   "context": "Visite guidée, cartes",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "tour.cartes.6": {
+   "text": "« Carte précédente » revient à la carte d'avant : vos notes sont conservées.",
+   "context": "Visite guidée, cartes",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "tour.cartes.7": {
+   "text": "« Carte suivante » (N) exige la relance posée, ou un motif si vous la passez.",
+   "context": "Visite guidée, cartes",
+   "status": "source",
+   "version": "0.5.0"
+  },
   "tour.alert.1": {
    "text": "Un bandeau signale un problème en cours de séance. Le bouton du bandeau le répare ; rien n'est perdu entre-temps.",
    "context": "Visite guidée, alerte",
@@ -1512,168 +1578,6 @@
    "status": "source",
    "version": "0.4.0"
   },
-  "pres.01.t": {
-   "text": "Deux fenêtres",
-   "context": "Titre de l'étape 1 de la présentation",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.01.b": {
-   "text": "La console reste chez le modérateur : elle sert à tout piloter. La scène est la seule fenêtre partagée dans la visioconférence : les participants n'y voient que la carte et les quatre cases.",
-   "context": "Présentation, texte de l'étape 1",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.02.t": {
-   "text": "Choisir le focus group",
-   "context": "Titre de l'étape 2",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.02.b": {
-   "text": "Au démarrage, choisissez le FG du jour. L'outil charge les cartes dans la bonne langue et fait seul ses contrôles : cartes, ordre de présentation, police, fenêtre.",
-   "context": "Présentation, texte de l'étape 2",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.03.t": {
-   "text": "Trois étapes avant le Go",
-   "context": "Titre de l'étape 3",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.03.b": {
-   "text": "1. Ouvrir la scène et la partager. 2. Choisir le fichier de sauvegarde : le journal y est écrit en continu. 3. Lancer l'enregistrement audio et poser la marque. Puis Go.",
-   "context": "Présentation, texte de l'étape 3",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.04.t": {
-   "text": "Le temps, sur la console seulement",
-   "context": "Titre de l'étape 4",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.04.b": {
-   "text": "Après le Go : temps écoulé, compte à rebours de l'étape et temps global. Un dépassement s'affiche en « + mm:ss » mais ne bloque rien. Pause fige les comptes à rebours.",
-   "context": "Présentation, texte de l'étape 4",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.05.t": {
-   "text": "Tutoriel et calibration",
-   "context": "Titre de l'étape 5",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.06.t": {
-   "text": "Placer la miniature",
-   "context": "Titre de l'étape 6",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.06.b": {
-   "text": "Le groupe dit dans quelle case va la carte. Placez la miniature : touches 1 à 4, clic, ou glisser dans l'aperçu. Les quatre cases sont vides à chaque nouvelle carte.",
-   "context": "Présentation, texte de l'étape 6",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.07.t": {
-   "text": "En cas de désaccord",
-   "context": "Titre de l'étape 7",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.07.b": {
-   "text": "Ajoutez une seconde miniature (S) dans l'autre case, puis saisissez combien de participants ont choisi chaque case.",
-   "context": "Présentation, texte de l'étape 7",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.08.t": {
-   "text": "Question rituelle, puis carte suivante",
-   "context": "Titre de l'étape 8",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.08.b": {
-   "text": "Posez la question « Quelqu'un la placerait-il ailleurs ? », puis « Question posée » (Q). « Carte suivante » (N) ne se débloque qu'après. Pas de retour en arrière.",
-   "context": "Présentation, texte de l'étape 8",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.09.t": {
-   "text": "Zoom",
-   "context": "Titre de l'étape 9",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.09.b": {
-   "text": "Si quelqu'un lit mal, zoomez la grande carte à 150 ou 200 % et choisissez la région. Un mini-plan indique aux participants la partie agrandie.",
-   "context": "Présentation, texte de l'étape 9",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.10.t": {
-   "text": "Discussion sélective",
-   "context": "Titre de l'étape 10",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.10.b": {
-   "text": "Seules les cartes placées en Difficile ou Impossible sont discutées, des plus sévères aux moins sévères. La scène montre la version adaptée de l'exercice.",
-   "context": "Présentation, texte de l'étape 10",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.11.t": {
-   "text": "Jugement des adaptations",
-   "context": "Titre de l'étape 11",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.11.b": {
-   "text": "L'adaptation part de la position de l'original. Déplacez-la selon le groupe (flèches pour une zone, 1 à 4 pour une case), puis validez avec Entrée.",
-   "context": "Présentation, texte de l'étape 11",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.12.t": {
-   "text": "Alertes et reprise",
-   "context": "Titre de l'étape 12",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.12.b": {
-   "text": "Si la sauvegarde échoue ou si la scène se ferme, un bandeau apparaît avec le bouton qui répare. Après un plantage, rouvrez la console : « Reprendre » repart sans rien perdre.",
-   "context": "Présentation, texte de l'étape 12",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.13.t": {
-   "text": "Fin de séance",
-   "context": "Titre de l'étape 13",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.13.b": {
-   "text": "« Terminer la séance » écrit le fichier final. Une copie sans les notes peut être exportée pour être partagée.",
-   "context": "Présentation, texte de l'étape 13",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.14.t": {
-   "text": "S'entraîner avant le jour J",
-   "context": "Titre de l'étape 14",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "pres.14.b": {
-   "text": "Depuis l'écran de démarrage, « S'entraîner » lance un focus group simulé : participants qui parlent, incidents provoqués, visite guidée et bilan à la fin. Rien n'est enregistré pour l'étude.",
-   "context": "Présentation, texte de l'étape 14",
-   "status": "source",
-   "version": "0.4.0"
-  },
   "memo.title": {
    "text": "Scoville Deck : aide-mémoire du modérateur",
    "context": "Titre de l'aide-mémoire imprimable",
@@ -1698,30 +1602,6 @@
    "status": "source",
    "version": "0.4.0"
   },
-  "memo.before.1": {
-   "text": "Choisir le FG ; vérifier « Cartes chargées : 11 sur 11 ».",
-   "context": "Aide-mémoire, avant le Go",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.before.2": {
-   "text": "Ouvrir la scène, puis la partager seule dans Zoom ou Teams (jamais la console).",
-   "context": "Aide-mémoire, avant le Go",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.before.3": {
-   "text": "Choisir le fichier de sauvegarde (sinon « Mode dégradé »).",
-   "context": "Aide-mémoire, avant le Go",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.before.4": {
-   "text": "Lancer l'enregistrement audio, puis « Poser la marque ». Enfin, Go.",
-   "context": "Aide-mémoire, avant le Go",
-   "status": "source",
-   "version": "0.4.0"
-  },
   "memo.keys": {
    "text": "Touches",
    "context": "Titre de section de l'aide-mémoire",
@@ -1731,36 +1611,6 @@
   "memo.during": {
    "text": "Pendant la séance",
    "context": "Titre de section de l'aide-mémoire",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.during.1": {
-   "text": "Une carte : placer, puis « Question posée » (Q), puis « Carte suivante » (N).",
-   "context": "Aide-mémoire, pendant la séance",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.during.2": {
-   "text": "Désaccord : seconde miniature (S) et effectifs ; le total égale les présents.",
-   "context": "Aide-mémoire, pendant la séance",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.during.3": {
-   "text": "Un départ ou un retour : cliquer sur le participant dans Présents.",
-   "context": "Aide-mémoire, pendant la séance",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.during.4": {
-   "text": "Ne jamais rappeler les jugements précédents ; jamais de nom dans les notes.",
-   "context": "Aide-mémoire, pendant la séance",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.during.5": {
-   "text": "Les temps ne sont que sur la console ; un dépassement ne bloque rien.",
-   "context": "Aide-mémoire, pendant la séance",
    "status": "source",
    "version": "0.4.0"
   },
@@ -1821,30 +1671,6 @@
   "memo.after": {
    "text": "Après la séance",
    "context": "Titre de section de l'aide-mémoire",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.after.1": {
-   "text": "Ranger le fichier final (et la copie sans notes) dans le dossier du FG.",
-   "context": "Aide-mémoire, après la séance",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.after.2": {
-   "text": "Signaler à l'équipe tout avertissement vu au démarrage.",
-   "context": "Aide-mémoire, après la séance",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.phase.tri": {
-   "text": "Tri",
-   "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "memo.phase.jug": {
-   "text": "Jugement",
-   "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
    "status": "source",
    "version": "0.4.0"
   },
@@ -2373,36 +2199,6 @@
   "tour.tuto.1": {
    "text": "Calibration : les participants voient un seul texte. Demandez à l'oral s'ils le lisent bien, puis ne cliquez que pour une exception dans le relevé.",
    "context": "Visite guidée, calibration",
-   "status": "source",
-   "version": "0.6.0"
-  },
-  "train.b.releve": {
-   "text": "Exceptions du relevé saisies comme annoncé : {n} participants sur {total}.",
-   "context": "Point du bilan d'entraînement",
-   "status": "source",
-   "version": "0.6.0"
-  },
-  "train.tip.releve": {
-   "text": "Au tutoriel, activez seulement ce qui s'écarte du défaut : tablette, petit ou grand écran, besoin de zoom.",
-   "context": "Conseil du bilan",
-   "status": "source",
-   "version": "0.6.0"
-  },
-  "train.b.zoomg": {
-   "text": "Zoom du groupe retenu : {n} %.",
-   "context": "Point du bilan d'entraînement",
-   "status": "source",
-   "version": "0.6.0"
-  },
-  "train.tip.zoomg": {
-   "text": "Quand au moins un participant a besoin de zoom, choisissez le zoom du groupe (100 % ou 150 %) : il s'applique à chaque carte.",
-   "context": "Conseil du bilan",
-   "status": "source",
-   "version": "0.6.0"
-  },
-  "pres.05.b": {
-   "text": "Un seul texte est montré aux participants. Demandez à l'oral s'ils le lisent bien ; le relevé est pré-rempli, on ne clique que pour une exception, et le zoom retenu pour le groupe s'applique à chaque carte.",
-   "context": "Présentation, texte de l'étape 5",
    "status": "source",
    "version": "0.6.0"
   },
@@ -5049,6 +4845,240 @@
   "profil.err.manifeste_requis": {
    "text": "Le profil a des étapes de cartes mais aucun manifeste de cartes.",
    "context": "Erreur de profil",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.01.t": {
+   "text": "Deux fenêtres",
+   "context": "Titre de l'étape 1 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.01.b": {
+   "text": "La console reste chez le modérateur : elle pilote tout. La scène est la seule fenêtre partagée dans la visioconférence. Pendant les cartes, elle montre exactement la zone du tableau que vous voyez sur la console.",
+   "context": "Texte de l'étape 1 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.02.t": {
+   "text": "Choisir le focus group",
+   "context": "Titre de l'étape 2 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.02.b": {
+   "text": "Au démarrage, choisissez le FG du jour. L'outil charge les cartes dans la bonne langue et fait seul ses contrôles : cartes, ordre de présentation, tableau d'adaptations, police, fenêtre.",
+   "context": "Texte de l'étape 2 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.03.t": {
+   "text": "Trois étapes avant le Go",
+   "context": "Titre de l'étape 3 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.03.b": {
+   "text": "1. Ouvrir la scène et la partager. 2. Choisir le fichier de sauvegarde : le journal y est écrit en continu. 3. Lancer l'enregistrement audio et poser la marque. Puis Go.",
+   "context": "Texte de l'étape 3 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.04.t": {
+   "text": "Le temps, sur la console seulement",
+   "context": "Titre de l'étape 4 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.04.b": {
+   "text": "Après le Go : temps écoulé, compte à rebours de l'étape et temps global. Un dépassement s'affiche en « + mm:ss » mais ne bloque rien. Pause fige les comptes à rebours.",
+   "context": "Texte de l'étape 4 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.05.t": {
+   "text": "Échanges libres",
+   "context": "Titre de l'étape 5 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.05.b": {
+   "text": "Pour l'accueil et les échanges sur les manuels, la console affiche les questions à poser et les relances possibles. N passe à la question suivante, Maj + N revient en arrière. Les notes brèves sont rattachées à la question en cours.",
+   "context": "Texte de l'étape 5 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.06.t": {
+   "text": "Le tableau des cartes",
+   "context": "Titre de l'étape 6 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.06.b": {
+   "text": "Chaque carte arrive sur un tableau : l'original est à gauche, verrouillé, et l'espace de travail à droite. La scène montre exactement la même zone que votre écran. Le bouton « Consigne et notes » ouvre la question, la relance et vos notes.",
+   "context": "Texte de l'étape 6 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.07.t": {
+   "text": "Adapter en direct",
+   "context": "Titre de l'étape 7 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.07.b": {
+   "text": "« Nouvelle adaptation » crée un cadre vide à droite de l'original (A, B, C). « Dupliquer » le copie, « Supprimer » le retire, mais il en reste toujours une. Dessinez avec les outils d'Excalidraw : chaque geste est consigné dans le journal du tableau.",
+   "context": "Texte de l'étape 7 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.08.t": {
+   "text": "Vue d'ensemble et pointeur",
+   "context": "Titre de l'étape 8 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.08.b": {
+   "text": "« Vue d'ensemble » montre toute la rangée de la carte ; « Recentrer » revient à la version affichée. Pour désigner quelque chose, passez la souris sur la fenêtre de la scène : un point rouge avec une traînée apparaît. Sur la console, les participants ne voient rien.",
+   "context": "Texte de l'étape 8 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.09.t": {
+   "text": "Réponses et relance",
+   "context": "Titre de l'étape 9 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.09.b": {
+   "text": "Notez la réponse du groupe avec les touches 1 à 3, posez la relance neutre, puis « Relance posée » (R). « Carte à problème » (P) repère une carte dans le journal. Sous la souris, les touches du dessin sont celles d'Excalidraw ; ailleurs, ce sont celles de SD.",
+   "context": "Texte de l'étape 9 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.10.t": {
+   "text": "Carte précédente, carte suivante",
+   "context": "Titre de l'étape 10 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.10.b": {
+   "text": "« Carte précédente » revient à la carte d'avant : vos notes sont conservées. « Carte suivante » (N) exige la relance posée, ou un motif si vous passez la carte.",
+   "context": "Texte de l'étape 10 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.11.t": {
+   "text": "Alertes et reprise",
+   "context": "Titre de l'étape 11 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.11.b": {
+   "text": "Si la sauvegarde échoue ou si la scène se ferme, un bandeau apparaît avec le bouton qui répare. Après un plantage, rouvrez la console : « Reprendre » repart sans rien perdre, tableau compris.",
+   "context": "Texte de l'étape 11 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.12.t": {
+   "text": "Fin de séance",
+   "context": "Titre de l'étape 12 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.12.b": {
+   "text": "À la fin, le fichier final est écrit. Vous pouvez exporter une copie sans les notes, ainsi que les données du tableau : scène, images, journal des gestes, éléments en CSV.",
+   "context": "Texte de l'étape 12 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.13.t": {
+   "text": "S'entraîner avant le jour J",
+   "context": "Titre de l'étape 13 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "pres.13.b": {
+   "text": "Depuis l'écran de démarrage, « S'entraîner » lance un focus group simulé avec le tableau : participants qui parlent, incidents provoqués, visite guidée et bilan à la fin. Rien n'est enregistré pour l'étude.",
+   "context": "Texte de l'étape 13 de la présentation",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.before.1": {
+   "text": "Choisir le FG ; vérifier que les cartes et le tableau sont chargés.",
+   "context": "Aide-mémoire, avant le Go",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.before.2": {
+   "text": "Ouvrir la scène, puis la partager seule dans Zoom ou Teams (jamais la console).",
+   "context": "Aide-mémoire, avant le Go",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.before.3": {
+   "text": "Choisir le fichier de sauvegarde (sinon « Mode dégradé »).",
+   "context": "Aide-mémoire, avant le Go",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.before.4": {
+   "text": "Lancer l'enregistrement audio, puis « Poser la marque ». Enfin, Go.",
+   "context": "Aide-mémoire, avant le Go",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.during.1": {
+   "text": "Une carte : le groupe adapte au tableau ; noter la réponse (1 à 3), poser la relance puis « Relance posée » (R), enfin « Carte suivante » (N).",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.during.2": {
+   "text": "Pointeur : souris sur la scène, point rouge pour les participants ; souris sur la console, ils ne voient rien.",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.during.3": {
+   "text": "Souris sur le dessin : raccourcis d'Excalidraw ; ailleurs : touches de SD (1 à 3, R, P, N, M).",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.during.4": {
+   "text": "Un départ ou un retour : cliquer sur le participant dans Présents. Jamais de nom dans les notes.",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.during.5": {
+   "text": "Les temps ne sont que sur la console ; un dépassement ne bloque rien.",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.after.1": {
+   "text": "Ranger le fichier final (copie sans notes, exports du tableau) dans le dossier du FG.",
+   "context": "Aide-mémoire, après la séance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.after.2": {
+   "text": "Signaler à l'équipe tout avertissement vu au démarrage.",
+   "context": "Aide-mémoire, après la séance",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.phase.cartes": {
+   "text": "Cartes",
+   "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
+   "status": "source",
+   "version": "0.8.0"
+  },
+  "memo.phase.echange": {
+   "text": "Échanges libres",
+   "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
    "status": "source",
    "version": "0.8.0"
   }

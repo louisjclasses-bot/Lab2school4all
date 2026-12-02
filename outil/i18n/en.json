@@ -1128,54 +1128,6 @@
    "status": "draft_translation",
    "version": "0.4.0"
   },
-  "train.b.question": {
-   "text": "Ritual question confirmed for {n} of {total} cards.",
-   "context": "Point du bilan",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "train.tip.question": {
-   "text": "Ask the question for every card, then \"Question asked\" (Q), before \"Next card\".",
-   "context": "Conseil du bilan",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "train.b.placements": {
-   "text": "Placements matching what the group said: {n} of {total} cards.",
-   "context": "Point du bilan",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "train.b.mismatch": {
-   "text": "\"{card}\": {got} instead of {exp}.",
-   "context": "Détail d'un écart dans le bilan. {card} = nom de la carte",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "train.b.counts.ok": {
-   "text": "Disagreement counts entered correctly (\"{card}\").",
-   "context": "Point du bilan",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "train.b.counts.diff": {
-   "text": "Disagreement counts entered, but different from the views expressed (\"{card}\").",
-   "context": "Point du bilan",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "train.b.counts.none": {
-   "text": "Disagreement counts not entered (\"{card}\").",
-   "context": "Point du bilan",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "train.tip.counts": {
-   "text": "Expected, among those present: {exp}.",
-   "context": "Conseil du bilan",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
   "train.b.absent.ok": {
    "text": "{p} leaving recorded in {s} s.",
    "context": "Point du bilan",
@@ -1236,11 +1188,83 @@
    "status": "draft_translation",
    "version": "0.4.0"
   },
-  "train.b.jugement": {
-   "text": "Adaptations placed where the group said: {n} of {total}.",
-   "context": "Point du bilan",
+  "train.b.cartes.rep": {
+   "text": "Answers noted (keys 1 to 3): {n} of {total} cards.",
+   "context": "Point du bilan d'entraînement",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.5.0"
+  },
+  "train.tip.cartes.rep": {
+   "text": "On each card, note the group's answer with keys 1 to 3 (or the buttons in the \"Instruction and notes\" panel).",
+   "context": "Conseil du bilan",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.b.cartes.relance": {
+   "text": "Follow-up asked or skipped with a reason: {n} of {total} cards.",
+   "context": "Point du bilan d'entraînement",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.tip.cartes.relance": {
+   "text": "Ask the neutral follow-up, then \"Follow-up asked\" (R), before \"Next card\".",
+   "context": "Conseil du bilan",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.b.adapt.ok": {
+   "text": "Adaptation created and drawn ({n} adaptation(s) on the board).",
+   "context": "Point du bilan d'entraînement",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.b.adapt.ko": {
+   "text": "No adaptation created and drawn.",
+   "context": "Point du bilan d'entraînement",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.tip.adapt": {
+   "text": "Click \"New adaptation\", then draw in the frame on the right: the stage follows your screen.",
+   "context": "Conseil du bilan",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.b.probleme.ok": {
+   "text": "Problem card marked with key P ({n}).",
+   "context": "Point du bilan d'entraînement",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.b.probleme.ko": {
+   "text": "No problem card marked.",
+   "context": "Point du bilan d'entraînement",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.tip.probleme": {
+   "text": "When a card causes difficulty, press P: the journal will find it again.",
+   "context": "Conseil du bilan",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.b.retour.ok": {
+   "text": "Going back to the previous card tried out.",
+   "context": "Point du bilan d'entraînement",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.b.retour.ko": {
+   "text": "Going back to the previous card not tried out.",
+   "context": "Point du bilan d'entraînement",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "train.tip.retour": {
+   "text": "\"Previous card\" goes back to the card before without losing the notes already taken.",
+   "context": "Conseil du bilan",
+   "status": "draft_translation",
+   "version": "0.5.0"
   },
   "train.b.time.ok": {
    "text": "No phase went over time.",
@@ -1416,6 +1440,48 @@
    "status": "draft_translation",
    "version": "0.4.0"
   },
+  "tour.cartes.1": {
+   "text": "The board: the original card is on the left (locked), the workspace on the right. The participants' stage shows exactly the same area as your screen.",
+   "context": "Visite guidée, cartes",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "tour.cartes.2": {
+   "text": "\"New adaptation\" creates an empty frame to the right of the card; \"Duplicate\" copies it, \"Delete\" removes it (one always remains). Draw with the Excalidraw tools.",
+   "context": "Visite guidée, cartes",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "tour.cartes.3": {
+   "text": "\"Overview\" shows the whole row of the card (original and adaptations); \"Re-centre\" returns to the displayed version.",
+   "context": "Visite guidée, cartes",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "tour.cartes.4": {
+   "text": "Pointer: move the mouse over the stage window and a red dot with a trail shows participants what you are pointing at. On the console, they see nothing.",
+   "context": "Visite guidée, cartes",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "tour.cartes.5": {
+   "text": "After the question, ask the follow-up then \"Follow-up asked\" (R). \"Problem card\" (P) marks a card in the journal.",
+   "context": "Visite guidée, cartes",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "tour.cartes.6": {
+   "text": "\"Previous card\" goes back to the card before: your notes are kept.",
+   "context": "Visite guidée, cartes",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
+  "tour.cartes.7": {
+   "text": "\"Next card\" (N) requires the follow-up to be asked, or a reason if you skip it.",
+   "context": "Visite guidée, cartes",
+   "status": "draft_translation",
+   "version": "0.5.0"
+  },
   "tour.alert.1": {
    "text": "A banner flags a problem during the session. The banner's button fixes it; nothing is lost in the meantime.",
    "context": "Visite guidée, alerte",
@@ -1512,168 +1578,6 @@
    "status": "draft_translation",
    "version": "0.4.0"
   },
-  "pres.01.t": {
-   "text": "Two windows",
-   "context": "Titre de l'étape 1 de la présentation",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.01.b": {
-   "text": "The console stays with the moderator: it controls everything. The stage is the only window shared in the video call: participants only see the card and the four boxes.",
-   "context": "Présentation, texte de l'étape 1",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.02.t": {
-   "text": "Choose the focus group",
-   "context": "Titre de l'étape 2",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.02.b": {
-   "text": "At start, choose the day's FG. The tool loads the cards in the right language and runs its own checks: cards, presentation order, font, window.",
-   "context": "Présentation, texte de l'étape 2",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.03.t": {
-   "text": "Three steps before Go",
-   "context": "Titre de l'étape 3",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.03.b": {
-   "text": "1. Open the stage and share it. 2. Choose the backup file: the log is written to it continuously. 3. Start the audio recording and set the mark. Then Go.",
-   "context": "Présentation, texte de l'étape 3",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.04.t": {
-   "text": "Time, on the console only",
-   "context": "Titre de l'étape 4",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.04.b": {
-   "text": "After Go: elapsed time, step countdown and total time. An overrun is shown as \"+ mm:ss\" but blocks nothing. Pause freezes the countdowns.",
-   "context": "Présentation, texte de l'étape 4",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.05.t": {
-   "text": "Tutorial and calibration",
-   "context": "Titre de l'étape 5",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.06.t": {
-   "text": "Place the thumbnail",
-   "context": "Titre de l'étape 6",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.06.b": {
-   "text": "The group says which box the card goes in. Place the thumbnail: keys 1 to 4, a click, or drag in the preview. The four boxes are empty for every new card.",
-   "context": "Présentation, texte de l'étape 6",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.07.t": {
-   "text": "If there is disagreement",
-   "context": "Titre de l'étape 7",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.07.b": {
-   "text": "Add a second thumbnail (S) in the other box, then enter how many participants chose each box.",
-   "context": "Présentation, texte de l'étape 7",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.08.t": {
-   "text": "Ritual question, then next card",
-   "context": "Titre de l'étape 8",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.08.b": {
-   "text": "Ask \"Would anyone place it somewhere else?\", then \"Question asked\" (Q). \"Next card\" (N) only unlocks after that. There is no going back.",
-   "context": "Présentation, texte de l'étape 8",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.09.t": {
-   "text": "Zoom",
-   "context": "Titre de l'étape 9",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.09.b": {
-   "text": "If someone cannot read well, zoom the large card to 150 or 200% and choose the region. A mini-map shows participants which part is enlarged.",
-   "context": "Présentation, texte de l'étape 9",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.10.t": {
-   "text": "Selective discussion",
-   "context": "Titre de l'étape 10",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.10.b": {
-   "text": "Only cards placed in Difficult or Impossible are discussed, from most to least severe. The stage shows the adapted version of the exercise.",
-   "context": "Présentation, texte de l'étape 10",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.11.t": {
-   "text": "Judging the adaptations",
-   "context": "Titre de l'étape 11",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.11.b": {
-   "text": "The adaptation starts from the original's position. Move it as the group says (arrows for one zone, 1 to 4 for a box), then confirm with Enter.",
-   "context": "Présentation, texte de l'étape 11",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.12.t": {
-   "text": "Alerts and recovery",
-   "context": "Titre de l'étape 12",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.12.b": {
-   "text": "If the backup fails or the stage closes, a banner appears with the button that fixes it. After a crash, reopen the console: \"Resume\" carries on without losing anything.",
-   "context": "Présentation, texte de l'étape 12",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.13.t": {
-   "text": "End of session",
-   "context": "Titre de l'étape 13",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.13.b": {
-   "text": "\"End the session\" writes the final file. A copy without the notes can be exported for sharing.",
-   "context": "Présentation, texte de l'étape 13",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.14.t": {
-   "text": "Practise before the day",
-   "context": "Titre de l'étape 14",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "pres.14.b": {
-   "text": "From the start screen, \"Practise\" runs a simulated focus group: participants who speak, staged incidents, a guided tour and a review at the end. Nothing is recorded for the study.",
-   "context": "Présentation, texte de l'étape 14",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
   "memo.title": {
    "text": "Scoville Deck: moderator quick reference",
    "context": "Titre de l'aide-mémoire imprimable",
@@ -1698,30 +1602,6 @@
    "status": "draft_translation",
    "version": "0.4.0"
   },
-  "memo.before.1": {
-   "text": "Choose the FG; check \"Cards loaded: 11 of 11\".",
-   "context": "Aide-mémoire, avant le Go",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.before.2": {
-   "text": "Open the stage, then share it alone in Zoom or Teams (never the console).",
-   "context": "Aide-mémoire, avant le Go",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.before.3": {
-   "text": "Choose the backup file (otherwise \"Degraded mode\").",
-   "context": "Aide-mémoire, avant le Go",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.before.4": {
-   "text": "Start the audio recording, then \"Set the mark\". Then Go.",
-   "context": "Aide-mémoire, avant le Go",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
   "memo.keys": {
    "text": "Keys",
    "context": "Titre de section de l'aide-mémoire",
@@ -1731,36 +1611,6 @@
   "memo.during": {
    "text": "During the session",
    "context": "Titre de section de l'aide-mémoire",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.during.1": {
-   "text": "One card: place, then \"Question asked\" (Q), then \"Next card\" (N).",
-   "context": "Aide-mémoire, pendant la séance",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.during.2": {
-   "text": "Disagreement: second thumbnail (S) and counts; the total equals those present.",
-   "context": "Aide-mémoire, pendant la séance",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.during.3": {
-   "text": "Someone leaves or comes back: click the participant in Present.",
-   "context": "Aide-mémoire, pendant la séance",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.during.4": {
-   "text": "Never recall previous judgements; never any name in the notes.",
-   "context": "Aide-mémoire, pendant la séance",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.during.5": {
-   "text": "Times are only on the console; an overrun blocks nothing.",
-   "context": "Aide-mémoire, pendant la séance",
    "status": "draft_translation",
    "version": "0.4.0"
   },
@@ -1821,30 +1671,6 @@
   "memo.after": {
    "text": "After the session",
    "context": "Titre de section de l'aide-mémoire",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.after.1": {
-   "text": "File the final file (and the copy without notes) in the FG folder.",
-   "context": "Aide-mémoire, après la séance",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.after.2": {
-   "text": "Report any warning seen at start to the team.",
-   "context": "Aide-mémoire, après la séance",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.phase.tri": {
-   "text": "Sorting",
-   "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
-   "status": "draft_translation",
-   "version": "0.4.0"
-  },
-  "memo.phase.jug": {
-   "text": "Judging",
-   "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
    "status": "draft_translation",
    "version": "0.4.0"
   },
@@ -2373,36 +2199,6 @@
   "tour.tuto.1": {
    "text": "Calibration: participants see a single text. Ask aloud whether they can read it well, then only click for an exception in the survey.",
    "context": "Visite guidée, calibration",
-   "status": "draft_translation",
-   "version": "0.6.0"
-  },
-  "train.b.releve": {
-   "text": "Survey exceptions entered as announced: {n} of {total} participants.",
-   "context": "Point du bilan d'entraînement",
-   "status": "draft_translation",
-   "version": "0.6.0"
-  },
-  "train.tip.releve": {
-   "text": "In the tutorial, turn on only what departs from the default: tablet, small or large screen, need for zoom.",
-   "context": "Conseil du bilan",
-   "status": "draft_translation",
-   "version": "0.6.0"
-  },
-  "train.b.zoomg": {
-   "text": "Group zoom chosen: {n}%.",
-   "context": "Point du bilan d'entraînement",
-   "status": "draft_translation",
-   "version": "0.6.0"
-  },
-  "train.tip.zoomg": {
-   "text": "When at least one participant needs zoom, choose the group zoom (100% or 150%): it applies to every card.",
-   "context": "Conseil du bilan",
-   "status": "draft_translation",
-   "version": "0.6.0"
-  },
-  "pres.05.b": {
-   "text": "Participants are shown a single text. Ask aloud whether they can read it well; the survey is pre-filled, you only click for an exception, and the zoom chosen for the group applies to every card.",
-   "context": "Présentation, texte de l'étape 5",
    "status": "draft_translation",
    "version": "0.6.0"
   },
@@ -5049,6 +4845,240 @@
   "profil.err.manifeste_requis": {
    "text": "The profile has card steps but no card manifest.",
    "context": "Erreur de profil",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.01.t": {
+   "text": "Two windows",
+   "context": "Titre de l'étape 1 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.01.b": {
+   "text": "The console stays with the moderator: it drives everything. The stage is the only window shared in the video call. During the cards, it shows exactly the part of the board you see on the console.",
+   "context": "Texte de l'étape 1 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.02.t": {
+   "text": "Choose the focus group",
+   "context": "Titre de l'étape 2 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.02.b": {
+   "text": "At start, choose the day's FG. The tool loads the cards in the right language and runs its own checks: cards, presentation order, adaptation board, font, window.",
+   "context": "Texte de l'étape 2 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.03.t": {
+   "text": "Three steps before Go",
+   "context": "Titre de l'étape 3 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.03.b": {
+   "text": "1. Open the stage and share it. 2. Choose the backup file: the log is written to it continuously. 3. Start the audio recording and set the mark. Then Go.",
+   "context": "Texte de l'étape 3 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.04.t": {
+   "text": "Time, on the console only",
+   "context": "Titre de l'étape 4 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.04.b": {
+   "text": "After Go: elapsed time, step countdown and overall time. An overrun shows as \"+ mm:ss\" but blocks nothing. Pause freezes the countdowns.",
+   "context": "Texte de l'étape 4 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.05.t": {
+   "text": "Open discussions",
+   "context": "Titre de l'étape 5 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.05.b": {
+   "text": "For the welcome and the talks about textbooks, the console shows the questions to ask and possible follow-ups. N goes to the next question, Shift + N goes back. Brief notes are attached to the current question.",
+   "context": "Texte de l'étape 5 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.06.t": {
+   "text": "The card board",
+   "context": "Titre de l'étape 6 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.06.b": {
+   "text": "Each card arrives on a board: the original is on the left, locked, and the workspace on the right. The stage shows exactly the same area as your screen. The \"Instruction and notes\" button opens the question, the follow-up and your notes.",
+   "context": "Texte de l'étape 6 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.07.t": {
+   "text": "Adapt live",
+   "context": "Titre de l'étape 7 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.07.b": {
+   "text": "\"New adaptation\" creates an empty frame to the right of the original (A, B, C). \"Duplicate\" copies it, \"Delete\" removes it, but one always remains. Draw with the Excalidraw tools: every gesture is recorded in the board log.",
+   "context": "Texte de l'étape 7 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.08.t": {
+   "text": "Overview and pointer",
+   "context": "Titre de l'étape 8 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.08.b": {
+   "text": "\"Overview\" shows the whole row of the card; \"Re-centre\" returns to the displayed version. To point at something, move the mouse over the stage window: a red dot with a trail appears. On the console, participants see nothing.",
+   "context": "Texte de l'étape 8 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.09.t": {
+   "text": "Answers and follow-up",
+   "context": "Titre de l'étape 9 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.09.b": {
+   "text": "Note the group's answer with keys 1 to 3, ask the neutral follow-up, then \"Follow-up asked\" (R). \"Problem card\" (P) marks a card in the log. Over the drawing, the keys are Excalidraw's; elsewhere they are SD's.",
+   "context": "Texte de l'étape 9 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.10.t": {
+   "text": "Previous card, next card",
+   "context": "Titre de l'étape 10 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.10.b": {
+   "text": "\"Previous card\" goes back to the card before: your notes are kept. \"Next card\" (N) requires the follow-up to be asked, or a reason if you skip the card.",
+   "context": "Texte de l'étape 10 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.11.t": {
+   "text": "Alerts and recovery",
+   "context": "Titre de l'étape 11 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.11.b": {
+   "text": "If the backup fails or the stage closes, a banner appears with the button that fixes it. After a crash, reopen the console: \"Resume\" restarts without losing anything, board included.",
+   "context": "Texte de l'étape 11 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.12.t": {
+   "text": "End of session",
+   "context": "Titre de l'étape 12 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.12.b": {
+   "text": "At the end, the final file is written. You can export a copy without the notes, and the board data: scene, images, gesture log, elements as CSV.",
+   "context": "Texte de l'étape 12 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.13.t": {
+   "text": "Practise before the day",
+   "context": "Titre de l'étape 13 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "pres.13.b": {
+   "text": "From the start screen, \"Practise\" launches a simulated focus group with the board: participants who speak, provoked incidents, guided tour and a summary at the end. Nothing is recorded for the study.",
+   "context": "Texte de l'étape 13 de la présentation",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.before.1": {
+   "text": "Choose the FG; check that the cards and the board are loaded.",
+   "context": "Aide-mémoire, avant le Go",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.before.2": {
+   "text": "Open the stage, then share it alone in Zoom or Teams (never the console).",
+   "context": "Aide-mémoire, avant le Go",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.before.3": {
+   "text": "Choose the backup file (otherwise \"Degraded mode\").",
+   "context": "Aide-mémoire, avant le Go",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.before.4": {
+   "text": "Start the audio recording, then \"Set the mark\". Then Go.",
+   "context": "Aide-mémoire, avant le Go",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.during.1": {
+   "text": "One card: the group adapts on the board; note the answer (1 to 3), ask the follow-up then \"Follow-up asked\" (R), finally \"Next card\" (N).",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.during.2": {
+   "text": "Pointer: mouse over the stage, red dot for participants; mouse over the console, they see nothing.",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.during.3": {
+   "text": "Mouse over the drawing: Excalidraw shortcuts; elsewhere: SD keys (1 to 3, R, P, N, M).",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.during.4": {
+   "text": "Someone leaves or comes back: click the participant in Present. Never any name in the notes.",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.during.5": {
+   "text": "Times are only on the console; an overrun blocks nothing.",
+   "context": "Aide-mémoire, pendant la séance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.after.1": {
+   "text": "File the final file (copy without notes, board exports) in the FG folder.",
+   "context": "Aide-mémoire, après la séance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.after.2": {
+   "text": "Report any warning seen at start to the team.",
+   "context": "Aide-mémoire, après la séance",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.phase.cartes": {
+   "text": "Cards",
+   "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
+   "status": "draft_translation",
+   "version": "0.8.0"
+  },
+  "memo.phase.echange": {
+   "text": "Open discussions",
+   "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
    "status": "draft_translation",
    "version": "0.8.0"
   }

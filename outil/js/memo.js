@@ -11,9 +11,8 @@ const keyRows = rows => el("table", { class: "keys" }, el("tbody", {}, ...rows.m
 async function boot() {
   await loadStrings(LANG); applyI18n();
   const outil = await (await fetch("config/outil.json", { cache: "no-cache" })).json();
-  const R = t("keyhelp.range"), DEL = t("key.del"), ENT = t("key.enter");
-  const tri = [[[R], "place"], [["S"], "second"], [["X"], "cycle"], [[DEL], "remove"], [["Q"], "question"], [["N"], "next"], [["Z"], "zoom"]];
-  const jug = [[["←", "→"], "shift"], [[R], "place"], [[ENT], "validate"], [["X"], "cycle"], [["D"], "dup"], [[DEL], "remove"], [["N"], "next"]];
+  const cartes = [[["1", "2", "3"], "rep"], [["R"], "relance"], [["P"], "probleme"], [["N"], "next"], [["Z"], "zoom"], [["M"], "repere"]];
+  const echange = [[["N"], "qnext"], [[t("key.shift"), "N"], "qprev"], [["M"], "repere"]];
   const inc = ["scene", "save", "crash", "tech"];
   root.append(
     el("header", {}, el("img", { class: "memo-logo", src: "assets/logo/scoville-deck_4_monochrome.svg", alt: t("brand.alt") }), el("div", {}, el("h1", {}, t("memo.title")), el("p", { class: "sub" }, t("memo.sub", { v: outil.tool_version }))),
@@ -24,7 +23,7 @@ async function boot() {
         el("h2", {}, t("memo.during")), list("ul", ["memo.during.1", "memo.during.2", "memo.during.3", "memo.during.4", "memo.during.5"]),
         el("h2", {}, t("memo.after")), list("ul", ["memo.after.1", "memo.after.2"])),
       el("section", {}, el("h2", {}, t("memo.keys")),
-        el("div", { class: "keycols" }, el("div", {}, el("h3", {}, t("memo.phase.tri")), keyRows(tri)), el("div", {}, el("h3", {}, t("memo.phase.jug")), keyRows(jug))),
+        el("div", { class: "keycols" }, el("div", {}, el("h3", {}, t("memo.phase.cartes")), keyRows(cartes)), el("div", {}, el("h3", {}, t("memo.phase.echange")), keyRows(echange))),
         el("h2", {}, t("memo.incidents")),
         el("table", { class: "inc" }, el("tbody", {}, ...inc.map(k => el("tr", {}, el("th", { scope: "row" }, t("memo.inc." + k)), el("td", {}, t("memo.inc." + k + ".do")))))))),
     el("footer", { class: "memo-foot" }, el("img", { class: "emblem", src: "assets/emblem_ue/EN_FundedbytheEU_RGB_POS.png", alt: t("credits.ue.alt") }), el("p", { lang: "en" }, t("credits.ue.decharge", { convention: (outil.credits || {}).convention }))));

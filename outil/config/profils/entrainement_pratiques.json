@@ -1,0 +1,73 @@
+{
+ "_meta": {
+  "note": "Profil de l'entraînement au protocole « FG pratiques » : mêmes modules, durées raccourcies, trois cartes. Généré par dev/entrainement_src.py. Ne sert pas aux focus groups réels."
+ },
+ "profil": {
+  "nom": "entrainement_pratiques",
+  "version": "0.1.0",
+  "statut": "draft"
+ },
+ "manifeste": "manifest/cartes_entrainement.json",
+ "ordre": {
+  "mode": "fixe",
+  "cartes": [
+   "c01",
+   "c10",
+   "c05"
+  ]
+ },
+ "tableau": {
+  "actif": true,
+  "style": "defaut",
+  "adaptations_max": 3,
+  "geste_ms": 80,
+  "panneau": "ouvert",
+  "pointeur": "survol"
+ },
+ "duree_seance_min": 25,
+ "plan_total_min": 21,
+ "total_work_min": 20,
+ "phases": [
+  {
+   "id": "accueil",
+   "module": "plain",
+   "planned_min": 1,
+   "consignes": "accueil_pratiques"
+  },
+  {
+   "id": "echange_manuels",
+   "module": "echange_libre",
+   "planned_min": 3,
+   "questions": "pratiques_echange_manuels"
+  },
+  {
+   "id": "cartes_1",
+   "module": "cartes",
+   "planned_min": 12,
+   "partie": 1,
+   "parties": 1,
+   "consignes": "cartes_pratiques"
+  },
+  {
+   "id": "pause1",
+   "module": "pause",
+   "planned_min": 1
+  },
+  {
+   "id": "manuel_ideal",
+   "module": "echange_libre",
+   "planned_min": 3,
+   "questions": "pratiques_manuel_ideal"
+  },
+  {
+   "id": "cloture",
+   "module": "plain",
+   "planned_min": 1
+  },
+  {
+   "id": "journal",
+   "module": "journal",
+   "planned_min": null
+  }
+ ]
+}

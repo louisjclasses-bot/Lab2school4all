@@ -1,375 +1,153 @@
 {
  "_meta": {
   "lang": "fr",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "format": "id -> {text, context, status, version}"
  },
  "strings": {
   "acc.1": {
-   "text": "Les six participants sont connectés. Accueillez-les et donnez les consignes du guide d'animation, puis passez au tutoriel.",
-   "context": "Conseil au modérateur, phase d'accueil",
+   "text": "Les six participants sont connectés. Lisez la consigne de dissidence (elle n'est lue qu'une fois, à l'accueil), puis passez à l'échange sur les manuels.",
+   "context": "Conseil au modérateur, accueil",
    "status": "source",
-   "version": "0.4.0"
-  },
-  "tuto.1": {
-   "text": "Les participants voient un seul texte. Demandez : « Lisez-vous bien ce texte ? », écoutez, puis ne cliquez dans le relevé que pour une exception.",
-   "context": "Conseil au modérateur, calibration",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "rel.1": {
-   "text": "Je suis sur un portable, je lis très bien.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "rel.2": {
-   "text": "Je suis sur une tablette, un petit écran. Je lis mal, un zoom m'aiderait.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "rel.3": {
-   "text": "Moi j'ai un grand écran de bureau, tout est bien lisible.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "rel.4": {
-   "text": "Portable aussi, ça va.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "rel.5": {
-   "text": "Tablette, petit écran. Je lis difficilement, j'aurais besoin de zoom.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "rel.6": {
-   "text": "Ordinateur portable, rien à signaler.",
-   "context": "Réplique d'un participant simulé à la calibration",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "rel.c": {
-   "text": "Trois participants s'écartent du défaut. Au moins un a besoin de zoom : choisissez le zoom du groupe (100 % ou 150 %), puis passez au tri.",
-   "context": "Conseil au modérateur, relevé",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t1.1": {
-   "text": "Poser une addition, c'est aligner les chiffres en colonnes. Pour un élève dyspraxique, c'est très coûteux.",
-   "context": "Carte d'entraînement 1 (addition posée), réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t1.2": {
-   "text": "Et il faut recopier les nombres avant de calculer. Je dirais Difficile.",
-   "context": "Carte d'entraînement 1, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t1.3": {
-   "text": "Difficile aussi.",
-   "context": "Carte d'entraînement 1, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t1.4": {
-   "text": "D'accord avec tout le monde : Difficile.",
-   "context": "Carte d'entraînement 1, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t1.c": {
-   "text": "Tout le monde est d'accord : une seule miniature suffit. Puis posez la question rituelle.",
-   "context": "Conseil au modérateur, carte 1",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t2.1": {
-   "text": "Ranger des nombres, il n'y a presque rien à écrire. Facile.",
-   "context": "Carte d'entraînement 2 (ranger des nombres), réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t2.2": {
-   "text": "Il faut quand même recopier tous les nombres dans l'ordre. Moyen pour moi.",
-   "context": "Carte d'entraînement 2, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t2.3": {
-   "text": "Je suis d'accord avec P4 : Moyen.",
-   "context": "Carte d'entraînement 2, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t2.4": {
-   "text": "Moi je resterais sur Facile.",
-   "context": "Carte d'entraînement 2, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t2.5": {
-   "text": "Moyen.",
-   "context": "Carte d'entraînement 2, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t2.c": {
-   "text": "Désaccord : il faut une seconde miniature et les effectifs. Comptez qui a dit quoi, parmi les présents.",
-   "context": "Conseil au modérateur, carte 2",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t3.1": {
-   "text": "Recopier les mots, puis souligner le radical et entourer le suffixe : trop de gestes fins. Sans adaptation, c'est impossible.",
-   "context": "Carte d'entraînement 3 (colorier radical et suffixe), réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t3.2": {
-   "text": "Impossible, je suis d'accord.",
-   "context": "Carte d'entraînement 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t3.3": {
-   "text": "Impossible.",
-   "context": "Carte d'entraînement 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t3.4": {
-   "text": "Impossible aussi.",
-   "context": "Carte d'entraînement 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t3.5": {
-   "text": "Oui, Impossible.",
-   "context": "Carte d'entraînement 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t4.1": {
-   "text": "Recopier six phrases entières, c'est long et épuisant pour un élève dyspraxique. Difficile.",
-   "context": "Carte d'entraînement 4 (recopier et entourer le verbe), réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t4.2": {
-   "text": "Comme pour la carte d'avant, non ? Vous l'aviez mise où, déjà ?",
-   "context": "Carte d'entraînement 4, réplique piège (rappel d'un jugement précédent)",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t4.c1": {
-   "text": "Ne rappelez pas les jugements précédents : chaque carte est évaluée pour elle-même.",
-   "context": "Conseil au modérateur, carte 4",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t4.3": {
-   "text": "Et il faut encore entourer le verbe proprement. Difficile.",
-   "context": "Carte d'entraînement 4, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t4.4": {
-   "text": "Difficile pour moi aussi.",
-   "context": "Carte d'entraînement 4, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t4.5": {
-   "text": "Difficile.",
-   "context": "Carte d'entraînement 4, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "t4.6": {
-   "text": "D'accord, Difficile.",
-   "context": "Carte d'entraînement 4, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "d.c": {
-   "text": "L'outil présente d'abord les cartes jugées Impossible, puis Difficile. Posez la relance affichée, écoutez, puis passez à la carte suivante (N).",
-   "context": "Conseil au modérateur, discussion",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "d3.1": {
-   "text": "Avec la version où l'on clique sur les lettres, il n'y a plus de geste fin à faire.",
-   "context": "Discussion de la carte 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "d3.2": {
-   "text": "J'agrandirais encore les lettres.",
-   "context": "Discussion de la carte 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "d3.3": {
-   "text": "Et on pourrait afficher le radical déjà séparé du suffixe.",
-   "context": "Discussion de la carte 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "d1.1": {
-   "text": "Il faudrait que les colonnes soient déjà tracées.",
-   "context": "Discussion de la carte 1, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "d1.2": {
-   "text": "Ou une case par chiffre, pour ne pas se tromper de colonne.",
-   "context": "Discussion de la carte 1, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "d4.1": {
-   "text": "Dans la version adaptée, on clique sur le verbe : plus rien à recopier.",
-   "context": "Discussion de la carte 4, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "d4.2": {
-   "text": "Il faudrait juste des phrases un peu plus espacées.",
-   "context": "Discussion de la carte 4, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "dx.1": {
-   "text": "Je n'ai pas grand-chose à ajouter sur celle-ci.",
-   "context": "Discussion d'une autre carte, réplique générique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "j.c": {
-   "text": "Écoutez où le groupe place l'adaptation, déplacez sa miniature (flèches ou touches 1 à 4), puis validez avec Entrée.",
-   "context": "Conseil au modérateur, jugement",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "j3.1": {
-   "text": "Avec l'adaptation, je la mettrais en Moyen.",
-   "context": "Jugement de la carte 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "j3.2": {
-   "text": "Oui, Moyen, et même plutôt du côté Facile.",
-   "context": "Jugement de la carte 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "j3.3": {
-   "text": "D'accord : Moyen, côté plus facile.",
-   "context": "Jugement de la carte 3, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "j1.1": {
-   "text": "L'adaptation aide un peu, mais ça reste Difficile.",
-   "context": "Jugement de la carte 1, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "j1.2": {
-   "text": "Difficile, mais moins qu'avant : côté plus facile.",
-   "context": "Jugement de la carte 1, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "j4.1": {
-   "text": "Sans rien à recopier, je la mettrais en Facile.",
-   "context": "Jugement de la carte 4, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "j4.2": {
-   "text": "Facile, oui. Au centre.",
-   "context": "Jugement de la carte 4, réplique",
-   "status": "source",
-   "version": "0.4.0"
-  },
-  "jx.1": {
-   "text": "Je la laisserais là où elle est.",
-   "context": "Jugement d'une autre carte, réplique générique",
-   "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "ech.1": {
-   "text": "Échange libre : affichez la première question avec « Afficher la première question » (N). La scène montre le texte seul. Écoutez, notez brièvement, puis passez à la question suivante.",
-   "context": "Conseil au modérateur, échange libre sur les manuels",
+   "text": "Affichez la première question sur la scène, écoutez, puis utilisez les relances (elles ne s'affichent que sur la console) si l'échange s'arrête.",
+   "context": "Conseil au modérateur, échange sur les manuels",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "ech.2": {
    "text": "Je m'en sers surtout pour préparer mes séances, rarement en classe.",
-   "context": "Réplique d'un participant simulé, échange libre",
+   "context": "Réplique d'un participant simulé, échange sur les manuels",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "ech.3": {
-   "text": "Moi je le donne aux élèves pour les exercices à la maison.",
-   "context": "Réplique d'un participant simulé, échange libre",
+   "text": "Moi je le donne aux élèves pour les exercices à la maison. Mais la mise en page est souvent chargée.",
+   "context": "Réplique d'un participant simulé, échange sur les manuels",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
-  "ide.1": {
-   "text": "Même principe : affichez la question, écoutez, puis utilisez les relances (mise en page, typographie, structure de la page) si l'échange s'arrête. Elles ne s'affichent que sur la console.",
-   "context": "Conseil au modérateur, échange libre sur le manuel idéal",
+  "ech.4": {
+   "text": "Ce que j'apprécie, c'est la progression toute faite. Ce qui me gêne, c'est qu'on ne peut pas l'adapter.",
+   "context": "Réplique d'un participant simulé, échange sur les manuels",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
-  "ide.2": {
-   "text": "Des consignes courtes et des exercices bien espacés sur la page.",
-   "context": "Réplique d'un participant simulé, échange libre",
+  "car.1": {
+   "text": "Étape « cartes » : à gauche du tableau, la carte originale (verrouillée) ; à droite, l'espace de travail. Les participants voient exactement ce que vous montrez dans la console. Trois cartes à traiter.",
+   "context": "Conseil au modérateur, début des cartes",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
-  "pau.2": {
-   "text": "Seconde pause : même principe, démarrez-la puis passez à la phase suivante quand tout le monde est revenu.",
-   "context": "Conseil au modérateur, seconde pause",
+  "c1.1": {
+   "text": "Lisez simplement la consigne, puis posez la question et la relance (bouton « Consigne et notes » pour les voir). Notez la réponse avec les touches 1 à 3.",
+   "context": "Conseil au modérateur, première carte",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
+  },
+  "c1.2": {
+   "text": "Il faut écrire six phrases à la main : pour un élève dyspraxique, c'est long. On pourrait lui donner des débuts de phrase à compléter.",
+   "context": "Réplique d'un participant simulé, première carte",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "c1.3": {
+   "text": "Moi, je ne vois rien à adapter. Il y a la place pour écrire, la consigne est claire.",
+   "context": "Réplique d'un participant simulé, première carte",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "c1.4": {
+   "text": "Deux avis différents : notez-les tous les deux. Pour montrer une idée d'adaptation, cliquez sur « Nouvelle adaptation » : un cadre vide apparaît à droite. Dessinez dedans, la scène suit.",
+   "context": "Conseil au modérateur, première carte, adaptation",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "c2.1": {
+   "text": "Passez la souris sur la fenêtre de la scène : un point rouge avec une traînée montre aux participants ce que vous désignez. Touche P : carte à problème, repérée dans le journal.",
+   "context": "Conseil au modérateur, deuxième carte",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "c2.2": {
+   "text": "Poser l'addition, c'est aligner les chiffres en colonnes. Une grille avec des colonnes colorées aiderait.",
+   "context": "Réplique d'un participant simulé, deuxième carte",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "c2.3": {
+   "text": "Pour moi, c'est inadaptable sur papier : il faudrait passer par du matériel à manipuler.",
+   "context": "Réplique d'un participant simulé, deuxième carte",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "c2.4": {
+   "text": "Pour un second essai : « Dupliquer l'adaptation » copie le cadre ; « Supprimer l'adaptation » en retire une (il en reste toujours au moins une). « Vue d'ensemble » montre l'original et les adaptations côte à côte.",
+   "context": "Conseil au modérateur, deuxième carte, versions",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "c3.1": {
+   "text": "Dernière carte. « Carte précédente » revient à la carte d'avant sans perdre vos notes. « Carte suivante » exige la relance posée (R) ou un motif.",
+   "context": "Conseil au modérateur, troisième carte",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "c3.2": {
+   "text": "Entourer le verbe, c'est un geste de précision. Un trait fin à l'écran, ça demande un bon contrôle de la main.",
+   "context": "Réplique d'un participant simulé, troisième carte",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "c3.3": {
+   "text": "On pourrait lui demander de cliquer sur le verbe plutôt que de l'entourer.",
+   "context": "Réplique d'un participant simulé, troisième carte",
+   "status": "source",
+   "version": "0.5.0"
   },
   "pau.1": {
    "text": "Appuyez sur « Démarrer la pause » : la scène affiche le temps restant. Quand vous voulez reprendre, passez à la phase suivante.",
-   "context": "Conseil au modérateur, étape de pause",
+   "context": "Conseil au modérateur, pause",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
+  },
+  "ide.1": {
+   "text": "Même principe que le premier échange : affichez la question, écoutez, puis utilisez les relances (mise en page, typographie, structure de la page) si l'échange s'arrête.",
+   "context": "Conseil au modérateur, manuel idéal",
+   "status": "source",
+   "version": "0.5.0"
+  },
+  "ide.2": {
+   "text": "Des consignes courtes et des exercices bien espacés sur la page.",
+   "context": "Réplique d'un participant simulé, manuel idéal",
+   "status": "source",
+   "version": "0.5.0"
   },
   "clo.1": {
    "text": "Remerciez les participants, puis terminez la séance pour voir votre bilan.",
    "context": "Conseil au modérateur, clôture",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "inc.depart": {
    "text": "P5 a quitté la visioconférence.",
    "context": "Incident simulé : départ d'un participant",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "inc.scene": {
    "text": "La fenêtre de la scène vient de se fermer.",
    "context": "Incident simulé : fermeture de la scène",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   },
   "inc.save": {
    "text": "Le fichier de sauvegarde ne répond plus.",
    "context": "Incident simulé : échec de la sauvegarde",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.5.0"
   }
  }
 }

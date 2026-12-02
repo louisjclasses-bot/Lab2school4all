@@ -1,9 +1,9 @@
 // Scoville Deck (SD). Conçu par Jeremy Louis, développé avec Claude (Anthropic). Tous droits réservés. Licence à définir.
 // Mode entraînement : participants simulés (répliques écrites, lecture vocale facultative), incidents provoqués, bilan.
 // Scénario : data/entrainement/scenario.json ; textes : i18n/entrainement-<langue>.json (procédure TRAPD).
-import { el, CASES } from "./util.js";
+import { el } from "./util.js";
 import { t } from "./i18n.js";
-import { currentPhase, phaseCardId, placedTokens, RELEVE_DEFAUT, groupZoom } from "./state.js";
+import { currentPhase, phaseCardId } from "./state.js";
 
 export async function loadScenario(lang) {
   const get = async p => (await fetch(new URL("../" + p, import.meta.url), { cache: "no-cache" })).json();
@@ -93,11 +93,6 @@ export class Trainer {
     const after = (iso, pred) => ev.find(e => e.t >= iso && pred(e));
     const secs = (a, b) => Math.max(0, Math.round((Date.parse(b) - Date.parse(a)) / 1000));
     const name = id => this.label(id);
-    // calibration : exceptions du relevé et zoom du groupe
-    const participants = Object.keys(s.releve);
-    const nRel = participants.filter(p => Object.keys(RELEVE_DEFAUT).every(k => s.releve[p][k].valeur === ((X.releve[p] || {})[k] ?? RELEVE_DEFAUT[k]))).length;
-    out.push({ ok: nRel === participants.length, text: t("train.b.releve", { n: nRel, total: participants.length }), tip: t("train.tip.releve") });
-    out.push({ ok: groupZoom(s) === X.zoom_groupe, text: t("train.b.zoomg", { n: groupZoom(s) }), tip: t("train.tip.zoomg") });
     // étape de pause (si la configuration en contient une)
     if (s.phases.some(p => p.module === "pause")) {
       const ok = ev.some(e => e.type === "etape_pause_debut");
@@ -106,24 +101,18 @@ export class Trainer {
     // échanges libres : au moins une question affichée sur la scène dans chaque étape
     const ech = Object.entries(s.echanges || {});
     if (ech.length) { const n = ech.filter(([, x]) => x.affichages.length).length; out.push({ ok: n === ech.length, text: t("train.b.echange", { n, total: ech.length }), tip: n === ech.length ? null : t("train.tip.echange") }); }
-    // question rituelle
-    const tri = s.seq.tri, posed = tri.filter(id => s.cards[id].question.statut === "posee").length;
-    out.push({ ok: posed === tri.length, text: t("train.b.question", { n: posed, total: tri.length }), tip: t("train.tip.question") });
-    // fidélité des placements
-    const bad = [];
-    for (const [id, e] of Object.entries(X.tri)) {
-      if (!s.cards[id]) continue;
-      const got = placedTokens(s.cards[id]).map(x => x.case).sort(), exp = [...e.cases].sort();
-      if (got.join() !== exp.join()) bad.push(t("train.b.mismatch", { card: name(id), got: got.map(c => t("case." + c)).join(" + ") || t("tri.unplaced"), exp: exp.map(c => t("case." + c)).join(" + ") }));
-    }
-    const nTri = Object.keys(X.tri).length;
-    out.push({ ok: !bad.length, text: t("train.b.placements", { n: nTri - bad.length, total: nTri }), tip: bad.join(" ") || null });
-    // effectifs du désaccord
-    for (const [id, e] of Object.entries(X.tri)) {
-      if (!e.counts || !s.cards[id]) continue;
-      const c = s.cards[id].counts, exp = { facile: 0, moyen: 0, difficile: 0, impossible: 0, abstention: 0, ...e.counts };
-      const ok = !!c && Object.keys(exp).every(k => (c[k] || 0) === exp[k]);
-      out.push({ ok, text: t(ok ? "train.b.counts.ok" : c ? "train.b.counts.diff" : "train.b.counts.none", { card: name(id) }), tip: ok ? null : t("train.tip.counts", { exp: CASES.filter(k => exp[k]).map(k => t("case." + k) + " " + exp[k]).join(", ") }) });
+    // étape « cartes » : réponses notées, relance posée (ou passée avec motif), adaptation dessinée, carte à problème, retour en arrière
+    const cartes = s.phases.filter(p => p.module === "cartes").flatMap(p => s.seq[p.id] || []), pr = id => (s.cards[id] && s.cards[id].pratique) || null;
+    if (cartes.length) {
+      const rep = cartes.filter(id => pr(id) && pr(id).reponses.length).length, rel = cartes.filter(id => pr(id) && (pr(id).relances.length || pr(id).relance_passee)).length;
+      out.push({ ok: rep === cartes.length, text: t("train.b.cartes.rep", { n: rep, total: cartes.length }), tip: rep === cartes.length ? null : t("train.tip.cartes.rep") });
+      out.push({ ok: rel === cartes.length, text: t("train.b.cartes.relance", { n: rel, total: cartes.length }), tip: rel === cartes.length ? null : t("train.tip.cartes.relance") });
+      const b = this.hooks.board ? this.hooks.board() : { adaptations: 0, dessins: 0 }, okA = b.adaptations > 0 && b.dessins > 0;
+      out.push({ ok: okA, text: t(okA ? "train.b.adapt.ok" : "train.b.adapt.ko", { n: b.adaptations }), tip: okA ? null : t("train.tip.adapt") });
+      const pb = cartes.filter(id => pr(id) && pr(id).probleme).length;
+      out.push({ ok: pb > 0, text: t(pb ? "train.b.probleme.ok" : "train.b.probleme.ko", { n: pb }), tip: pb ? null : t("train.tip.probleme") });
+      const rt = ev.filter(e => e.type === "carte_retour").length;
+      out.push({ ok: rt > 0, text: t(rt ? "train.b.retour.ok" : "train.b.retour.ko"), tip: rt ? null : t("train.tip.retour") });
     }
     // incidents
     const inc = id => this.sc.incidents.find(x => x.id === id);
@@ -143,15 +132,6 @@ export class Trainer {
       const e = after(sv.t, x => x.type === "sauvegarde_choisie");
       out.push({ ok: !!e, text: e ? t("train.b.save.ok", { s: secs(sv.t, e.t) }) : t("train.b.save.ko"), tip: e ? null : t("train.tip.save") });
     }
-    // jugement des adaptations
-    const jb = [];
-    let nJ = 0;
-    for (const [id, e] of Object.entries(X.jugement)) {
-      if (!s.adapt[id]) continue; nJ++;
-      const ad = s.adapt[id].tokens.filter(x => x.kind === "adapted" && x.validated);
-      if (!ad.some(x => x.case === e.case)) jb.push(t("train.b.mismatch", { card: name(id), got: ad.map(x => t("case." + x.case)).join(" + ") || t("tri.unplaced"), exp: t("case." + e.case) + " " + t("juge.zone." + e.zone) }));
-    }
-    if (nJ) out.push({ ok: !jb.length, text: t("train.b.jugement", { n: nJ - jb.length, total: nJ }), tip: jb.join(" ") || null });
     // temps (information)
     const over = ev.filter(e => e.type === "phase_fin" && e.data.depassement_ms > 0).map(e => t("phase." + e.data.phase) + " + " + Math.round(e.data.depassement_ms / 1000) + " s");
     out.push({ ok: null, text: over.length ? t("train.b.time.over", { list: over.join(", ") }) : t("train.b.time.ok") });

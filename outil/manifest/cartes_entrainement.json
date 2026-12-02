@@ -1,0 +1,63 @@
+{
+ "manifest_version": 1,
+ "jeu": "entrainement",
+ "note": "Jeu de l'entraînement au protocole « FG pratiques » : trois cartes du jeu « pratiques », mêmes images (dossier cartes_fg/). Généré par dev/entrainement_src.py.",
+ "base": {
+  "dev": "/outil/cartes_fg/",
+  "prod": "https://louisjclasses-bot.github.io/Lab2school4all/cartes_fg/"
+ },
+ "descriptions": false,
+ "cards": [
+  {
+   "id": "c01",
+   "numero": 1,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 1"
+   },
+   "consigne_debut": "Complète la phrase avec un groupe nominal sujet.",
+   "fr": {
+    "png": "FR/FR_01.png"
+   },
+   "en": {
+    "png": "FR/FR_01.png"
+   }
+  },
+  {
+   "id": "c10",
+   "numero": 10,
+   "actif": true,
+   "domaine": "maths",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 10"
+   },
+   "consigne_debut": "Pose et effectue l'addition.",
+   "fr": {
+    "png": "FR/FR_10.png"
+   },
+   "en": {
+    "png": "FR/FR_10.png"
+   }
+  },
+  {
+   "id": "c05",
+   "numero": 5,
+   "actif": true,
+   "domaine": "langue",
+   "type_exercice": null,
+   "libelle": {
+    "fr": "Carte 5"
+   },
+   "consigne_debut": "Recopie les phrases et entoure le verbe.",
+   "fr": {
+    "png": "FR/FR_05.png"
+   },
+   "en": {
+    "png": "FR/FR_05.png"
+   }
+  }
+ ]
+}
