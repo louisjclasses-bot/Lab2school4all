@@ -49,7 +49,7 @@ export class TableauConsole {
     await new Promise(res => {
       this.root = EX.createRoot(this.host); this.root.render(h(EX.Excalidraw, {
         excalidrawAPI: a => { this.API = a; window.__tableauReady = performance.now(); res(); },
-        initialData, langCode: "fr-FR", theme: "light", onChange: (els, app) => this._onChange(els, app), onPointerUpdate: p => this._pointer(p && p.pointer),
+        initialData, langCode: "fr-FR", theme: "light", onChange: (els, app) => this._onChange(els, app),
         UIOptions: { canvasActions: { loadScene: false, saveToActiveFile: false, export: false, saveAsImage: false, clearCanvas: false, changeViewBackgroundColor: false, toggleTheme: false }, tools: { image: false } },
         gridModeEnabled: false, autoFocus: false }));
     });
@@ -163,16 +163,9 @@ export class TableauConsole {
     if (this.cur.card !== cardId) this.goto(cardId, "O"); else if (!this.curFrame()) this.goto(cardId, "O");
   }
   version(v) { const c = this.curCard(); if (c && this.frameFor(c, v)) this.goto(c.id, v); }
-  // Pointeur du modérateur : la position de la souris au-dessus du dessin (en coordonnées de la scène) est envoyée à la scène, qui y pose un point rouge. Rien n'est journalisé (geste sans trace).
-  setPointeur(on) { this.pointeur = !!on; if (!on) this._ptrSend({ off: true }); }
-  _pointer(pt) {
-    if (!this.pointeur || !pt) return;
-    this._ptrLast = { x: pt.x, y: pt.y };
-    if (this._ptrRaf) return;
-    this._ptrRaf = requestAnimationFrame(() => { this._ptrRaf = 0; if (this._ptrLast && this.pointeur) this._ptrSend(this._ptrLast); });
-  }
-  _ptrSend(p) { try { this.send({ k: "tbl", t: "ptr", ...p }); } catch (e) { /* liaison absente */ } }
-  _sendNav() { const f = this.curFrame(); this.send({ k: "tbl", t: "nav", carte: this.cur.card, version: this.cur.version, frameId: f ? f.id : null }); }
+  // Pointeur : c'est la scène qui le dessine, quand la souris du modérateur passe sur sa propre fenêtre (partagée avec les participants). La console ne fait que l'autoriser ou l'interdire.
+  setPointeur(on) { this.pointeur = !!on; try { this.send({ k: "tbl", t: "ptr_on", on: this.pointeur }); } catch (e) { /* liaison absente */ } }
+  _sendNav() { const f = this.curFrame(); this.send({ k: "tbl", t: "nav", carte: this.cur.card, version: this.cur.version, frameId: f ? f.id : null, pointeur: this.pointeur }); }
   // ---------- Synchronisation vers la scène ----------
   _pushSync(full) {
     const els = this.all(), changed = [];
@@ -205,7 +198,6 @@ export class TableauConsole {
     this.host.addEventListener("pointerleave", e => { if (!I.down && !saisie() && this.host.contains(document.activeElement) && e.buttons === 0) document.activeElement.blur(); });
     const up = () => { if (!I.down) return; I.down = false; I.tUp = performance.now(); this._armFlush(); };
     on("pointerup", up); on("pointercancel", up);
-    this.host.addEventListener("pointerleave", () => { this._ptrLast = null; this._ptrSend({ off: true }); });
     on("keydown", e => {
       if (!inHost(e)) return;
       const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;

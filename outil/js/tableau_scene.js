@@ -23,6 +23,8 @@ export class TableauScene {
           handleKeyboardGlobally: false, gridModeEnabled: false }));
       });
       if (this.pendingFiles.length) { this.API.addFiles(this.pendingFiles); this.pendingFiles = []; this.bump++; }
+      this.host.addEventListener("pointermove", e => { if (!this.ptrOn || !this.API) return; const a = this.API.getAppState(), z = a.zoom.value; this._ptr({ x: (e.clientX - (a.offsetLeft || 0)) / z - a.scrollX, y: (e.clientY - (a.offsetTop || 0)) / z - a.scrollY }); });
+      document.addEventListener("pointerleave", () => this._ptr({ off: true })); this.host.addEventListener("pointerleave", () => this._ptr({ off: true }));
       this._render(); this.onReady();
     })();
     return this.loading;
@@ -63,11 +65,11 @@ export class TableauScene {
       this.order = m.order; for (const id of [...this.map.keys()]) if (!this.order.includes(id)) this.map.delete(id);
       this._render();
       if (m.files && m.files.length) this._ingest(m.files);
-    } else if (m.t === "nav") { this.carte = m.carte; this.frameId = m.frameId; this._render(); this.fit(); this._ptr({ off: true }); }
+    } else if (m.t === "nav") { this.carte = m.carte; this.frameId = m.frameId; this._render(); this.fit(); this._ptr({ off: true }); this.ptrOn = !!m.pointeur; }
     else if (m.t === "vue") { this.vue = { x: m.x, y: m.y, w: m.w, h: m.h }; this.fit(); const k = this._visible().map(e => e.id).join(); if (k !== this.visKey) this._render(); }
-    else if (m.t === "ptr") this._ptr(m);
+    else if (m.t === "ptr_on") { this.ptrOn = !!m.on; if (!this.ptrOn) this._ptr({ off: true }); }
   }
-  // Pointeur du modérateur : un point rouge à la position de sa souris (coordonnées de la scène, converties avec la vue de cette fenêtre), avec une traînée qui s'efface
+  // Pointeur du modérateur : quand sa souris passe sur cette fenêtre (celle que voient les participants), un point rouge la suit, avec une traînée qui s'efface
   // en une seconde environ, comme le laser d'Excalidraw. La traînée reste accrochée au dessin si la vue change.
   _ptr(m) {
     if (!this.API) return;

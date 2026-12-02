@@ -4622,12 +4622,12 @@
   },
   "tableau.pointeur": {
    "text": "Pointer",
-   "context": "Tableau : bouton qui montre ou cache, sur la scène, le point qui suit la souris du modérateur",
+   "context": "Tableau : bouton qui autorise ou coupe le point rouge sur la scène quand la souris du modérateur y passe",
    "status": "draft_translation",
    "version": "0.8.0"
   },
   "tableau.pointeur.info": {
-   "text": "Shows participants, on the stage, where your mouse is over the drawing",
+   "text": "Shows participants a red dot when your mouse moves over the stage window",
    "context": "Tableau : info-bulle du bouton Pointeur",
    "status": "draft_translation",
    "version": "0.8.0"
