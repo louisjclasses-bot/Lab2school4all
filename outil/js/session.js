@@ -11,6 +11,7 @@ const OK = { ok: true };
 const KO = raison => ({ ok: false, raison });
 const NEXT_REASON_SKIP_MOTIFS = ["temps", "incident", "autre"];
 
+export const ETIQUETTES_REPERE = ["nom_cite", "desaccord", "orientation", "fatigue"];          // repères étiquetés (0.9.0)
 export class Session {
   constructor({ header, cfg, order, participants, events = [], clock = () => Date.now(), validator = null }) {
     this.header = header; this.cfg = cfg; this.order = order; this.participants = participants;
@@ -47,7 +48,10 @@ export class Session {
     return OK;
   }
   setBackup(mode, fichier = null) { this.dispatch("sauvegarde_choisie", { mode, fichier }); return OK; }
+  // Avant le Go (0.9.0) : « Enregistrement de la visio lancé » pose la marque de synchronisation (console seulement, rien sur la scène) ;
+  // l'audio local de secours est déclaré lancé, ou absent (choix explicite). Un nouveau clic remplace la valeur (le dernier événement fait foi).
   syncAudio() { this.dispatch("sync_audio"); return OK; }
+  audioLocal(etat) { if (etat !== "lance" && etat !== "absent") return KO("valeur_inconnue"); this.dispatch("audio_local", { etat }); return OK; }
   // Étape 0 : résultat des vérifications de démarrage, enregistré au Go (resultats : [{id, statut}]), avec résolution, ratio de pixels et échelle de l'interface.
   recordStartup(data) { this.dispatch("verifications_demarrage", data); return OK; }
   sceneOpened(data) { this.dispatch("scene_ouverte", data); return OK; }
@@ -92,6 +96,12 @@ export class Session {
     const s = this.s; if (s.status !== "running" && s.status !== "paused") return KO("pas_en_cours");
     const id = "R" + (s.reperes.length + 1), t = (texte || "").trim();
     this.dispatch("repere", { id, carte: this.curCard(), texte: t || null }); return { ok: true, id };
+  }
+  // Étiquette d'un repère (0.9.0) : un clic la pose, un second la retire. Liste fermée, pour que le journal du modérateur puisse s'en servir.
+  repereEtiquette(id, etiquette) {
+    const r = this.s.reperes.find(x => x.id === id); if (!r) return KO("repere_inconnu");
+    if (!ETIQUETTES_REPERE.includes(etiquette)) return KO("valeur_inconnue");
+    this.dispatch("repere_etiquette", { id, etiquette, actif: !(r.etiquettes || []).includes(etiquette) }); return OK;
   }
   repereNote(id, texte) {
     texte = (texte || "").trim(); if (!texte) return KO("note_vide");
@@ -236,12 +246,25 @@ export class Session {
   hasJournal() { return this.journalPhaseIdx() >= 0 && !!this.journalDef(); }
   inJournal() { const p = this.curPhase(); return !!p && p.module === "journal"; }
   // Ouvre le journal : seulement une fois la séance terminée. La scène est alors fermée par la console.
-  openJournal() {
+  openJournal(propositions = []) {
     const s = this.s, i = this.journalPhaseIdx();
     if (s.status !== "ended") return KO("journal_apres_fin");
     if (!this.hasJournal()) return KO("pas_de_journal");
     if (s.phases[i].started) return OK;
-    this.dispatch("phase_debut", { phase: s.phases[i].id, module: "journal", rang: i, prevue_min: null }); return OK;
+    this.dispatch("phase_debut", { phase: s.phases[i].id, module: "journal", rang: i, prevue_min: null });
+    // 0.9.0 : propositions calculées par la console (journal_logic.propositions), une seule fois, à la première ouverture
+    const def = this.journalDef();
+    for (const p of propositions) if (champParId(def, p.champ) && !estVide(p.valeur)) this.dispatch("journal_propose", { champ: p.champ, valeur: p.valeur, source: p.source || null });
+    return OK;
+  }
+  // Confirmer une valeur proposée par SD sans la changer (bouton « ✓ ») : elle devient celle du modérateur.
+  confirmJournal(champ) {
+    if (!this.inJournal()) return KO("pas_de_journal");
+    if ((this.s.journal.origine || {})[champ] !== "sd") return OK;
+    const v = this.s.journal.valeurs[champ];
+    if (this.s.journal.cloture) this.dispatch("journal_modifie", { champ, valeur: v ?? null, avant: v ?? null });
+    else this.dispatch("journal_champ", { champ, valeur: v ?? null });
+    return OK;
   }
   // Un champ du journal change. Avant la clôture : « journal_champ » (brouillon). Après : « journal_modifie », horodaté, avec l'ancienne valeur.
   // Les identifiants « <champ>.rien » portent la case « Rien à signaler » (booléen).
@@ -251,12 +274,12 @@ export class Session {
     if (!def || !champParId(def, base)) return KO("champ_inconnu");
     if (champ !== base && !champParId(def, base).rien) return KO("champ_inconnu");
     const avant = this.s.journal.valeurs[champ];
-    if (JSON.stringify(avant ?? null) === JSON.stringify(valeur ?? null) || (estVide(avant) && estVide(valeur))) return OK;
+    if (JSON.stringify(avant ?? null) === JSON.stringify(valeur ?? null) || (estVide(avant) && estVide(valeur))) return (this.s.journal.origine || {})[champ] === "sd" ? this.confirmJournal(champ) : OK;          // même valeur : confirme une proposition, sinon rien
     if (this.s.journal.cloture) this.dispatch("journal_modifie", { champ, valeur: valeur ?? null, avant: avant ?? null });
     else this.dispatch("journal_champ", { champ, valeur: valeur ?? null });
     return OK;
   }
-  journalMissing() { return champsManquants(this.journalDef(), this.s.journal.valeurs); }
+  journalMissing() { return champsManquants(this.journalDef(), this.s.journal.valeurs, this.s.journal.origine || {}); }
   // Clôture : possible quand les champs obligatoires sont remplis ; peut être répétée (le journal reste modifiable).
   closeJournal() {
     if (!this.inJournal()) return KO("pas_de_journal");

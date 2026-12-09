@@ -44,7 +44,7 @@ export function initState(cfg, order, participants = PARTICIPANTS_DEFAUT) {
     adapt: {},
     zoom: { niveau: 100, region: 4, since: null, card: null },
     releve, zoom_groupe: { niveau: 100, par_defaut: true },
-    notes: [], incidents: [], sync: { audio: null }, scene: { liaison: null },
+    notes: [], incidents: [], sync: { audio: null, local: null }, scene: { liaison: null },
     // Repères horodatés posés par le modérateur (console seulement, jamais sur la scène) : { id, t, el, phase, carte, texte, note_t }.
     reperes: [],
     // Effectif, dérivé des événements « presents » : effectif au Go, minimum atteint après le Go (et heure), effectif à la fin, mouvements horodatés.
@@ -57,7 +57,7 @@ export function initState(cfg, order, participants = PARTICIPANTS_DEFAUT) {
     consignes_lues: [],
     tableau: { points: [] },
     // Journal du modérateur (étape 10, après la séance) : valeurs saisies par champ (voir js/journal_logic.js), heures de saisie, modifications après clôture, clôtures et exports.
-    journal: { valeurs: {}, maj: {}, ouvert: null, cloture: null, clotures: [], modifs: [], exports: [] },
+    journal: { valeurs: {}, maj: {}, ouvert: null, cloture: null, clotures: [], modifs: [], exports: [], origine: {}, propositions: [] },          // origine (0.9.0) : « sd » (proposé, non confirmé) ou « moderateur »
     // Démarrage (étape 0) : résultat des vérifications au Go, résolution, ratio de pixels, échelle de l'interface, heure d'ouverture de la scène.
     demarrage: { verifications: null, fenetre: null, ratio: null, echelle: null, scene_ouverte: null, scene_ouvertures: 0 },
     resumes: 0, lastN: 0,
@@ -149,6 +149,7 @@ export function reduce(s, ev) {
     case "sauvegarde_echec": case "sauvegarde_retablie": break;
     case "scene_liaison": s.scene.liaison = { connectee: d.connectee, cartes_identiques: d.cartes_identiques }; break;
     case "sync_audio": s.sync.audio = ms; break;
+    case "audio_local": s.sync.local = { etat: d.etat, ms }; break;          // audio local de secours : « lance » ou « absent » (0.9.0)
     case "obs_choix": case "obs_debut": case "obs_fichier": case "obs_fin": case "obs_incident": reduceObs(s, ev); break;
     case "scene_ouverte": s.demarrage.scene_ouvertures++; if (!s.demarrage.scene_ouverte) s.demarrage.scene_ouverte = ev.t; break;
     case "verifications_demarrage": s.demarrage.verifications = d.resultats.map(r => ({ ...r })); s.demarrage.fenetre = { largeur: d.largeur, hauteur: d.hauteur }; s.demarrage.ratio = d.ratio; s.demarrage.echelle = d.echelle ?? null; break;
@@ -174,11 +175,15 @@ export function reduce(s, ev) {
     case "incident_debut": s.incidents.push({ id: d.id, t: ev.t, type: d.type, phase: ev.phase, carte: d.carte ?? null, fin: null, duree_ms: null, ancien: false }); break;
     case "incident_type": { const i = s.incidents.find(x => x.id === d.id); if (i) i.type = d.type; break; }
     case "incident_fin": { const i = s.incidents.find(x => x.id === d.id); if (i) { i.fin = ev.t; i.duree_ms = d.duree_ms; } break; }
-    case "repere": s.reperes.push({ id: d.id, t: ev.t, el: ev.el, phase: ev.phase, carte: d.carte ?? null, texte: d.texte ?? null, note_t: null }); break;
+    case "repere": s.reperes.push({ id: d.id, t: ev.t, el: ev.el, phase: ev.phase, carte: d.carte ?? null, texte: d.texte ?? null, note_t: null, etiquettes: [] }); break;
+    // 0.9.0 : étiquette d'un repère (nom_cite, desaccord, orientation, fatigue), posée ou retirée ; elles pré-remplissent le journal du modérateur
+    case "repere_etiquette": { const r = s.reperes.find(x => x.id === d.id); if (r) { r.etiquettes = (r.etiquettes || []).filter(e => e !== d.etiquette); if (d.actif) r.etiquettes.push(d.etiquette); } break; }
     case "repere_note": { const r = s.reperes.find(x => x.id === d.id); if (r) { r.texte = d.texte; r.note_t = ev.t; } break; }
     // Journal du modérateur : « journal_champ » avant la clôture (brouillon enregistré au fil de la saisie), « journal_modifie » après (modification horodatée avec l'ancienne valeur), « journal_cloture » à chaque clôture.
-    case "journal_champ": s.journal.valeurs[d.champ] = d.valeur; s.journal.maj[d.champ] = ev.t; break;
-    case "journal_modifie": s.journal.modifs.push({ t: ev.t, champ: d.champ, avant: d.avant ?? null, valeur: d.valeur ?? null }); s.journal.valeurs[d.champ] = d.valeur; s.journal.maj[d.champ] = ev.t; break;
+    case "journal_champ": s.journal.valeurs[d.champ] = d.valeur; s.journal.maj[d.champ] = ev.t; if (s.journal.origine) s.journal.origine[d.champ] = "moderateur"; break;
+    case "journal_modifie": s.journal.modifs.push({ t: ev.t, champ: d.champ, avant: d.avant ?? null, valeur: d.valeur ?? null }); s.journal.valeurs[d.champ] = d.valeur; s.journal.maj[d.champ] = ev.t; if (s.journal.origine) s.journal.origine[d.champ] = "moderateur"; break;
+    // 0.9.0 : valeur proposée par SD à l'ouverture du journal (déduite de la séance), à confirmer ou corriger par le modérateur
+    case "journal_propose": s.journal.valeurs[d.champ] = d.valeur; s.journal.maj[d.champ] = ev.t; s.journal.origine[d.champ] = "sd"; s.journal.propositions.push({ t: ev.t, champ: d.champ, valeur: d.valeur, source: d.source }); break;
     case "journal_cloture": s.journal.cloture = { t: ev.t, n_champs: d.n_champs }; s.journal.clotures.push({ t: ev.t, n_champs: d.n_champs }); break;
     case "journal_exporte": s.journal.exports.push({ t: ev.t, formats: [...d.formats] }); break;
     case "note": {

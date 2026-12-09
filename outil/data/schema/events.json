@@ -1,5 +1,5 @@
 {
- "dictionary_version": 10,
+ "dictionary_version": 11,
  "note": "Dictionnaire des événements du journal. Une entrée par type : module, version du schéma, champs (type ; '?' = facultatif ou nul). Source de vérité pour les contrôles de l'export (tests) et pour TRAPD/analyse.",
  "types": {
   "session_creee": {
@@ -52,6 +52,13 @@
    "module": "session",
    "version": 1,
    "fields": {}
+  },
+  "audio_local": {
+   "module": "session",
+   "version": 1,
+   "fields": {
+    "etat": "string"
+   }
   },
   "go": {
    "module": "session",
@@ -144,6 +151,15 @@
    "fields": {
     "id": "string",
     "texte": "string"
+   }
+  },
+  "repere_etiquette": {
+   "module": "repere",
+   "version": 1,
+   "fields": {
+    "id": "string",
+    "etiquette": "string",
+    "actif": "boolean"
    }
   },
   "note": {
@@ -439,6 +455,15 @@
    "fields": {
     "champ": "string",
     "valeur": "any?"
+   }
+  },
+  "journal_propose": {
+   "module": "journal",
+   "version": 1,
+   "fields": {
+    "champ": "string",
+    "valeur": "any?",
+    "source": "string?"
    }
   },
   "journal_modifie": {

@@ -1,56 +1,264 @@
 {
-  "_meta": {
-    "version": "0.1.0",
-    "statut": "draft",
-    "source": "docs/DEROULE_SD_v0.1.md, section 4 (blocs B à G ; le bloc A est calculé depuis l'état de la séance)",
-    "note": "Ce fichier décrit les champs du journal du modérateur. Les libellés sont des identifiants de chaînes (journal.f.<id>, journal.o.<liste>.<valeur>). Il est copié dans l'en-tête de chaque séance (header.journal_def) : la reprise et l'export n'en dépendent plus."
-  },
-  "listes": {
-    "statut": ["entier", "ecourtee", "interrompue"],
-    "donnees": ["oui", "oui_reserve", "non", "a_decider"],
-    "fatigue": ["aucune", "legere", "nette"],
-    "incident_types": ["interruption_exterieure", "bruit_gene", "participant_difficulte", "tension", "arrivee_depart", "identifiant_cite", "tiers_present", "autre"]
-  },
-  "blocs": [
-    { "id": "B", "champs": [
-      { "id": "B.statut", "type": "liste", "liste": "statut", "requis": { "mode": "toujours" } },
-      { "id": "B.statut_motif", "type": "texte_court", "requis": { "mode": "si_dans", "champ": "B.statut", "valeurs": ["ecourtee", "interrompue"] } },
-      { "id": "B.donnees", "type": "liste", "liste": "donnees", "requis": { "mode": "toujours" } },
-      { "id": "B.donnees_motif", "type": "texte", "requis": { "mode": "si_dans", "champ": "B.donnees", "valeurs": ["oui_reserve", "non", "a_decider"] } }
-    ] },
-    { "id": "C", "champs": [
-      { "id": "C.ecarts", "type": "texte", "rien": true, "requis": { "mode": "ou_rien" } },
-      { "id": "C.ecarts_etapes", "type": "multi", "source": "etapes", "requis": { "mode": "si_rempli", "champ": "C.ecarts" } },
-      { "id": "C.etapes_longues", "type": "multi", "source": "etapes", "requis": null },
-      { "id": "C.etapes_courtes", "type": "multi", "source": "etapes", "requis": null }
-    ] },
-    { "id": "D", "champs": [
-      { "id": "D.dynamique", "type": "texte", "rien": true, "requis": { "mode": "ou_rien" } },
-      { "id": "D.tres_presents", "type": "multi", "source": "participants", "requis": null },
-      { "id": "D.peu_intervenus", "type": "multi", "source": "participants", "requis": null },
-      { "id": "D.desaccords", "type": "texte", "requis": null },
-      { "id": "D.orientation", "type": "texte", "requis": null },
-      { "id": "D.fatigue", "type": "liste", "liste": "fatigue", "requis": { "mode": "toujours" } },
-      { "id": "D.fatigue_etape", "type": "multi", "source": "etapes", "requis": { "mode": "si_dans", "champ": "D.fatigue", "valeurs": ["legere", "nette"] } }
-    ] },
-    { "id": "E", "champs": [
-      { "id": "E.types", "type": "multi", "liste": "incident_types", "rien": true, "requis": { "mode": "ou_rien" } },
-      { "id": "E.description", "type": "texte", "requis": { "mode": "si_rempli", "champ": "E.types" } },
-      { "id": "E.etapes", "type": "multi", "source": "etapes", "requis": null },
-      { "id": "E.repere", "type": "texte_court", "requis": null }
-    ] },
-    { "id": "F", "champs": [
-      { "id": "F.guide", "type": "texte", "rien": true, "requis": { "mode": "ou_rien" } },
-      { "id": "F.guide_etapes", "type": "multi", "source": "etapes", "requis": null },
-      { "id": "F.sd", "type": "texte", "rien": true, "requis": { "mode": "ou_rien" } },
-      { "id": "F.cartes", "type": "multi", "source": "cartes", "requis": null },
-      { "id": "F.cartes_texte", "type": "texte", "requis": null }
-    ] },
-    { "id": "G", "champs": [
-      { "id": "G.suivi", "type": "texte", "requis": null },
-      { "id": "G.verifs", "type": "coches", "options": ["export_json", "audio_local", "visio_recuperee", "marque_sync"], "requis": { "mode": "coches_ou_motif", "motif": "G.verifs_motif" } },
-      { "id": "G.verifs_motif", "type": "texte_court", "requis": null },
-      { "id": "G.rempli_par", "type": "texte_court", "requis": { "mode": "toujours" } }
-    ] }
+ "_meta": {
+  "version": "0.2.0",
+  "statut": "draft",
+  "source": "Revue d'ergonomie du 8 décembre 2026 (option J1, docs/revue_ux/) ; version 0.1.0 : docs/DEROULE_SD_v0.1.md, section 4.",
+  "note": "Champs du journal du modérateur. Version 0.2.0 : une page en deux temps (« Avant de partir », obligatoire et court ; « Si besoin, maintenant ou plus tard », replié), précédée de « Ce que SD a noté » (bloc A, calculé), puis les vérifications après la séance. Les valeurs que SD peut déduire de la séance sont proposées (événement journal_propose) puis confirmées ou corrigées par le modérateur ; un champ marqué « confirmation » (choix qui relèvent du jugement du modérateur, et ses initiales) proposé et non confirmé compte comme manquant ; les autres valeurs proposées restent marquées « proposé par SD » dans l'export tant qu'elles ne sont pas confirmées. Champs retirés depuis la 0.1.0 (calculés, portés par les repères étiquetés, ou dans la transcription) : C.etapes_longues, C.etapes_courtes, D.tres_presents, D.peu_intervenus, D.desaccords, E.etapes, E.repere, F.guide_etapes. Champ ajouté : C.devie (question oui/non avant le texte des écarts). Les libellés sont des identifiants de chaînes (journal.f.<id>, journal.o.<liste>.<valeur>, journal.b.<bloc>). Copié dans l'en-tête de chaque séance (header.journal_def) : la reprise et l'export n'en dépendent plus."
+ },
+ "calculs": {
+  "ecart_etape_ratio": 0.2,
+  "note": "Étape « hors temps » dans le bloc A : durée réelle qui s'écarte de plus de 20 % de la durée prévue (décision de Jeremy, 8 décembre 2026)."
+ },
+ "listes": {
+  "statut": [
+   "entier",
+   "ecourtee",
+   "interrompue"
+  ],
+  "donnees": [
+   "oui",
+   "oui_reserve",
+   "non",
+   "a_decider"
+  ],
+  "oui_non": [
+   "non",
+   "oui"
+  ],
+  "fatigue": [
+   "aucune",
+   "legere",
+   "nette"
+  ],
+  "incident_types": [
+   "interruption_exterieure",
+   "bruit_gene",
+   "participant_difficulte",
+   "tension",
+   "arrivee_depart",
+   "identifiant_cite",
+   "tiers_present",
+   "autre"
   ]
+ },
+ "blocs": [
+  {
+   "id": "AV",
+   "affichage": "ouvert",
+   "champs": [
+    {
+     "id": "B.statut",
+     "type": "liste",
+     "liste": "statut",
+     "rendu": "boutons",
+     "requis": {
+      "mode": "toujours"
+     },
+     "confirmation": true
+    },
+    {
+     "id": "B.statut_motif",
+     "type": "texte_court",
+     "requis": {
+      "mode": "si_dans",
+      "champ": "B.statut",
+      "valeurs": [
+       "ecourtee",
+       "interrompue"
+      ]
+     },
+     "visible_si": {
+      "champ": "B.statut",
+      "valeurs": [
+       "ecourtee",
+       "interrompue"
+      ]
+     }
+    },
+    {
+     "id": "B.donnees",
+     "type": "liste",
+     "liste": "donnees",
+     "rendu": "boutons",
+     "requis": {
+      "mode": "toujours"
+     },
+     "confirmation": true
+    },
+    {
+     "id": "B.donnees_motif",
+     "type": "texte",
+     "requis": {
+      "mode": "si_dans",
+      "champ": "B.donnees",
+      "valeurs": [
+       "oui_reserve",
+       "non",
+       "a_decider"
+      ]
+     },
+     "visible_si": {
+      "champ": "B.donnees",
+      "valeurs": [
+       "oui_reserve",
+       "non",
+       "a_decider"
+      ]
+     }
+    },
+    {
+     "id": "C.devie",
+     "type": "liste",
+     "liste": "oui_non",
+     "rendu": "boutons",
+     "requis": {
+      "mode": "toujours"
+     },
+     "confirmation": true
+    },
+    {
+     "id": "C.ecarts",
+     "type": "texte",
+     "requis": {
+      "mode": "si_dans",
+      "champ": "C.devie",
+      "valeurs": [
+       "oui"
+      ]
+     },
+     "visible_si": {
+      "champ": "C.devie",
+      "valeurs": [
+       "oui"
+      ]
+     }
+    },
+    {
+     "id": "C.ecarts_etapes",
+     "type": "multi",
+     "source": "etapes",
+     "requis": null,
+     "visible_si": {
+      "champ": "C.devie",
+      "valeurs": [
+       "oui"
+      ]
+     }
+    },
+    {
+     "id": "D.fatigue",
+     "type": "liste",
+     "liste": "fatigue",
+     "rendu": "boutons",
+     "requis": {
+      "mode": "toujours"
+     },
+     "confirmation": true
+    },
+    {
+     "id": "D.fatigue_etape",
+     "type": "multi",
+     "source": "etapes",
+     "requis": {
+      "mode": "si_dans",
+      "champ": "D.fatigue",
+      "valeurs": [
+       "legere",
+       "nette"
+      ]
+     },
+     "visible_si": {
+      "champ": "D.fatigue",
+      "valeurs": [
+       "legere",
+       "nette"
+      ]
+     }
+    },
+    {
+     "id": "G.rempli_par",
+     "type": "texte_court",
+     "requis": {
+      "mode": "toujours"
+     },
+     "confirmation": true
+    }
+   ]
+  },
+  {
+   "id": "PL",
+   "affichage": "replie",
+   "champs": [
+    {
+     "id": "D.dynamique",
+     "type": "texte",
+     "requis": null
+    },
+    {
+     "id": "D.orientation",
+     "type": "texte",
+     "requis": null
+    },
+    {
+     "id": "E.types",
+     "type": "multi",
+     "liste": "incident_types",
+     "requis": null
+    },
+    {
+     "id": "E.description",
+     "type": "texte",
+     "requis": null
+    },
+    {
+     "id": "F.cartes",
+     "type": "multi",
+     "source": "cartes",
+     "requis": null
+    },
+    {
+     "id": "F.cartes_texte",
+     "type": "texte",
+     "requis": null
+    },
+    {
+     "id": "F.guide",
+     "type": "texte",
+     "requis": null
+    },
+    {
+     "id": "F.sd",
+     "type": "texte",
+     "requis": null
+    },
+    {
+     "id": "G.suivi",
+     "type": "texte",
+     "requis": null
+    }
+   ]
+  },
+  {
+   "id": "VE",
+   "affichage": "ouvert",
+   "champs": [
+    {
+     "id": "G.verifs",
+     "type": "coches",
+     "options": [
+      "export_json",
+      "marque_sync",
+      "audio_local",
+      "visio_recuperee"
+     ],
+     "requis": null
+    },
+    {
+     "id": "G.verifs_motif",
+     "type": "texte_court",
+     "requis": null
+    }
+   ]
+  }
+ ]
 }

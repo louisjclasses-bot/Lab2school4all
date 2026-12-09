@@ -1333,10 +1333,10 @@
    "version": "0.4.0"
   },
   "tour.setup.4": {
-   "text": "Étape 3 : lancez l'enregistrement audio, puis posez la marque de synchronisation.",
+   "text": "Étapes 3 et 4 : lancez les enregistrements, puis cliquez ; le premier clic sert de marque de synchronisation, invisible pour les participants.",
    "context": "Visite guidée, démarrage",
    "status": "source",
-   "version": "0.4.0"
+   "version": "0.9.0"
   },
   "tour.setup.5": {
    "text": "Quand les étapes sont faites, Go démarre l'horloge de la séance.",
@@ -1447,28 +1447,28 @@
    "version": "0.5.0"
   },
   "tour.cartes.2": {
-   "text": "« Nouvelle adaptation » crée un cadre vide à droite de la carte ; « Dupliquer » le copie, « Supprimer » le retire (il en reste toujours une). Dessinez avec les outils d'Excalidraw.",
+   "text": "« + Adaptation » crée un cadre vide à droite de la carte ; le menu « Outils » permet de le dupliquer ou de le supprimer (il en reste toujours une). Dessinez avec les outils d'Excalidraw.",
    "context": "Visite guidée, cartes",
    "status": "source",
-   "version": "0.5.0"
+   "version": "0.9.0"
   },
   "tour.cartes.3": {
-   "text": "« Vue d'ensemble » montre toute la rangée de la carte (original et adaptations) ; « Recentrer » revient à la version affichée.",
+   "text": "Le menu « Outils » contient aussi « Vue d'ensemble » (toute la rangée de la carte), « Recentrer » et le pointeur : souris sur la fenêtre de la scène, un point rouge montre aux participants ce que vous désignez.",
    "context": "Visite guidée, cartes",
    "status": "source",
-   "version": "0.5.0"
+   "version": "0.9.0"
   },
   "tour.cartes.4": {
-   "text": "Pointeur : passez la souris sur la fenêtre de la scène et un point rouge avec une traînée montre aux participants ce que vous désignez. Sur la console, ils ne voient rien.",
+   "text": "Sous les commandes, la question et la relance de la carte restent toujours visibles ; les pastilles P1 à P6 notent un départ ou un retour d'un clic.",
    "context": "Visite guidée, cartes",
    "status": "source",
-   "version": "0.5.0"
+   "version": "0.9.0"
   },
   "tour.cartes.5": {
-   "text": "Après la question, posez la relance puis « Relance posée » (R). « Carte à problème » (P) repère une carte dans le journal.",
+   "text": "Après la question, posez la relance puis « Relance posée » (R). « Carte à problème » (P) repère une carte dans le journal. Les réponses du groupe ne se notent pas : elles sont dans l'enregistrement.",
    "context": "Visite guidée, cartes",
    "status": "source",
-   "version": "0.5.0"
+   "version": "0.9.0"
   },
   "tour.cartes.6": {
    "text": "« Carte précédente » revient à la carte d'avant : vos notes sont conservées.",
@@ -2521,28 +2521,28 @@
    "version": "0.1.0"
   },
   "check.sync": {
-   "text": "Marque de synchronisation audio",
-   "context": "Vérification",
+   "text": "Enregistrement de la visio",
+   "context": "Étape 3 avant le Go",
    "status": "source",
-   "version": "0.1.0"
+   "version": "0.9.0"
   },
   "check.sync.done": {
-   "text": "posée à {at}",
-   "context": "Détail",
+   "text": "lancé à {at} : marque de synchronisation posée",
+   "context": "Étape 3 avant le Go : détail une fois fait. {at} = heure",
    "status": "source",
-   "version": "0.1.0"
+   "version": "0.9.0"
   },
   "check.sync.todo": {
-   "text": "à poser au début de l'enregistrement",
-   "context": "Détail",
+   "text": "Lancez l'enregistrement de Zoom ou Teams, puis cliquez : c'est la marque de synchronisation (invisible sur la scène).",
+   "context": "Étape 3 avant le Go : détail",
    "status": "source",
-   "version": "0.1.0"
+   "version": "0.9.0"
   },
   "check.sync.btn": {
-   "text": "Poser la marque",
-   "context": "Bouton",
+   "text": "Enregistrement lancé",
+   "context": "Bouton de l'étape 3 : pose la marque de synchronisation",
    "status": "source",
-   "version": "0.1.0"
+   "version": "0.9.0"
   },
   "check.link": {
    "text": "Liaison scène et console",
@@ -3331,10 +3331,10 @@
    "version": "0.7.0"
   },
   "journal.close.hint": {
-   "text": "Obligatoire manquant : {n} champ(s). Les blocs concernés sont signalés dans la barre du haut.",
-   "context": "Page Journal : raison pour laquelle la clôture est impossible",
+   "text": "À remplir : {n} champ(s).",
+   "context": "Page Journal : clôture bloquée",
    "status": "source",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.closed": {
    "text": "Journal clôturé le {at}. Il reste modifiable : chaque modification est horodatée.",
@@ -3403,10 +3403,10 @@
    "version": "0.7.0"
   },
   "journal.b.A": {
-   "text": "A. Récapitulatif",
-   "context": "Page Journal : titre d'un bloc",
+   "text": "Ce que SD a noté",
+   "context": "Page Journal : bloc A, calculé depuis la séance (replié)",
    "status": "source",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.b.B": {
    "text": "B. Statut de la séance",
@@ -3631,10 +3631,10 @@
    "version": "0.7.0"
   },
   "journal.f.C.ecarts": {
-   "text": "Écarts au guide non tracés par l'outil (consignes reformulées, relances improvisées, ordre modifié, questions ajoutées ou sautées)",
-   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "text": "Écarts au guide, en une ou deux phrases",
+   "context": "Page Journal : texte, si « Oui »",
    "status": "source",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.f.C.ecarts_etapes": {
    "text": "Étapes concernées par les écarts",
@@ -3655,10 +3655,10 @@
    "version": "0.7.0"
   },
   "journal.f.D.dynamique": {
-   "text": "Dynamique générale du groupe (prises de parole, retrait, accord, désaccord)",
-   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "text": "Dynamique du groupe, en une phrase",
+   "context": "Page Journal : texte facultatif",
    "status": "source",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.f.D.tres_presents": {
    "text": "Participants très présents",
@@ -3685,10 +3685,10 @@
    "version": "0.7.0"
   },
   "journal.f.D.fatigue": {
-   "text": "Fatigue ou baisse d'attention",
-   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "text": "Fatigue ou baisse d'attention du groupe",
+   "context": "Page Journal : liste obligatoire",
    "status": "source",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.f.D.fatigue_etape": {
    "text": "Étape où la fatigue a été observée",
@@ -3758,9 +3758,9 @@
   },
   "journal.f.G.verifs": {
    "text": "Vérifications",
-   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "context": "Page Journal : cases",
    "status": "source",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.f.G.verifs_motif": {
    "text": "Motif si une vérification n'est pas faite",
@@ -4207,16 +4207,16 @@
    "version": "0.8.0"
   },
   "journal.a.cartes.pratiques": {
-   "text": "Cartes (réponses notées et relances)",
+   "text": "Cartes (relances et signalements)",
    "context": "Journal, bloc A : titre du tableau des cartes (profil sans tri)",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "journal.a.carte.pratiques": {
-   "text": "{id} : {statut} ; réponses notées : {reponses} ; relances posées : {relances}",
-   "context": "Journal, bloc A : une carte (profil sans tri). {statut} = traitée, non traitée ou sautée",
+   "text": "{id} : {statut} ; relances posées : {relances}",
+   "context": "Journal, bloc A : une carte (profil sans tri). {statut} = traitée, sautée ou non traitée",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "journal.a.rep.rien_a_adapter": {
    "text": "rien à adapter",
@@ -4507,22 +4507,22 @@
    "version": "0.8.0"
   },
   "tableau.rappel": {
-   "text": "P1 à P6, jamais de noms",
-   "context": "Tableau : rappel permanent près du dessin (aucun nom de participant dans le dessin)",
+   "text": "jamais de noms dans le dessin",
+   "context": "Tableau : rappel à droite de la ligne de question (aucun nom de participant dans le dessin)",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "tableau.panneau": {
-   "text": "Consigne, notes et présents",
+   "text": "Consigne, liste des cartes et notes",
    "context": "Tableau : nom accessible du panneau latéral",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "tableau.panneau.ouvrir": {
-   "text": "Consigne et notes",
-   "context": "Tableau : bouton qui ouvre le panneau (question, relance, notes rapides, présents)",
+   "text": "Ouvrir le panneau : consigne de lecture, liste des cartes, sauter une carte, notes, phase suivante",
+   "context": "Infobulle du bouton du panneau",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "tableau.panneau.replier": {
    "text": "Replier le panneau",
@@ -4945,16 +4945,16 @@
    "version": "0.8.0"
   },
   "pres.09.t": {
-   "text": "Réponses et relance",
+   "text": "Relance et carte à problème",
    "context": "Titre de l'étape 9 de la présentation",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "pres.09.b": {
-   "text": "Notez la réponse du groupe avec les touches 1 à 3, posez la relance neutre, puis « Relance posée » (R). « Carte à problème » (P) repère une carte dans le journal. Sous la souris, les touches du dessin sont celles d'Excalidraw ; ailleurs, ce sont celles de SD.",
+   "text": "La question et la relance restent affichées sous les commandes. Posez la relance neutre, puis « Relance posée » (R). « Carte à problème » (P) repère une carte dans le journal. Les réponses du groupe ne se notent pas : elles sont dans l'enregistrement. Sous la souris, les touches du dessin sont celles d'Excalidraw ; ailleurs, ce sont celles de SD.",
    "context": "Texte de l'étape 9 de la présentation",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "pres.10.t": {
    "text": "Carte précédente, carte suivante",
@@ -5029,10 +5029,10 @@
    "version": "0.8.0"
   },
   "memo.during.1": {
-   "text": "Une carte : le groupe adapte au tableau ; noter la réponse (1 à 3), poser la relance puis « Relance posée » (R), enfin « Carte suivante » (N).",
+   "text": "Une carte : le groupe adapte au tableau ; poser la question et la relance puis « Relance posée » (R), enfin « Carte suivante » (N).",
    "context": "Aide-mémoire, pendant la séance",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "memo.during.2": {
    "text": "Pointeur : souris sur la scène, point rouge pour les participants ; souris sur la console, ils ne voient rien.",
@@ -5041,16 +5041,16 @@
    "version": "0.8.0"
   },
   "memo.during.3": {
-   "text": "Souris sur le dessin : raccourcis d'Excalidraw ; ailleurs : touches de SD (1 à 3, R, P, N, M).",
+   "text": "Souris sur le dessin : raccourcis d'Excalidraw ; ailleurs : touches de SD (R, P, N, M).",
    "context": "Aide-mémoire, pendant la séance",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "memo.during.4": {
-   "text": "Un départ ou un retour : cliquer sur le participant dans Présents. Jamais de nom dans les notes.",
+   "text": "Un départ ou un retour : cliquer sur la pastille du participant (P1 à P6). Jamais de nom dans les notes.",
    "context": "Aide-mémoire, pendant la séance",
    "status": "source",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "memo.during.5": {
    "text": "Les temps ne sont que sur la console ; un dépassement ne bloque rien.",
@@ -5081,6 +5081,360 @@
    "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
    "status": "source",
    "version": "0.8.0"
+  },
+  "check.local": {
+   "text": "Audio local de secours",
+   "context": "Étape 4 avant le Go",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "check.local.todo": {
+   "text": "Dictaphone ou téléphone : lancez-le, ou indiquez qu'il n'y en a pas.",
+   "context": "Étape 4 avant le Go : détail",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "check.local.lance": {
+   "text": "lancé à {at}",
+   "context": "Étape 4 avant le Go : détail une fois fait. {at} = heure",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "check.local.absent": {
+   "text": "pas d'audio local (indiqué à {at})",
+   "context": "Étape 4 avant le Go : détail. {at} = heure",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "check.local.obs": {
+   "text": "OBS enregistre (enregistrement de secours)",
+   "context": "Étape 4 avant le Go : faite d'elle-même quand OBS enregistre",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "check.local.btn": {
+   "text": "Audio local lancé",
+   "context": "Bouton de l'étape 4",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "check.local.none": {
+   "text": "Pas d'audio local",
+   "context": "Bouton de l'étape 4 : choix explicite, journalisé",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "setup.miss.visio": {
+   "text": "lancer l'enregistrement de la visio (étape 3)",
+   "context": "Élément manquant avant le Go",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "setup.miss.local": {
+   "text": "lancer l'audio local ou indiquer qu'il n'y en a pas (étape 4)",
+   "context": "Élément manquant avant le Go",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "err.valeur_inconnue": {
+   "text": "Valeur inconnue.",
+   "context": "Message d'erreur (développement)",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "console.card.court": {
+   "text": "Carte {n} / {total}",
+   "context": "Bandeau des cartes : compteur court",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "cartes.precedente.court": {
+   "text": "◀",
+   "context": "Bandeau des cartes : bouton « Carte précédente » (nom complet en infobulle)",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "tableau.nouvelle.court": {
+   "text": "+ Adaptation",
+   "context": "Bandeau des cartes : nouvelle adaptation (nom complet en infobulle)",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "tableau.outils": {
+   "text": "Outils ▾",
+   "context": "Bandeau des cartes : menu (dupliquer, supprimer, recentrer, vue d'ensemble, pointeur)",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "tableau.panneau.ouvrir.court": {
+   "text": "☰ Panneau",
+   "context": "Bandeau des cartes : ouvre le panneau (consigne de lecture, liste des cartes, notes, phase suivante)",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "tableau.panneau.replier.court": {
+   "text": "☰ Replier",
+   "context": "Bandeau des cartes : replie le panneau",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "cartes.question.court": {
+   "text": "Question :",
+   "context": "Ligne de question du bandeau des cartes",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "presents.dot.on": {
+   "text": "{p} présent : cliquer s'il part",
+   "context": "Infobulle d'une pastille de présence",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "presents.dot.off": {
+   "text": "{p} absent : cliquer s'il revient",
+   "context": "Infobulle d'une pastille de présence",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "cartes.probleme.court": {
+   "text": "Problème",
+   "context": "Bandeau des cartes : « Carte à problème » (nom complet en infobulle)",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "cartes.relance.court": {
+   "text": "Relance",
+   "context": "Bandeau des cartes : « Relance posée » (vert une fois posée ; détail en infobulle)",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "repere.tags": {
+   "text": "Étiquettes du repère",
+   "context": "Ligne du repère : nom accessible du groupe d'étiquettes",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "repere.tag.nom_cite": {
+   "text": "Nom cité",
+   "context": "Étiquette de repère : un nom ou une information identifiante a été dit à l'oral (à anonymiser dans la transcription)",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "repere.tag.desaccord": {
+   "text": "Désaccord",
+   "context": "Étiquette de repère : désaccord marquant entre participants",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "repere.tag.orientation": {
+   "text": "Orientation possible",
+   "context": "Étiquette de repère : le modérateur pense avoir orienté les réponses",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "repere.tag.fatigue": {
+   "text": "Fatigue",
+   "context": "Étiquette de repère : fatigue ou baisse d'attention du groupe",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.b.AV": {
+   "text": "Avant de partir",
+   "context": "Page Journal : bloc obligatoire et court",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.b.AV.hint": {
+   "text": "Quelques clics. Les valeurs « proposé par SD » viennent de la séance : confirmez-les ou corrigez-les.",
+   "context": "Page Journal : aide du bloc « Avant de partir »",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.b.PL": {
+   "text": "Si besoin, maintenant ou plus tard",
+   "context": "Page Journal : bloc facultatif, replié",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.b.VE": {
+   "text": "Vérifications après la séance",
+   "context": "Page Journal : bloc des vérifications",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.b.VE.hint": {
+   "text": "À cocher quand c'est fait ; le journal se rouvre et se modifie après la clôture (par exemple le lendemain, une fois l'enregistrement récupéré).",
+   "context": "Page Journal : aide du bloc des vérifications",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.f.C.devie": {
+   "text": "Avez-vous dévié du guide (consigne reformulée, relance improvisée, ordre modifié, question ajoutée ou sautée) ?",
+   "context": "Page Journal : question oui / non",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.o.oui_non.non": {
+   "text": "Non",
+   "context": "Page Journal : réponse",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.o.oui_non.oui": {
+   "text": "Oui",
+   "context": "Page Journal : réponse",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.propose": {
+   "text": "proposé par SD",
+   "context": "Page Journal : mention d'une valeur déduite de la séance, pas encore confirmée",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.confirmer": {
+   "text": "✓ Confirmer",
+   "context": "Page Journal : bouton qui confirme la valeur proposée sans la changer",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.source.cartes": {
+   "text": "d'après les cartes traitées et sautées",
+   "context": "Page Journal : source d'une proposition",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.source.effectif": {
+   "text": "d'après l'effectif minimal",
+   "context": "Page Journal : source d'une proposition",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.source.statut_et_effectif": {
+   "text": "séance menée en entier, au moins 4 présents",
+   "context": "Page Journal : source d'une proposition",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.source.reperes": {
+   "text": "d'après les repères étiquetés",
+   "context": "Page Journal : source d'une proposition",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.source.presents_et_reperes": {
+   "text": "d'après les présents et les repères",
+   "context": "Page Journal : source d'une proposition",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.source.cartes_a_probleme": {
+   "text": "cartes signalées avec la touche P",
+   "context": "Page Journal : source d'une proposition",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.source.sd": {
+   "text": "vérifié par SD",
+   "context": "Page Journal : source d'une proposition",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.source.dernier_journal_de_ce_poste": {
+   "text": "dernier journal rempli sur ce poste",
+   "context": "Page Journal : source d'une proposition",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.p.statut_motif": {
+   "text": "{non} carte(s) non traitée(s), {sautees} sautée(s)",
+   "context": "Proposition du journal : motif du statut",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.p.donnees_motif": {
+   "text": "effectif descendu à {n} (à {at})",
+   "context": "Proposition du journal : motif de la réserve",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.p.desaccords": {
+   "text": "Désaccords repérés : {liste}",
+   "context": "Proposition du journal : dynamique du groupe",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.p.arrivee": {
+   "text": "{p} arrivé à {at}",
+   "context": "Proposition du journal : incident",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.p.depart": {
+   "text": "{p} parti à {at}",
+   "context": "Proposition du journal : incident",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.p.noms": {
+   "text": "Nom cité (à anonymiser) : {liste}",
+   "context": "Proposition du journal : incident",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.a.resume": {
+   "text": "étapes, effectif, cartes, incidents, repères : rien à saisir",
+   "context": "Page Journal : résumé du bloc replié « Ce que SD a noté »",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.a.hors": {
+   "text": "Étapes hors temps (plus de 20 % d'écart)",
+   "context": "Page Journal, bloc A : titre",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.a.hors.longue": {
+   "text": "{nom} trop longue ({reel} min pour {prevu})",
+   "context": "Page Journal, bloc A",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.a.hors.courte": {
+   "text": "{nom} trop courte ({reel} min pour {prevu})",
+   "context": "Page Journal, bloc A",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.sum.propose": {
+   "text": "{n} valeur(s) proposée(s) par SD",
+   "context": "Page Journal : résumé d'un bloc replié",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.sum.facultatif": {
+   "text": "facultatif",
+   "context": "Page Journal : résumé d'un bloc replié",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.close.hint.confirmer": {
+   "text": "À confirmer : {n} valeur(s) proposée(s) par SD.",
+   "context": "Page Journal : clôture bloquée",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.close.hint.deux": {
+   "text": "À remplir : {n} champ(s) ; à confirmer : {c} valeur(s) proposée(s) par SD.",
+   "context": "Page Journal : clôture bloquée",
+   "status": "source",
+   "version": "0.9.0"
+  },
+  "journal.md.propose": {
+   "text": "(proposé par SD, non confirmé)",
+   "context": "Journal lisible : valeur non confirmée",
+   "status": "source",
+   "version": "0.9.0"
   }
  }
 }

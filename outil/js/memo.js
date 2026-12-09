@@ -11,7 +11,7 @@ const keyRows = rows => el("table", { class: "keys" }, el("tbody", {}, ...rows.m
 async function boot() {
   await loadStrings(LANG); applyI18n();
   const outil = await (await fetch("config/outil.json", { cache: "no-cache" })).json();
-  const cartes = [[["1", "2", "3"], "rep"], [["R"], "relance"], [["P"], "probleme"], [["N"], "next"], [["Z"], "zoom"], [["M"], "repere"]];
+  const cartes = [[["R"], "relance"], [["P"], "probleme"], [["N"], "next"], [["Z"], "zoom"], [["M"], "repere"]];
   const echange = [[["N"], "qnext"], [[t("key.shift"), "N"], "qprev"], [["M"], "repere"]];
   const inc = ["scene", "save", "crash", "tech"];
   root.append(

@@ -10,7 +10,7 @@ export const TOURS = {
   run: [[".timebar", "tour.run.1"], [".sim-card", "tour.run.2"], [".presents-card", "tour.run.3"], ["[data-act=incident]", "tour.run.4"], [".phase-next", "tour.run.5"]],
   tutoriel: [[".releve-wrap", "tour.tuto.1"], [".preview-box", "tour.tuto.2"]],
   tri: [[".casebtns", "tour.tri.1"], ["[data-act=second]", "tour.tri.2"], ["[data-act=question]", "tour.tri.3"], [".zoom-card", "tour.tri.4"], [".keys", "tour.tri.5"]],
-  cartes: [[".board-wrap", "tour.cartes.1"], ["[data-act=board-new]", "tour.cartes.2"], ["[data-act=board-overview]", "tour.cartes.3"], ["[data-act=board-pointeur]", "tour.cartes.4"], ["[data-act=board-relance]", "tour.cartes.5"], ["[data-act=board-prev]", "tour.cartes.6"], ["[data-act=board-next]", "tour.cartes.7"]],
+  cartes: [[".board-wrap", "tour.cartes.1"], ["[data-act=board-new]", "tour.cartes.2"], ["[data-act=board-menu]", "tour.cartes.3"], [".board-question", "tour.cartes.4"], ["[data-act=board-relance]", "tour.cartes.5"], ["[data-act=board-prev]", "tour.cartes.6"], ["[data-act=board-next]", "tour.cartes.7"]],
   discussion: [[".seldetail", "tour.disc.1"], [".phase-card [data-act=next]", "tour.disc.2"]],
   jugement: [[".phase-card .toklist", "tour.jug.1"], ["[data-act=left]", "tour.jug.2"], ["[data-act=validate]", "tour.jug.3"]],
   alerte: [[".alerts .alert", "tour.alert.1"]],

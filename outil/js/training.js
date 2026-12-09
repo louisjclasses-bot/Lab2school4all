@@ -101,11 +101,11 @@ export class Trainer {
     // échanges libres : au moins une question affichée sur la scène dans chaque étape
     const ech = Object.entries(s.echanges || {});
     if (ech.length) { const n = ech.filter(([, x]) => x.affichages.length).length; out.push({ ok: n === ech.length, text: t("train.b.echange", { n, total: ech.length }), tip: n === ech.length ? null : t("train.tip.echange") }); }
-    // étape « cartes » : réponses notées, relance posée (ou passée avec motif), adaptation dessinée, carte à problème, retour en arrière
+    // étape « cartes » : relance posée (ou passée avec motif), adaptation dessinée, carte à problème, retour en arrière
     const cartes = s.phases.filter(p => p.module === "cartes").flatMap(p => s.seq[p.id] || []), pr = id => (s.cards[id] && s.cards[id].pratique) || null;
     if (cartes.length) {
       const rep = cartes.filter(id => pr(id) && pr(id).reponses.length).length, rel = cartes.filter(id => pr(id) && (pr(id).relances.length || pr(id).relance_passee)).length;
-      out.push({ ok: rep === cartes.length, text: t("train.b.cartes.rep", { n: rep, total: cartes.length }), tip: rep === cartes.length ? null : t("train.tip.cartes.rep") });
+      // 0.9.0 (R1) : plus de réponses à noter (elles sont dans la transcription) ; « rep » reste calculé pour relire d'anciennes séances d'entraînement
       out.push({ ok: rel === cartes.length, text: t("train.b.cartes.relance", { n: rel, total: cartes.length }), tip: rel === cartes.length ? null : t("train.tip.cartes.relance") });
       const b = this.hooks.board ? this.hooks.board() : { adaptations: 0, dessins: 0 }, okA = b.adaptations > 0 && b.dessins > 0;
       out.push({ ok: okA, text: t(okA ? "train.b.adapt.ok" : "train.b.adapt.ko", { n: b.adaptations }), tip: okA ? null : t("train.tip.adapt") });

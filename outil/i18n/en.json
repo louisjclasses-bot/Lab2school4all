@@ -1333,10 +1333,10 @@
    "version": "0.4.0"
   },
   "tour.setup.4": {
-   "text": "Step 3: start the audio recording, then set the sync mark.",
+   "text": "Steps 3 and 4: start the recordings, then click; the first click is the sync mark, invisible to participants.",
    "context": "Visite guidée, démarrage",
    "status": "draft_translation",
-   "version": "0.4.0"
+   "version": "0.9.0"
   },
   "tour.setup.5": {
    "text": "When the steps are done, Go starts the session clock.",
@@ -1447,28 +1447,28 @@
    "version": "0.5.0"
   },
   "tour.cartes.2": {
-   "text": "\"New adaptation\" creates an empty frame to the right of the card; \"Duplicate\" copies it, \"Delete\" removes it (one always remains). Draw with the Excalidraw tools.",
+   "text": "\"+ Adaptation\" creates an empty frame to the right of the card; the \"Tools\" menu duplicates or deletes it (one always remains). Draw with the Excalidraw tools.",
    "context": "Visite guidée, cartes",
    "status": "draft_translation",
-   "version": "0.5.0"
+   "version": "0.9.0"
   },
   "tour.cartes.3": {
-   "text": "\"Overview\" shows the whole row of the card (original and adaptations); \"Re-centre\" returns to the displayed version.",
+   "text": "The \"Tools\" menu also holds \"Overview\" (the whole row of the card), \"Re-centre\" and the pointer: mouse over the stage window, a red dot shows participants what you point at.",
    "context": "Visite guidée, cartes",
    "status": "draft_translation",
-   "version": "0.5.0"
+   "version": "0.9.0"
   },
   "tour.cartes.4": {
-   "text": "Pointer: move the mouse over the stage window and a red dot with a trail shows participants what you are pointing at. On the console, they see nothing.",
+   "text": "Below the commands, the question and the follow-up stay visible; the P1 to P6 dots record someone leaving or coming back in one click.",
    "context": "Visite guidée, cartes",
    "status": "draft_translation",
-   "version": "0.5.0"
+   "version": "0.9.0"
   },
   "tour.cartes.5": {
-   "text": "After the question, ask the follow-up then \"Follow-up asked\" (R). \"Problem card\" (P) marks a card in the journal.",
+   "text": "After the question, ask the follow-up then \"Follow-up asked\" (R). \"Problem card\" (P) marks a card in the log. The group's answers are not noted: they are in the recording.",
    "context": "Visite guidée, cartes",
    "status": "draft_translation",
-   "version": "0.5.0"
+   "version": "0.9.0"
   },
   "tour.cartes.6": {
    "text": "\"Previous card\" goes back to the card before: your notes are kept.",
@@ -2521,28 +2521,28 @@
    "version": "0.1.0"
   },
   "check.sync": {
-   "text": "Audio sync mark",
-   "context": "Vérification",
+   "text": "Video call recording",
+   "context": "Étape 3 avant le Go",
    "status": "draft_translation",
-   "version": "0.1.0"
+   "version": "0.9.0"
   },
   "check.sync.done": {
-   "text": "set at {at}",
-   "context": "Détail",
+   "text": "started at {at}: sync mark set",
+   "context": "Étape 3 avant le Go : détail une fois fait. {at} = heure",
    "status": "draft_translation",
-   "version": "0.1.0"
+   "version": "0.9.0"
   },
   "check.sync.todo": {
-   "text": "to set when the recording starts",
-   "context": "Détail",
+   "text": "Start the Zoom or Teams recording, then click: this is the sync mark (invisible on the stage).",
+   "context": "Étape 3 avant le Go : détail",
    "status": "draft_translation",
-   "version": "0.1.0"
+   "version": "0.9.0"
   },
   "check.sync.btn": {
-   "text": "Set the mark",
-   "context": "Bouton",
+   "text": "Recording started",
+   "context": "Bouton de l'étape 3 : pose la marque de synchronisation",
    "status": "draft_translation",
-   "version": "0.1.0"
+   "version": "0.9.0"
   },
   "check.link": {
    "text": "Stage and console link",
@@ -3331,10 +3331,10 @@
    "version": "0.7.0"
   },
   "journal.close.hint": {
-   "text": "Required missing: {n} field(s). The blocks concerned are flagged in the top bar.",
-   "context": "Page Journal : raison pour laquelle la clôture est impossible",
+   "text": "To fill in: {n} field(s).",
+   "context": "Page Journal : clôture bloquée",
    "status": "draft_translation",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.closed": {
    "text": "Journal closed on {at}. It can still be edited: each change is time-stamped.",
@@ -3403,10 +3403,10 @@
    "version": "0.7.0"
   },
   "journal.b.A": {
-   "text": "A. Summary",
-   "context": "Page Journal : titre d'un bloc",
+   "text": "What SD recorded",
+   "context": "Page Journal : bloc A, calculé depuis la séance (replié)",
    "status": "draft_translation",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.b.B": {
    "text": "B. Session status",
@@ -3631,10 +3631,10 @@
    "version": "0.7.0"
   },
   "journal.f.C.ecarts": {
-   "text": "Deviations from the guide not tracked by the tool (reworded instructions, improvised prompts, changed order, questions added or skipped)",
-   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "text": "Departures from the guide, in one or two sentences",
+   "context": "Page Journal : texte, si « Oui »",
    "status": "draft_translation",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.f.C.ecarts_etapes": {
    "text": "Steps concerned by the deviations",
@@ -3655,10 +3655,10 @@
    "version": "0.7.0"
   },
   "journal.f.D.dynamique": {
-   "text": "General group dynamics (turn taking, withdrawal, agreement, disagreement)",
-   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "text": "Group dynamics, in one sentence",
+   "context": "Page Journal : texte facultatif",
    "status": "draft_translation",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.f.D.tres_presents": {
    "text": "Very present participants",
@@ -3685,10 +3685,10 @@
    "version": "0.7.0"
   },
   "journal.f.D.fatigue": {
-   "text": "Tiredness or drop in attention",
-   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "text": "Fatigue or loss of attention in the group",
+   "context": "Page Journal : liste obligatoire",
    "status": "draft_translation",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.f.D.fatigue_etape": {
    "text": "Step where tiredness was observed",
@@ -3758,9 +3758,9 @@
   },
   "journal.f.G.verifs": {
    "text": "Checks",
-   "context": "Page Journal : libellé d'un champ (id de data/journal/champs.json)",
+   "context": "Page Journal : cases",
    "status": "draft_translation",
-   "version": "0.7.0"
+   "version": "0.9.0"
   },
   "journal.f.G.verifs_motif": {
    "text": "Reason if a check is not done",
@@ -4207,16 +4207,16 @@
    "version": "0.8.0"
   },
   "journal.a.cartes.pratiques": {
-   "text": "Cards (answers noted and follow-ups)",
+   "text": "Cards (follow-ups and flags)",
    "context": "Journal, bloc A : titre du tableau des cartes (profil sans tri)",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "journal.a.carte.pratiques": {
-   "text": "{id}: {statut}; answers noted: {reponses}; follow-ups asked: {relances}",
-   "context": "Journal, bloc A : une carte (profil sans tri). {statut} = traitée, non traitée ou sautée",
+   "text": "{id}: {statut}; follow-ups asked: {relances}",
+   "context": "Journal, bloc A : une carte (profil sans tri). {statut} = traitée, sautée ou non traitée",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "journal.a.rep.rien_a_adapter": {
    "text": "nothing to adapt",
@@ -4507,22 +4507,22 @@
    "version": "0.8.0"
   },
   "tableau.rappel": {
-   "text": "P1 to P6, never names",
-   "context": "Tableau : rappel permanent près du dessin (aucun nom de participant dans le dessin)",
+   "text": "never names in the drawing",
+   "context": "Tableau : rappel à droite de la ligne de question (aucun nom de participant dans le dessin)",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "tableau.panneau": {
-   "text": "Instruction, notes and attendance",
+   "text": "Instruction, list of cards and notes",
    "context": "Tableau : nom accessible du panneau latéral",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "tableau.panneau.ouvrir": {
-   "text": "Instruction and notes",
-   "context": "Tableau : bouton qui ouvre le panneau (question, relance, notes rapides, présents)",
+   "text": "Open the panel: reading instruction, list of cards, skip a card, notes, next phase",
+   "context": "Infobulle du bouton du panneau",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "tableau.panneau.replier": {
    "text": "Collapse panel",
@@ -4945,16 +4945,16 @@
    "version": "0.8.0"
   },
   "pres.09.t": {
-   "text": "Answers and follow-up",
+   "text": "Follow-up and problem card",
    "context": "Titre de l'étape 9 de la présentation",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "pres.09.b": {
-   "text": "Note the group's answer with keys 1 to 3, ask the neutral follow-up, then \"Follow-up asked\" (R). \"Problem card\" (P) marks a card in the log. Over the drawing, the keys are Excalidraw's; elsewhere they are SD's.",
+   "text": "The question and the follow-up stay displayed below the commands. Ask the neutral follow-up, then \"Follow-up asked\" (R). \"Problem card\" (P) marks a card in the log. The group's answers are not noted: they are in the recording. Over the drawing, the keys are Excalidraw's; elsewhere they are SD's.",
    "context": "Texte de l'étape 9 de la présentation",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "pres.10.t": {
    "text": "Previous card, next card",
@@ -5029,10 +5029,10 @@
    "version": "0.8.0"
   },
   "memo.during.1": {
-   "text": "One card: the group adapts on the board; note the answer (1 to 3), ask the follow-up then \"Follow-up asked\" (R), finally \"Next card\" (N).",
+   "text": "One card: the group adapts on the board; ask the question and the follow-up then \"Follow-up asked\" (R), finally \"Next card\" (N).",
    "context": "Aide-mémoire, pendant la séance",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "memo.during.2": {
    "text": "Pointer: mouse over the stage, red dot for participants; mouse over the console, they see nothing.",
@@ -5041,16 +5041,16 @@
    "version": "0.8.0"
   },
   "memo.during.3": {
-   "text": "Mouse over the drawing: Excalidraw shortcuts; elsewhere: SD keys (1 to 3, R, P, N, M).",
+   "text": "Mouse over the drawing: Excalidraw shortcuts; elsewhere: SD keys (R, P, N, M).",
    "context": "Aide-mémoire, pendant la séance",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "memo.during.4": {
-   "text": "Someone leaves or comes back: click the participant in Present. Never any name in the notes.",
+   "text": "Someone leaves or comes back: click the participant's dot (P1 to P6). Never any name in the notes.",
    "context": "Aide-mémoire, pendant la séance",
    "status": "draft_translation",
-   "version": "0.8.0"
+   "version": "0.9.0"
   },
   "memo.during.5": {
    "text": "Times are only on the console; an overrun blocks nothing.",
@@ -5081,6 +5081,360 @@
    "context": "Aide-mémoire : en-tête de colonne du tableau des touches",
    "status": "draft_translation",
    "version": "0.8.0"
+  },
+  "check.local": {
+   "text": "Local backup audio",
+   "context": "Étape 4 avant le Go",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "check.local.todo": {
+   "text": "Recorder or phone: start it, or state there is none.",
+   "context": "Étape 4 avant le Go : détail",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "check.local.lance": {
+   "text": "started at {at}",
+   "context": "Étape 4 avant le Go : détail une fois fait. {at} = heure",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "check.local.absent": {
+   "text": "no local audio (stated at {at})",
+   "context": "Étape 4 avant le Go : détail. {at} = heure",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "check.local.obs": {
+   "text": "OBS is recording (backup recording)",
+   "context": "Étape 4 avant le Go : faite d'elle-même quand OBS enregistre",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "check.local.btn": {
+   "text": "Local audio started",
+   "context": "Bouton de l'étape 4",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "check.local.none": {
+   "text": "No local audio",
+   "context": "Bouton de l'étape 4 : choix explicite, journalisé",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "setup.miss.visio": {
+   "text": "start the video call recording (step 3)",
+   "context": "Élément manquant avant le Go",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "setup.miss.local": {
+   "text": "start the local audio or state there is none (step 4)",
+   "context": "Élément manquant avant le Go",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "err.valeur_inconnue": {
+   "text": "Unknown value.",
+   "context": "Message d'erreur (développement)",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "console.card.court": {
+   "text": "Card {n} / {total}",
+   "context": "Bandeau des cartes : compteur court",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "cartes.precedente.court": {
+   "text": "◀",
+   "context": "Bandeau des cartes : bouton « Carte précédente » (nom complet en infobulle)",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "tableau.nouvelle.court": {
+   "text": "+ Adaptation",
+   "context": "Bandeau des cartes : nouvelle adaptation (nom complet en infobulle)",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "tableau.outils": {
+   "text": "Tools ▾",
+   "context": "Bandeau des cartes : menu (dupliquer, supprimer, recentrer, vue d'ensemble, pointeur)",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "tableau.panneau.ouvrir.court": {
+   "text": "☰ Panel",
+   "context": "Bandeau des cartes : ouvre le panneau (consigne de lecture, liste des cartes, notes, phase suivante)",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "tableau.panneau.replier.court": {
+   "text": "☰ Collapse",
+   "context": "Bandeau des cartes : replie le panneau",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "cartes.question.court": {
+   "text": "Question:",
+   "context": "Ligne de question du bandeau des cartes",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "presents.dot.on": {
+   "text": "{p} present: click if they leave",
+   "context": "Infobulle d'une pastille de présence",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "presents.dot.off": {
+   "text": "{p} absent: click if they come back",
+   "context": "Infobulle d'une pastille de présence",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "cartes.probleme.court": {
+   "text": "Problem",
+   "context": "Bandeau des cartes : « Carte à problème » (nom complet en infobulle)",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "cartes.relance.court": {
+   "text": "Follow-up",
+   "context": "Bandeau des cartes : « Relance posée » (vert une fois posée ; détail en infobulle)",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "repere.tags": {
+   "text": "Marker tags",
+   "context": "Ligne du repère : nom accessible du groupe d'étiquettes",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "repere.tag.nom_cite": {
+   "text": "Name said",
+   "context": "Étiquette de repère : un nom ou une information identifiante a été dit à l'oral (à anonymiser dans la transcription)",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "repere.tag.desaccord": {
+   "text": "Disagreement",
+   "context": "Étiquette de repère : désaccord marquant entre participants",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "repere.tag.orientation": {
+   "text": "Possible steering",
+   "context": "Étiquette de repère : le modérateur pense avoir orienté les réponses",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "repere.tag.fatigue": {
+   "text": "Fatigue",
+   "context": "Étiquette de repère : fatigue ou baisse d'attention du groupe",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.b.AV": {
+   "text": "Before you leave",
+   "context": "Page Journal : bloc obligatoire et court",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.b.AV.hint": {
+   "text": "A few clicks. Values marked \"suggested by SD\" come from the session: confirm or correct them.",
+   "context": "Page Journal : aide du bloc « Avant de partir »",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.b.PL": {
+   "text": "If needed, now or later",
+   "context": "Page Journal : bloc facultatif, replié",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.b.VE": {
+   "text": "Checks after the session",
+   "context": "Page Journal : bloc des vérifications",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.b.VE.hint": {
+   "text": "Tick when done; the log can be reopened and changed after closing (for example the next day, once the recording is retrieved).",
+   "context": "Page Journal : aide du bloc des vérifications",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.f.C.devie": {
+   "text": "Did you depart from the guide (instruction reworded, improvised follow-up, order changed, question added or skipped)?",
+   "context": "Page Journal : question oui / non",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.o.oui_non.non": {
+   "text": "No",
+   "context": "Page Journal : réponse",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.o.oui_non.oui": {
+   "text": "Yes",
+   "context": "Page Journal : réponse",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.propose": {
+   "text": "suggested by SD",
+   "context": "Page Journal : mention d'une valeur déduite de la séance, pas encore confirmée",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.confirmer": {
+   "text": "✓ Confirm",
+   "context": "Page Journal : bouton qui confirme la valeur proposée sans la changer",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.source.cartes": {
+   "text": "from the cards covered and skipped",
+   "context": "Page Journal : source d'une proposition",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.source.effectif": {
+   "text": "from the minimum attendance",
+   "context": "Page Journal : source d'une proposition",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.source.statut_et_effectif": {
+   "text": "full session, at least 4 present",
+   "context": "Page Journal : source d'une proposition",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.source.reperes": {
+   "text": "from the tagged markers",
+   "context": "Page Journal : source d'une proposition",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.source.presents_et_reperes": {
+   "text": "from attendance and markers",
+   "context": "Page Journal : source d'une proposition",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.source.cartes_a_probleme": {
+   "text": "cards flagged with the P key",
+   "context": "Page Journal : source d'une proposition",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.source.sd": {
+   "text": "checked by SD",
+   "context": "Page Journal : source d'une proposition",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.source.dernier_journal_de_ce_poste": {
+   "text": "last log filled on this computer",
+   "context": "Page Journal : source d'une proposition",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.p.statut_motif": {
+   "text": "{non} card(s) not covered, {sautees} skipped",
+   "context": "Proposition du journal : motif du statut",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.p.donnees_motif": {
+   "text": "attendance down to {n} (at {at})",
+   "context": "Proposition du journal : motif de la réserve",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.p.desaccords": {
+   "text": "Disagreements marked: {liste}",
+   "context": "Proposition du journal : dynamique du groupe",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.p.arrivee": {
+   "text": "{p} arrived at {at}",
+   "context": "Proposition du journal : incident",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.p.depart": {
+   "text": "{p} left at {at}",
+   "context": "Proposition du journal : incident",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.p.noms": {
+   "text": "Name said (to anonymise): {liste}",
+   "context": "Proposition du journal : incident",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.a.resume": {
+   "text": "steps, attendance, cards, incidents, markers: nothing to enter",
+   "context": "Page Journal : résumé du bloc replié « Ce que SD a noté »",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.a.hors": {
+   "text": "Steps off time (more than 20% difference)",
+   "context": "Page Journal, bloc A : titre",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.a.hors.longue": {
+   "text": "{nom} too long ({reel} min for {prevu})",
+   "context": "Page Journal, bloc A",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.a.hors.courte": {
+   "text": "{nom} too short ({reel} min for {prevu})",
+   "context": "Page Journal, bloc A",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.sum.propose": {
+   "text": "{n} value(s) suggested by SD",
+   "context": "Page Journal : résumé d'un bloc replié",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.sum.facultatif": {
+   "text": "optional",
+   "context": "Page Journal : résumé d'un bloc replié",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.close.hint.confirmer": {
+   "text": "To confirm: {n} value(s) suggested by SD.",
+   "context": "Page Journal : clôture bloquée",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.close.hint.deux": {
+   "text": "To fill in: {n} field(s); to confirm: {c} value(s) suggested by SD.",
+   "context": "Page Journal : clôture bloquée",
+   "status": "draft_translation",
+   "version": "0.9.0"
+  },
+  "journal.md.propose": {
+   "text": "(suggested by SD, not confirmed)",
+   "context": "Journal lisible : valeur non confirmée",
+   "status": "draft_translation",
+   "version": "0.9.0"
   }
  }
 }

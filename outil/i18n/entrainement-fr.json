@@ -42,7 +42,7 @@
    "version": "0.5.0"
   },
   "c1.1": {
-   "text": "Lisez simplement la consigne, puis posez la question et la relance (bouton « Consigne et notes » pour les voir). Notez la réponse avec les touches 1 à 3.",
+   "text": "Lisez simplement la consigne, puis posez la question et la relance : elles sont écrites sous les commandes. Les réponses du groupe ne se notent pas, elles sont dans l'enregistrement.",
    "context": "Conseil au modérateur, première carte",
    "status": "source",
    "version": "0.5.0"
@@ -60,7 +60,7 @@
    "version": "0.5.0"
   },
   "c1.4": {
-   "text": "Deux avis différents : notez-les tous les deux. Pour montrer une idée d'adaptation, cliquez sur « Nouvelle adaptation » : un cadre vide apparaît à droite. Dessinez dedans, la scène suit.",
+   "text": "Deux avis différents : laissez-les s'exprimer. Pour montrer une idée d'adaptation, cliquez sur « + Adaptation » : un cadre vide apparaît à droite. Dessinez dedans, la scène suit.",
    "context": "Conseil au modérateur, première carte, adaptation",
    "status": "source",
    "version": "0.5.0"
@@ -84,7 +84,7 @@
    "version": "0.5.0"
   },
   "c2.4": {
-   "text": "Pour un second essai : « Dupliquer l'adaptation » copie le cadre ; « Supprimer l'adaptation » en retire une (il en reste toujours au moins une). « Vue d'ensemble » montre l'original et les adaptations côte à côte.",
+   "text": "Pour un second essai, le menu « Outils » : « Dupliquer l'adaptation » copie le cadre ; « Supprimer l'adaptation » en retire une (il en reste toujours au moins une). « Vue d'ensemble » montre l'original et les adaptations côte à côte.",
    "context": "Conseil au modérateur, deuxième carte, versions",
    "status": "source",
    "version": "0.5.0"

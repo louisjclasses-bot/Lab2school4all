@@ -368,3 +368,46 @@ body.console-page { min-width: 0; min-height: 0; margin: 0; }
 
 .btn.tgl.on.warn { background: #fff3bf; border-color: #e67700; color: var(--ink); }
 .board-strip .btn.tgl.on:not(.warn) { background: #d3f9d8; border-color: #2b8a3e; color: var(--ink); }
+
+/* 0.9.0 : écran des cartes, option A de la revue du 8 décembre 2026 (une rangée de commandes, ligne de question, menu Outils, pastilles des présents) */
+.board-strip { flex-wrap: nowrap; overflow: visible; gap: 0.35rem; }
+.board-strip .btn, .board-strip .board-card { white-space: nowrap; }
+.board-strip .btn { padding: 0.15rem 0.5rem; }
+@media (max-width: 1360px) { .board-strip { flex-wrap: wrap; } }
+.strip-sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 0.15rem; }
+.board-menu-wrap { position: relative; display: inline-flex; }
+.board-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.4rem; background: #fff; border: 1px solid var(--line); border-radius: 0.375rem; box-shadow: 0 6px 18px rgba(0,0,0,0.18); min-width: 13rem; }
+.board-menu[hidden] { display: none; }
+.board-menu .btn { justify-content: flex-start; text-align: left; width: 100%; }
+.dots { display: inline-flex; gap: 0.2rem; }
+.dotp { min-width: 2.1rem; min-height: 2.1rem; border-radius: 999px; border: 2px solid #2b8a3e; background: #ebfbee; color: #1b5e20; font-weight: 700; font-size: 0.8rem; cursor: pointer; padding: 0 0.2rem; }
+.dotp.off { border-color: #868e96; background: #f1f3f5; color: #495057; text-decoration: line-through; }
+.dotp:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.board-question { margin: 0; flex: 0 0 auto; padding: 0.3rem 0.6rem; background: #fff; border-left: 4px solid var(--navy); border-radius: 0.25rem; font-size: 0.95rem; line-height: 1.35; }
+.board-question .bq-rappel { float: right; color: var(--navy); font-weight: 700; font-size: 0.85rem; margin-left: 1rem; }
+.strip-next-phase[hidden] { display: none; }
+.rep-tags { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; }
+.rep-tags .btn { min-height: 2.1rem; padding: 0.1rem 0.6rem; }
+/* 0.9.0 : journal en deux temps (option J1) : boutons à un clic, valeurs proposées par SD, blocs repliés */
+.jneuf .jf { margin: 0.75rem 0; }
+.jf[hidden] { display: none; }
+.jf-btns { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.jf-btn { min-height: 2.75rem; padding: 0.25rem 0.9rem; }
+.jf-btn[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.jf.propose .jf-btn[aria-pressed=true] { background: #fff; color: var(--navy); border: 2px dashed var(--navy); }
+.jf.propose textarea, .jf.propose input[type=text] { border-style: dashed; }
+.jf-prop { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0.125rem 0 0.375rem; font-size: 0.9rem; }
+.jf-prop[hidden] { display: none; }
+.jf-prop-l { font-weight: 700; color: var(--navy); background: #e7eefa; border-radius: 0.25rem; padding: 0.05rem 0.5rem; }
+.jf-prop-src { color: var(--muted); }
+.jf-ok { min-height: 2.25rem; padding: 0.1rem 0.75rem; font-weight: 700; }
+details.jbloc > summary { cursor: pointer; font-weight: 700; font-size: 1.125rem; min-height: 2.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+details.jbloc > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.jsum-hint { font-weight: 400; font-size: 0.9rem; color: var(--muted); }
+.jA-hors { margin: 0.25rem 0 0.5rem; }
+/* 0.9.0 : étapes avant le Go plus compactes (4 étapes) : boutons à droite du texte quand la place le permet */
+.chk-group.steps .chk-body { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.6rem; }
+.chk-group.steps .chk-detail { flex: 1 1 14rem; }
+.chk-group.steps .chk-act { margin-top: 0; }
+/* bouton enfoncé du bandeau des cartes (fond vert clair) : touche lisible */
+.board-strip .btn.tgl.on:not(.warn) kbd { background: #fff; border-color: #2b8a3e; color: var(--ink); }

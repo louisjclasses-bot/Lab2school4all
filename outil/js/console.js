@@ -6,7 +6,7 @@ import { Link } from "./link.js";
 import { Stage } from "./stage.js";
 import { Store } from "./store.js";
 import { Backup, canWriteFiles } from "./backup.js";
-import { Session } from "./session.js";
+import { Session, ETIQUETTES_REPERE } from "./session.js";
 import { sceneView, consoleView } from "./view.js";
 import { currentPhase, phaseCardId, presentCount, placedTokens, effectifsEffectifs, CALIB, groupZoom, needsZoom, echangeRang, openIncident } from "./state.js";
 import { planSummary } from "./plan.js";
@@ -16,7 +16,7 @@ import { Trainer, loadScenario } from "./training.js";
 import { Tour } from "./tour.js";
 import { ObsRecorder } from "./obs_rec.js";
 import { buildJournal, refreshJournal, markTentative } from "./journal_view.js";
-import { journalExport, journalMarkdown } from "./journal_logic.js";
+import { journalExport, journalMarkdown, propositions } from "./journal_logic.js";
 import { resoudreProfil, fetchText } from "./profil.js";
 import { TableauConsole } from "./tableau_console.js";
 import { empreinteVendor, EXCALIDRAW_VERSION } from "./tableau_vendor.js";
@@ -411,7 +411,7 @@ window.addEventListener("resize", scheduleFit);
 function renderIf() { if (session && session.s.status !== "setup") renderRun(); else if (app.dataset.view === "setup") renderSetup(); }
 const $ = (s, r = app) => r.querySelector(s);
 function btn(textKey, onclick, opts = {}) {
-  return el("button", { type: "button", class: "btn " + (opts.cls || ""), onclick, disabled: opts.disabled, title: opts.title, dataset: opts.data }, opts.raw ?? t(textKey), opts.key ? el("kbd", {}, opts.key) : null);
+  return el("button", { type: "button", class: "btn " + (opts.cls || ""), onclick, disabled: opts.disabled, title: opts.title, dataset: opts.data, hidden: opts.hidden }, opts.raw ?? t(textKey), opts.key ? el("kbd", {}, opts.key) : null);
 }
 function toast(text) {
   clearTimeout(ui.toastT);
@@ -508,7 +508,8 @@ function startupPayload() {
   const s = session.s, d = displayInfo(), cardsSt = ui.loading ? "todo" : !lib ? "todo" : lib.errors.length ? "ko" : "ok";
   const resultats = [{ id: "cartes", statut: cardsSt }, { id: "police", statut: d.arial_available ? "ok" : "warn" }, { id: "affichage", statut: d.window_w >= 1280 && d.window_h >= 600 ? "ok" : "warn" },
     { id: "stockage", statut: typeof indexedDB !== "undefined" ? "ok" : "ko" }, { id: "liaison", statut: sceneAlive() ? (sceneSame() && sceneSame().length ? "warn" : "ok") : "todo" },
-    { id: "sauvegarde", statut: s.backup.mode ? (s.backup.mode === "degrade" ? "warn" : "ok") : "todo" }, { id: "synchro", statut: s.sync.audio ? "ok" : "todo" }];
+    { id: "sauvegarde", statut: s.backup.mode ? (s.backup.mode === "degrade" ? "warn" : "ok") : "todo" }, { id: "synchro", statut: s.sync.audio ? "ok" : "todo" },
+    { id: "audio_local", statut: obs && obs.used ? "ok" : s.sync.local ? (s.sync.local.etat === "lance" ? "ok" : "absent") : "todo" }];          // 0.9.0 : étape 4 avant le Go
   return { resultats, largeur: d.window_w, hauteur: d.window_h, ratio: d.pixel_ratio, echelle: ui.zoomUi ?? null };
 }
 const startGo = () => { session.recordStartup(startupPayload()); return res(session.go()); };
@@ -550,8 +551,14 @@ function checksTable() {
     btn("check.backup.degrade", () => { backup.useDegraded(`${cfg.fg_id}_${new Date().toISOString().slice(0, 10)}`); session.setBackup("degrade", null); renderSetup(); }, { disabled: !session, data: { act: "degrade" } }),
     DEV ? btn("check.backup.opfs", async () => { await backup.useOPFS(`${cfg.fg_id}_test.json`); session.setBackup("continu", backup.name); renderSetup(); }, { data: { act: "opfs" } }) : null);
   steps.append(tagged(row(bk ? (bk === "degrade" ? "warn" : "ok") : "todo", step(2, t("check.backup")), bkDetail, TRAINING() ? null : bkBtns), "backup"));
+  // 3. Enregistrement de la visio : le clic, au moment où l'enregistrement démarre, pose la marque de synchronisation (console seulement, rien sur la scène).
   steps.append(tagged(row(s && s.sync.audio ? "ok" : "todo", step(3, t("check.sync")), s && s.sync.audio ? t("check.sync.done", { at: fmtClock(s.sync.audio) }) : t("check.sync.todo"),
     btn("check.sync.btn", () => { session.syncAudio(); renderSetup(); }, { disabled: !session, data: { act: "sync" } })), "sync"));
+  // 4. Audio local de secours : lancé, ou absent (choix explicite). Avec OBS qui enregistre, l'étape est faite d'elle-même.
+  const loc = s && s.sync.local, obsRec = !!(obs && obs.used);
+  steps.append(tagged(row(obsRec || loc ? "ok" : "todo", step(4, t("check.local")), obsRec ? t("check.local.obs") : loc ? t("check.local." + loc.etat, { at: fmtClock(loc.ms) }) : t("check.local.todo"),
+    obsRec ? null : el("div", { class: "row-btns" }, btn("check.local.btn", () => { res(session.audioLocal("lance")); renderSetup(); }, { disabled: !session, cls: loc && loc.etat === "lance" ? "on" : "", data: { act: "audio-local" } }),
+      btn("check.local.none", () => { res(session.audioLocal("absent")); renderSetup(); }, { disabled: !session, cls: loc && loc.etat === "absent" ? "on" : "", data: { act: "audio-local-absent" } }))), "local"));
   // 2. Contrôles faits par l'outil
   tb.append(auto); auto.append(sect(t("setup.auto")));
   const cardsSt = ui.loading ? "wait" : !lib ? "todo" : lib.errors.length ? "ko" : "ok";
@@ -598,6 +605,8 @@ function missing() {
   else {
     if (!lib || lib.errors.length || ui.loading) m.push("setup.miss.cards");
     if (!session.s.backup.mode) m.push("setup.miss.backup");
+    if (!TRAINING() && !session.s.sync.audio) m.push("setup.miss.visio");          // 0.9.0 : on ne peut plus oublier de lancer l'enregistrement (l'entraînement n'enregistre rien)
+    if (!TRAINING() && !session.s.sync.local && !(obs && obs.used)) m.push("setup.miss.local");
   }
   return m;
 }
@@ -687,7 +696,7 @@ function doRenderRun() {
   const head = el("header", { class: "bar" }, logoImg(),
     el("strong", {}, cfg.fg_id),
     el("span", { class: "phase-name" }, t("console.phase", { name: s.status === "ended" ? t("phase.end") : p ? t("phase." + p.id) : "" })),
-    cid && p.module !== "tutoriel" && s.status !== "ended" ? el("span", { class: "counter" }, t("console.card", { n: s.cursor[p.id] + 1, total: seqN })) : null,
+    cid && p.module !== "tutoriel" && s.status !== "ended" && !(board && p.module === "cartes") ? el("span", { class: "counter" }, t("console.card", { n: s.cursor[p.id] + 1, total: seqN })) : null,
     groupZoom(s) > 100 && s.status !== "ended" ? el("span", { class: "counter zoomg-badge", role: "status" }, t("zoomg.badge", { n: groupZoom(s) })) : null,
     el("span", { class: "grow" }),
     btn("console.progress", showProgress, { data: { act: "progress" } }),
@@ -701,7 +710,7 @@ function doRenderRun() {
   const boardMode = !!(board && p && p.module === "cartes" && s.status !== "ended");          // le tableau remplace les trois colonnes : consigne et notes passent dans un panneau repliable
   if (boardMode) { board.start(); if (cid) board.show(cid); }
   else if (board && s.status !== "setup" && !board.ready) board.start();          // chargement d'Excalidraw dès l'accueil : prêt quand les cartes commencent
-  const left = el("div", { class: "col-left" }, el("section", { class: "card preview-card" }, el("h2", {}, t("console.preview")), previewBox), descriptionCard(s, p), zoomPanel());
+  const left = el("div", { class: "col-left" }, el("section", { class: "card preview-card" }, el("h2", {}, t("console.preview")), previewBox), descriptionCard(s, p), zoomUtile() ? zoomPanel() : null);
   presentsBox.replaceChildren(el("h2", {}, t("console.present"), el("span", { class: "n" }, t("console.present.n", { n: presentCount(s), total: outil.participants.length }))), presentsRow(),
     ...(s.status === "paused" ? [confirmPresentsRow(session.presentsConfirmed())] : []));          // replaceChildren(null) écrirait « null » à l'écran
   notesBox.replaceChildren(...notesContent());
@@ -740,7 +749,11 @@ function popRow() {
       oninput: e => { ui.repereDraft = e.target.value; },
       onkeydown: e => { if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); e.stopPropagation(); saveRepere(); } },
       onblur: () => { if (!rendering) saveRepere(); } });
-    return el("div", { class: "pop-row", role: "group", dataset: { pop: "repere" } }, el("span", { class: "pop-l" }, t("repere.label", { at: r ? fmtClock(Date.parse(r.t)) : "" })), f,
+    // Étiquettes (0.9.0) : un clic, sans quitter le champ (pointerdown sans effet sur le focus : le champ ne perd pas la saisie en cours)
+    const tags = el("span", { class: "rep-tags", role: "group", "aria-label": t("repere.tags") }, ...ETIQUETTES_REPERE.map(k => { const on = !!(r && (r.etiquettes || []).includes(k));
+      return el("button", { type: "button", class: "btn tgl" + (on ? " on" : ""), "aria-pressed": String(on), dataset: { tag: k }, onpointerdown: e => e.preventDefault(),
+        onclick: () => { if (res(session.repereEtiquette(pop.id, k)).ok) { ui.pop.focus = true; renderRun(); } } }, t("repere.tag." + k)); }));
+    return el("div", { class: "pop-row", role: "group", dataset: { pop: "repere" } }, el("span", { class: "pop-l" }, t("repere.label", { at: r ? fmtClock(Date.parse(r.t)) : "" })), f, tags,
       el("span", { class: "warnmsg" }, el("span", { class: "ico warn", "aria-hidden": "true" }), t("console.note.warn")));
   }
   const open = openIncident(s);
@@ -759,10 +772,10 @@ function keysHelp() {
     tutoriel: [[["Z"], "zoom"]],
     echange_libre: [[["N"], "qnext"], [[t("key.shift"), "N"], "qprev"]],
     discussion: [[["B"], "bascule"], [["N"], "next"], [["Z"], "zoom"]],
-    cartes: [[["1", "2", "3"], "rep"], [["R"], "relance"], [["P"], "probleme"], [["N"], "next"], [["Z"], "zoom"]],
+    cartes: [[["R"], "relance"], [["P"], "probleme"], [["N"], "next"], [["Z"], "zoom"]],
     jugement: [[["←", "→"], "shift"], [[R], "place"], [[ENT], "validate"], [["X"], "cycle"], [["D"], "dup"], [[DEL], "remove"], [["N"], "next"], [["Z"], "zoom"]]
   };
-  const set = [...(sets[p.module] || []), [["M"], "repere"]];
+  const set = [...(sets[p.module] || []).filter(([, a]) => a !== "zoom" || zoomUtile()), [["M"], "repere"]];
   return el("section", { class: "keys", "aria-labelledby": "keys-h" }, el("h2", { id: "keys-h" }, t("console.keys.title")),
     el("ul", { class: "keylist" }, ...set.map(([ks, a]) => el("li", {}, ...ks.map(k => el("kbd", {}, k)), el("span", {}, t("keyhelp." + a))))));
 }
@@ -779,6 +792,9 @@ function notesContent() {
   return [el("h2", {}, el("span", { id: "notes-h" }, t("console.notes")), el("span", { class: "warnmsg" }, el("span", { class: "ico warn", "aria-hidden": "true" }), t("console.note.warn"))), ta,
     btn("console.note.add", () => { if (res(session.addNote(ta.value)).ok) { ta.value = ""; toast(t("console.note.saved")); } }, { data: { act: "note" } })];
 }
+// Zoom de la scène : utile au tri, à la discussion, au jugement, au tutoriel, et aux cartes sans tableau. Avec le tableau, le dessin a son propre zoom :
+// le panneau (toujours grisé dans le protocole « FG pratiques ») et la touche Z disparaissent (0.9.0).
+function zoomUtile() { const s = session.s; return s.phases.some(p => ["tri", "discussion", "jugement", "tutoriel"].includes(p.module)) || (!board && s.phases.some(p => p.module === "cartes")); }
 function zoomPanel() {
   const s = session.s, p = currentPhase(s);
   const on = p && ["tri", "discussion", "jugement", "tutoriel", "cartes"].includes(p.module) && phaseCardId(s, p.id);
@@ -796,7 +812,7 @@ function phasePanel() {
   if (s.status === "ended") {
     box.append(el("h2", {}, t("console.ended")), exportCheckBlock(), el("p", { class: "hint" }, t("end.rec.reminder")), obsEndBlock() || "", btn("console.export.restricted", exportRestricted, { data: { act: "export-restricted" } }),
       board && board.started ? tableauExportBlock() : "",
-      session.hasJournal() ? btn("journal.open", openJournalClicked, { cls: "primary big", data: { act: "journal-open" } }) : null);
+      session.hasJournal() ? btn("journal.open", openJournalClicked, { cls: "primary big", data: { act: "journal-open" } }) : "");          // Element.append(null) écrirait « null » à l'écran
     return box;
   }
   if (!p) return box;
@@ -824,10 +840,18 @@ function updateExportCheck(b) {
   setText(b.querySelector("[data-ec=state]"), t("end.export.state", { etat: t("end.export.st." + backup.status()) }));
 }
 // Journal du modérateur : ouverture, page, clôture, téléchargement (journal_<fg_id>.json et .md)
-function openJournalClicked() { res(session.openJournal()); }
+// Ouverture du journal : SD propose ce qu'il peut déduire de la séance (journal_logic.propositions) ; le modérateur confirme ou corrige.
+// « Rempli par » : les initiales du dernier journal clos sur ce poste (stockage du navigateur ; jamais en entraînement).
+const INITIALES = "sd.journal.initiales";
+function openJournalClicked() {
+  let initiales = null; try { initiales = TRAINING() ? null : localStorage.getItem(INITIALES); } catch (e) { initiales = null; }
+  const props = session.s.phases.some(p => p.module === "journal" && p.started) ? [] : propositions(session.s, header, { tr: t, fmtClock, exportOk: !!backup && backup.status() === "ok" && !backup.dirty, initiales });
+  res(session.openJournal(props));
+}
 function journalCtx() {
   return { session, header, t, el, fmtClock, training: TRAINING(), onError: r => toast(t("err." + r.raison)),
-    onClose: () => { const root = $(".journal"); markTentative(root); const r = session.closeJournal(); if (!r.ok) { toast(t("err." + r.raison)); refreshJournal(root, journalCtx()); } },
+    onClose: () => { const root = $(".journal"); markTentative(root); const r = session.closeJournal(); if (!r.ok) { toast(t("err." + r.raison)); refreshJournal(root, journalCtx()); return; }
+      try { const ini = session.s.journal.valeurs["G.rempli_par"]; if (ini && !TRAINING()) localStorage.setItem(INITIALES, String(ini).slice(0, 40)); } catch (e) { /* stockage indisponible : rien à proposer la prochaine fois */ } },
     onDownload: () => {
       const def = session.journalDef(), base = "journal_" + header.fg_id;
       downloadText(JSON.stringify(journalExport(def, session.s, header), null, 1), base + ".json", "application/json");
@@ -895,29 +919,29 @@ function allerCarteSuivante() {
   if (session.relanceFaite()) return res(session.nextCard());
   askMotif("dlg.skiprel", m => { if (res(session.relance("passee", m)).ok) res(session.nextCard()); });
 }
-function boutonProbleme(id) {
+function boutonProbleme(id, court = false) {          // court : libellé du bandeau des cartes (« Problème »), le nom complet en infobulle
   const on = !!(id && session.s.cards[id].pratique && session.s.cards[id].pratique.probleme);
-  return el("button", { type: "button", class: "btn tgl" + (on ? " on warn" : ""), "aria-pressed": String(on), disabled: !id, dataset: { act: "probleme" }, onclick: () => res(session.toggleProbleme()) }, t("cartes.probleme.btn"), el("kbd", {}, "P"));
+  return el("button", { type: "button", class: "btn tgl" + (on ? " on warn" : ""), "aria-pressed": String(on), disabled: !id, dataset: { act: "probleme" }, title: court ? t("cartes.probleme.btn") : null, onclick: () => res(session.toggleProbleme()) }, t(court ? "cartes.probleme.court" : "cartes.probleme.btn"), el("kbd", {}, "P"));
 }
 function panelCartes(box) {
   const s = session.s, p = currentPhase(s), id = phaseCardId(s, p.id), cs = session.consignes(p.id), k = cs && !cs.erreur ? cs.contenu : null;
+  const avecTableau = !!board;          // avec le tableau, question, relance, carte à problème et navigation sont dans le bandeau : le panneau garde la consigne de lecture, la liste et « Sauter la carte »
   box.append(el("h2", {}, t("phase." + p.id)));
   if (!id) { box.append(el("p", {}, t("cartes.none"))); return; }
   const def = lib.def(id) || {}, x = s.cards[id].pratique || { reponses: [], relances: [] };
   box.append(el("div", { class: "cardinfo" }, el("strong", {}, lib.label(id)), def.domaine ? el("span", { class: "label" }, " · " + t("cartes.domaine." + def.domaine)) : null, def.type_exercice ? el("span", { class: "label" }, " · " + def.type_exercice) : null));
   if (!k) { box.append(el("p", { class: "qstate warn", role: "alert" }, el("span", { class: "ico warn", "aria-hidden": "true" }), t("consignes.absentes", { fichier: cs ? cs.fichier : p.consignes || "-" }))); }
   else {
-    box.append(el("p", { class: "hint cartes-lecture" }, k.lecture),
-      el("div", { class: "question cartes-q" }, el("h3", {}, t("cartes.question.title"), cs.statut === "draft" ? el("span", { class: "draft-tag" }, t("consignes.draft")) : null), el("p", { class: "qtext", lang: cs.langue }, k.question),
+    box.append(el("p", { class: "hint cartes-lecture" }, k.lecture));
+    // 0.9.0 (R1) : plus de boutons de réponse (Rien à adapter, Inadaptable...) : les réponses du groupe sont dans la transcription.
+    if (!avecTableau) box.append(el("div", { class: "question cartes-q" }, el("h3", {}, t("cartes.question.title"), cs.statut === "draft" ? el("span", { class: "draft-tag" }, t("consignes.draft")) : null), el("p", { class: "qtext", lang: cs.langue }, k.question),
         el("p", { class: "relances" }, el("strong", {}, t("cartes.relance.title") + " : "), k.relance),
         el("div", { class: "row" }, btn("cartes.relance.btn", () => res(session.relance()), { key: "R", data: { act: "relance" } }), boutonProbleme(id),
-          el("span", { class: "hint", role: "status" }, x.relances.length ? t("cartes.relance.done", { n: x.relances.length, at: fmtClock(Date.parse(x.relances[x.relances.length - 1].t)) }) : t("cartes.relance.none")))),
-      el("div", { class: "reponses", role: "group", "aria-label": t("cartes.reponses.title") }, el("h3", {}, t("cartes.reponses.title")),
-        el("div", { class: "row" }, ...k.reponses.map((r, i) => { const on = session.reponseActive(id, r.id);
-          return el("button", { type: "button", class: "btn tgl" + (on ? " on" : ""), "aria-pressed": String(on), dataset: { act: "reponse", rep: r.id }, onclick: () => res(session.setReponse(r.id)) }, r.texte, el("kbd", {}, String(i + 1))); }))));
+          el("span", { class: "hint", role: "status" }, x.relances.length ? t("cartes.relance.done", { n: x.relances.length, at: fmtClock(Date.parse(x.relances[x.relances.length - 1].t)) }) : t("cartes.relance.none")))));
   }
   box.append(cartesList(s.seq[p.id], id));
-  box.append(el("div", { class: "row" }, btn("cartes.precedente", () => res(session.prevCard()), { disabled: !session.canPrev(), data: { act: "prev" } }), btn(session.isLastCard() ? "tri.finish" : "tri.next", allerCarteSuivante, { cls: "primary big", key: "N", disabled: !session.canNext(), data: { act: "next" } }),
+  box.append(el("div", { class: "row" }, avecTableau ? null : btn("cartes.precedente", () => res(session.prevCard()), { disabled: !session.canPrev(), data: { act: "prev" } }),
+    avecTableau ? null : btn(session.isLastCard() ? "tri.finish" : "tri.next", allerCarteSuivante, { cls: "primary big", key: "N", disabled: !session.canNext(), data: { act: "next" } }),
     btn("tri.skipcard", () => askMotif("dlg.skipcard", m => res(session.skipCard(m))), { data: { act: "skip-card" } })));
 }
 // Cartes de la partie avec leur état (à faire, en cours, traitée, sautée) et le temps passé.
@@ -933,7 +957,7 @@ function cartesList(ids, cur) {
 function panelPause(box) {
   const s = session.s, p = currentPhase(s), started = !!p.pause_started;
   box.append(el("h2", {}, t("phase." + p.id)), el("p", {}, t("pause.hint", { n: p.planned_min })),
-    started ? el("p", { class: "pause-info", role: "status" }, el("span", {}, t("pause.started", { at: fmtClock(p.pause_started) })), " ", el("strong", { class: "pause-left", dataset: { pauseLeft: "1" } })) : null,
+    started ? el("p", { class: "pause-info", role: "status" }, el("span", {}, t("pause.started", { at: fmtClock(p.pause_started) })), " ", el("strong", { class: "pause-left", dataset: { pauseLeft: "1" } })) : "",          // Element.append(null) écrirait « null » (bogue vu le 8 décembre)
     btn("pause.start", () => res(session.startBreak()), { cls: "primary big", disabled: started || s.status !== "running", data: { act: "pause-start" } }),
     el("div", { class: "pause-presents" }, el("h3", {}, t("pause.presents.title")), presentsRow(), confirmPresentsRow(session.presentsConfirmed(p.id))));
 }
@@ -1153,31 +1177,59 @@ function makeBoard() {
 function exportFull() { const o = session.exportObject(); if (board && board.started) o.tableau = board.exportPart(); return o; }
 async function boardCheckpoint(cause) { const h = await board.checkpoint(cause); if (session) session.tableauPoint(cause, h); return h; }
 const drawerOpen = () => ui.drawer != null ? ui.drawer : (header.tableau.panneau === "ouvert" || (header.tableau.panneau === "auto" && window.innerWidth >= 1900));
+// Écran des cartes, option A de la revue du 8 décembre 2026 : une seule rangée de commandes, puis la ligne de question toujours visible.
+// Navigation (précédente, carte n / m, suivante) ; versions et « + Adaptation » ; menu « Outils ▾ » (dupliquer, supprimer, recentrer, vue d'ensemble, pointeur) ;
+// relance et carte à problème ; présents en pastilles ; « Phase suivante » seulement quand le temps de l'étape est dépassé ; panneau (consigne, notes, liste des cartes).
+// Les commandes du menu restent dans la page (masquées) : leur état (désactivé, enfoncé) se lit sans ouvrir le menu.
 function boardStrip(p, cid, seqN) {
   const s = session.s, b = board, vs = b.started ? b.versions() : [], cur = b.cur.version, off = !b.started || !cid, open = drawerOpen(), relOk = session.relanceFaite();
   const tg = (v, on, act) => el("button", { type: "button", class: "btn tgl" + (on ? " on" : ""), "aria-pressed": String(on), dataset: act, onclick: () => b.version(v) }, v === "O" ? t("tableau.original") : v);
+  const fermer = fn => () => { ui.menuOutils = false; fn(); };
+  const menu = el("div", { class: "board-menu", role: "menu", id: "board-menu", hidden: !ui.menuOutils },
+    btn("tableau.dupliquer", fermer(() => res(b.duplicate())), { disabled: off || cur === "O", data: { act: "board-dup" } }),
+    btn("tableau.supprimer", fermer(() => dialog({ title: t("tableau.supprimer.titre", { v: cur }), body: t("tableau.supprimer.corps"), ok: "tableau.supprimer.ok", onOk: () => { res(b.supprimerAdaptation()); renderRun(); } })), { disabled: off || cur === "O" || vs.length < 3, data: { act: "board-del" }, title: cur === "O" ? t("tableau.supprimer.original") : vs.length < 3 ? t("tableau.supprimer.derniere") : t("tableau.supprimer.info") }),
+    btn("tableau.recentrer", fermer(() => b.fit()), { disabled: off, data: { act: "board-fit" } }),
+    btn("tableau.ensemble", fermer(() => b.overview()), { disabled: off, data: { act: "board-overview" } }),
+    el("button", { type: "button", class: "btn tgl" + (b.pointeur ? " on" : ""), "aria-pressed": String(b.pointeur), dataset: { act: "board-pointeur" }, title: t("tableau.pointeur.info"), onclick: () => { b.setPointeur(!b.pointeur); ui.menuOutils = false; renderRun(); } }, t("tableau.pointeur")));
+  const outils = el("span", { class: "board-menu-wrap" }, el("button", { type: "button", class: "btn", "aria-haspopup": "true", "aria-expanded": String(!!ui.menuOutils), "aria-controls": "board-menu", dataset: { act: "board-menu" },
+    onclick: () => { ui.menuOutils = !ui.menuOutils; renderRun(); } }, t("tableau.outils")), menu);
   return el("div", { class: "board-strip", role: "toolbar", "aria-label": t("tableau.barre") },
-    el("strong", { class: "board-card" }, cid ? t("console.card", { n: s.cursor[p.id] + 1, total: seqN }) : ""),
+    btn("cartes.precedente.court", () => res(session.prevCard()), { disabled: off || !session.canPrev(), data: { act: "board-prev" }, title: t("cartes.precedente") }),
+    el("strong", { class: "board-card" }, cid ? t("console.card.court", { n: s.cursor[p.id] + 1, total: seqN }) : ""),
+    btn(session.isLastCard() ? "tri.finish" : "tri.next", allerCarteSuivante, { cls: "primary", key: "N", disabled: !session.canNext(), data: { act: "board-next" } }),
+    el("span", { class: "strip-sep", "aria-hidden": "true" }),
     el("span", { class: "board-versions", role: "group", "aria-label": t("tableau.versions") }, ...vs.map(v => tg(v, v === cur, { act: "board-version", v }))),
-    btn("tableau.nouvelle", () => res(b.newAdaptation()), { disabled: off, data: { act: "board-new" } }),
-    btn("tableau.dupliquer", () => res(b.duplicate()), { disabled: off || cur === "O", data: { act: "board-dup" } }),
-    btn("tableau.supprimer", () => dialog({ title: t("tableau.supprimer.titre", { v: cur }), body: t("tableau.supprimer.corps"), ok: "tableau.supprimer.ok", onOk: () => { res(b.supprimerAdaptation()); renderRun(); } }), { disabled: off || cur === "O" || vs.length < 3, data: { act: "board-del" }, title: cur === "O" ? t("tableau.supprimer.original") : vs.length < 3 ? t("tableau.supprimer.derniere") : t("tableau.supprimer.info") }),
-    btn("tableau.recentrer", () => b.fit(), { disabled: off, data: { act: "board-fit" } }),
-    btn("tableau.ensemble", () => b.overview(), { disabled: off, data: { act: "board-overview" } }),
-    el("button", { type: "button", class: "btn tgl" + (b.pointeur ? " on" : ""), "aria-pressed": String(b.pointeur), dataset: { act: "board-pointeur" }, title: t("tableau.pointeur.info"), onclick: () => { b.setPointeur(!b.pointeur); renderRun(); } }, t("tableau.pointeur")),
+    btn("tableau.nouvelle.court", () => res(b.newAdaptation()), { disabled: off, data: { act: "board-new" }, title: t("tableau.nouvelle") }),
+    outils,
+    el("span", { class: "strip-sep", "aria-hidden": "true" }),
+    btn("cartes.relance.court", () => res(session.relance()), { cls: "tgl" + (relOk ? " on" : ""), key: "R", disabled: off, data: { act: "board-relance" }, title: relOk ? t("cartes.relance.faite") : t("cartes.relance.none") }),
+    boutonProbleme(cid, true),
+    presentsDots(),
     el("span", { class: "grow" }),
     b.journal.degrade ? el("span", { class: "board-warn", role: "alert" }, t("tableau.alerte.sauvegarde")) : null,
-    el("span", { class: "board-rappel", role: "note" }, t("tableau.rappel")),
-    btn("cartes.relance.btn", () => res(session.relance()), { cls: "tgl" + (relOk ? " on" : ""), key: "R", disabled: off, data: { act: "board-relance" }, title: relOk ? t("cartes.relance.faite") : t("cartes.relance.none") }),
-    boutonProbleme(cid),
-    btn("cartes.precedente", () => res(session.prevCard()), { disabled: off || !session.canPrev(), data: { act: "board-prev" } }),
-    btn(session.isLastCard() ? "tri.finish" : "tri.next", allerCarteSuivante, { cls: "primary", key: "N", disabled: !session.canNext(), data: { act: "board-next" } }),
-    el("button", { type: "button", class: "btn", "aria-expanded": String(open), dataset: { act: "board-drawer" }, onclick: () => { ui.drawer = !open; renderRun(); } }, t(open ? "tableau.panneau.replier" : "tableau.panneau.ouvrir")));
+    btn("", askNextPhase, { raw: t("console.nextphase", { name: session.isLastPhase() ? t("phase.end") : t("phase." + session.nextActive().id) }), cls: "warn strip-next-phase", disabled: s.status !== "running", data: { act: "strip-next-phase" }, hidden: !etapeDepassee() }),          // n'apparaît que si le temps de l'étape est dépassé (mis à jour par tick)
+    el("button", { type: "button", class: "btn", "aria-expanded": String(open), dataset: { act: "board-drawer" }, title: t(open ? "tableau.panneau.replier" : "tableau.panneau.ouvrir"), onclick: () => { ui.drawer = !open; renderRun(); } }, t(open ? "tableau.panneau.replier.court" : "tableau.panneau.ouvrir.court")));
+}
+// Temps de l'étape dépassé : « Phase suivante » apparaît dans le bandeau des cartes (sinon elle est dans le panneau).
+function etapeDepassee() { const tm = timing(session.s, session.now(), { total_work_min: cfg.total_work_min || outil.total_work_min, warn_ratio: outil.alerts.warn_ratio }); return !!(tm && tm.step && tm.step.level === "over"); }
+// Ligne de question sous la rangée de commandes : question et relance de la carte, toujours visibles (avant : dans le panneau replié sous 1900 px de large).
+function questionLine(p) {
+  const cs = session.consignes(p.id), k = cs && !cs.erreur ? cs.contenu : null; if (!k) return null;
+  return el("p", { class: "board-question", lang: cs.langue }, el("strong", {}, t("cartes.question.court") + " "), k.question, el("span", { class: "bq-sep", "aria-hidden": "true" }, " · "),
+    el("strong", {}, t("cartes.relance.title") + " : "), k.relance, el("span", { class: "bq-rappel" }, t("tableau.rappel")));
+}
+// Présents en pastilles (bandeau des cartes) : un clic marque un départ ou un retour, comme le bloc « Présents ».
+function presentsDots() {
+  const s = session.s;
+  return el("span", { class: "dots", role: "group", "aria-label": t("console.present") }, ...outil.participants.map(pid => {
+    const on = s.present[pid];
+    return el("button", { type: "button", class: "dotp " + (on ? "on" : "off"), "aria-pressed": String(on), dataset: { p: pid }, title: t(on ? "presents.dot.on" : "presents.dot.off", { p: pid }), onclick: () => session.setPresent(pid, !on) }, pid);
+  }));
 }
 function boardMain(p, cid, seqN) {
   const wrap = el("div", { class: "board-wrap", dataset: { board: "1" } }, board.host);
-  const drawer = drawerOpen() ? el("aside", { class: "board-drawer", "aria-label": t("tableau.panneau") }, trainer && TRAINING() ? trainer.panel() : null, phasePanel(), presentsBox, notesBox, keysHelp(), el("div", { class: "about-row" }, aboutBtn())) : null;
-  return el("main", { class: "run board-run" }, boardStrip(p, cid, seqN), el("div", { class: "board-area" }, wrap, drawer));
+  const drawer = drawerOpen() ? el("aside", { class: "board-drawer", "aria-label": t("tableau.panneau") }, trainer && TRAINING() ? trainer.panel() : null, phasePanel(), notesBox, keysHelp(), el("div", { class: "about-row" }, aboutBtn())) : null;
+  return el("main", { class: "run board-run" }, boardStrip(p, cid, seqN), questionLine(p), el("div", { class: "board-area" }, wrap, drawer));
 }
 function downloadBlob(blob, name) { const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 function tableauExportBlock() {
@@ -1194,16 +1246,15 @@ function tableauExportBlock() {
 // ---- avancement (console seulement)
 function showProgress() {
   const s = session.s;
+  const pratiques = s.phases.some(p => p.module === "cartes");          // profil sans tri : pas de colonne des placements (ni des réponses, retirées en 0.9.0)
   const rows = s.order.map(id => {
     const c = s.cards[id];
     const st = c.skipped ? "skipped" : c.done ? "done" : c.entered ? "current" : "todo";
-    const pl = c.pratique ? c.pratique.reponses.filter(r => session.reponseActive(id, r.reponse)).map(r => r.reponse).filter((r, i, a) => a.indexOf(r) === i).join(", ") : placedTokens(c).map(x => t("case." + x.case)).join(" + ");
-    return el("tr", {}, el("td", {}, String(c.rang)), el("td", {}, lib.label(id)), el("td", {}, t("progress.st." + st)), el("td", {}, pl || "-"), el("td", {}, c.spent_ms ? fmtMS(c.spent_ms) : "-"));
+    const pl = pratiques ? null : el("td", {}, placedTokens(c).map(x => t("case." + x.case)).join(" + ") || "-");
+    return el("tr", {}, el("td", {}, String(c.rang)), el("td", {}, lib.label(id)), el("td", {}, t("progress.st." + st)), pl, el("td", {}, c.spent_ms ? fmtMS(c.spent_ms) : "-"));
   });
-  const pratiques = s.phases.some(p => p.module === "cartes");          // profil sans tri : la colonne des placements devient celle des réponses notées
-  dialog({ title: t("progress.title"), wide: true, ok: "dlg.close", body: el("table", { class: "progress" }, el("thead", {}, el("tr", {}, ...["n", "card", "status", pratiques ? "reponses" : "placements", "time"].map(k => el("th", {}, t("progress.h." + k))))), el("tbody", {}, ...rows)) });
+  dialog({ title: t("progress.title"), wide: true, ok: "dlg.close", body: el("table", { class: "progress" }, el("thead", {}, el("tr", {}, ...["n", "card", "status", pratiques ? null : "placements", "time"].filter(Boolean).map(k => el("th", {}, t("progress.h." + k))))), el("tbody", {}, ...rows)) });
 }
-
 // ---- boîtes de dialogue
 function dialog({ title, body, ok = "dlg.ok", onOk, wide, content }) {
   const d = el("dialog", { class: "dlg" + (wide ? " wide" : "") }, el("h2", {}, title), typeof body === "string" ? el("p", {}, body) : body, content || null);
@@ -1232,6 +1283,9 @@ function onStageAction(a) {
     else placeActive(a.case);
   }
 }
+// Menu « Outils ▾ » du bandeau des cartes : se ferme par Échap ou par un clic ailleurs.
+document.addEventListener("pointerdown", e => { if (ui.menuOutils && !(e.target.closest && e.target.closest(".board-menu-wrap"))) { ui.menuOutils = false; renderIf(); } }, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ui.menuOutils) { ui.menuOutils = false; renderIf(); } });
 function onKey(e, deLaZoneDeDessin = false) {
   if (e.target.closest && e.target.closest(deLaZoneDeDessin ? "input, textarea, select, dialog, .tour-bubble" : "input, textarea, select, dialog, .tour-bubble, .board-wrap")) return;          // dans la zone de dessin, seules les touches de SD que le tableau lui transmet (N, M, P) passent
   if (e.ctrlKey || e.metaKey || e.altKey || !session) return;
@@ -1240,8 +1294,7 @@ function onKey(e, deLaZoneDeDessin = false) {
   if (session.s.status !== "running") return;
   const s = session.s, p = currentPhase(s); if (!p) return;
   const tri = p.module === "tri", jug = p.module === "jugement", crt = p.module === "cartes";
-  if (crt && /^[1-3]$/.test(k)) { const r = session.reponsesCartes()[+k - 1]; if (!r) return; res(session.setReponse(r)); }
-  else if (crt && k === "r") res(session.relance());
+  if (crt && k === "r") res(session.relance());          // 0.9.0 (R1) : les touches 1 à 3 ne notent plus de réponse
   else if (crt && k === "p") res(session.toggleProbleme());
   else if (/^[1-4]$/.test(k) && (tri || jug)) placeActive(CASES[+k - 1]);
   else if ((k === "arrowleft" || k === "arrowright") && jug) { const id = ui.active; if (id) res(session.shiftAdapted(id, k === "arrowleft" ? -1 : 1)); }
@@ -1256,7 +1309,7 @@ function onKey(e, deLaZoneDeDessin = false) {
   else if (k === "x" && (tri || jug)) cycleActive();
   else if ((k === "delete" || k === "backspace") && tri && ui.active && ui.active !== "new") res(session.removeToken(ui.active));
   else if ((k === "delete" || k === "backspace") && jug && ui.active) res(session.removeAdapted(ui.active));
-  else if (k === "z") { const lv = s.zoom.niveau === 100 ? 150 : s.zoom.niveau === 150 ? 200 : 100; res(session.setZoom(lv, s.zoom.region)); }
+  else if (k === "z" && zoomUtile()) { const lv = s.zoom.niveau === 100 ? 150 : s.zoom.niveau === 150 ? 200 : 100; res(session.setZoom(lv, s.zoom.region)); }
   else return;
   e.preventDefault();
 }
@@ -1282,6 +1335,7 @@ function tick() {
   if (tour && tour.active) tour.place();
   const tm = timing(s, session.now(), { total_work_min: cfg.total_work_min || outil.total_work_min, warn_ratio: outil.alerts.warn_ratio });
   if (!tm) return;
+  const snp = $("[data-act=strip-next-phase]"); if (snp) { const h = !(tm.step && tm.step.level === "over"); if (snp.hidden !== h) { snp.hidden = h; scheduleFit(); } }
   setText($("[data-tb=elapsed] .tb-digits"), fmtHM(tm.elapsed));
   for (const [id, b] of [["step", tm.step], ["global", tm.global]]) {
     const n = $(`[data-tb=${id}]`); if (!n) continue;

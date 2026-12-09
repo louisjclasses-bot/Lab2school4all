@@ -42,7 +42,7 @@
    "version": "0.5.0"
   },
   "c1.1": {
-   "text": "Simply read out the instruction, then ask the question and the follow-up (button \"Instruction and notes\" to see them). Note the answer with keys 1 to 3.",
+   "text": "Simply read out the instruction, then ask the question and the follow-up: they are written below the commands. The group's answers are not noted, they are in the recording.",
    "context": "Conseil au modérateur, première carte",
    "status": "draft_translation",
    "version": "0.5.0"
@@ -60,7 +60,7 @@
    "version": "0.5.0"
   },
   "c1.4": {
-   "text": "Two different views: note both. To show an adaptation idea, click \"New adaptation\": an empty frame appears on the right. Draw in it, the stage follows.",
+   "text": "Two different views: let both be heard. To show an adaptation idea, click \"+ Adaptation\": an empty frame appears on the right. Draw in it, the stage follows.",
    "context": "Conseil au modérateur, première carte, adaptation",
    "status": "draft_translation",
    "version": "0.5.0"
@@ -84,7 +84,7 @@
    "version": "0.5.0"
   },
   "c2.4": {
-   "text": "For another try: \"Duplicate adaptation\" copies the frame; \"Delete adaptation\" removes one (at least one always remains). \"Overview\" shows the original and the adaptations side by side.",
+   "text": "For another try, the \"Tools\" menu: \"Duplicate adaptation\" copies the frame; \"Delete adaptation\" removes one (at least one always remains). \"Overview\" shows the original and the adaptations side by side.",
    "context": "Conseil au modérateur, deuxième carte, versions",
    "status": "draft_translation",
    "version": "0.5.0"
